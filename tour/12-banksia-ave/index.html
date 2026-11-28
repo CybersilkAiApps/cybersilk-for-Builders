@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 Banksia Ave Tour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, premium real-estate listing; confident, few words.
+   IDEA: an agent's printed floor-plan brochure that you can walk through.
+   PICTURE: the live room view with pinned feature hotspots, paired with a floor plan showing where you stand.
+   COLOUR and TYPE: white paper, near-black ink, eucalyptus support, ochre accent; Archivo display + Inter.
+   LAYOUT: viewer + plan in first screen, room strip, fly-through film, enquiry band. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121413);--ink:light-dark(#17191b,#ecebe7);--mute:light-dark(#5d625f,#a5aaa6);--line:light-dark(#e2e1dc,#2b2f2d);--panel:light-dark(#f4f3ef,#1b1e1c);--euc:light-dark(#3f5a4f,#8fb3a2);--ochre:#c07f2c;--room:light-dark(#efece4,#232825);--roomhi:light-dark(#e9d6b5,#4a3d28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,3vw,44px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px max(4vw,16px);border-bottom:1px solid var(--line)}
+.brand{font-family:Archivo,Inter,system-ui,sans-serif;font-weight:800;font-size:18px}
+.brand span{color:var(--ochre)}
+.demo{font-size:13px;color:var(--mute)}
+.title{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.title h1{font-size:clamp(30px,4.4vw,48px);font-weight:800}
+.facts{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:15px}
+.facts b{color:var(--ink);font-weight:600}
+.stage{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px;align-items:start}
+.viewer{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 18px 40px -24px rgba(0,0,0,.55)}
+.viewer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease}
+.viewer img.fade{opacity:0}
+.label{position:absolute;left:14px;top:14px;background:rgba(18,20,19,.72);color:#fff;padding:8px 14px;border-radius:999px;font:600 15px Inter;backdrop-filter:blur(6px)}
+.nav{position:absolute;inset:auto 12px 12px auto;display:flex;gap:8px}
+.nav button,.pin{font:inherit;cursor:pointer}
+.mode{position:absolute;right:12px;top:12px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#17191b;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.mode:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.nav button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#17191b;font-size:20px;display:grid;place-items:center}
+.nav button:focus-visible,.pin:focus-visible,.thumb:focus-visible,.zone:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:var(--ochre);color:#fff;font-weight:700;font-size:15px;padding:0;box-shadow:0 0 0 0 rgba(192,127,44,.6);animation:pulse 2.4s infinite}
+.pin[aria-expanded=true]{background:#17191b}
+.tip{position:absolute;max-width:min(260px,70%);background:#fff;color:#17191b;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);pointer-events:none}
+.tip b{display:block;font-size:15px;margin-bottom:2px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(192,127,44,.55)}70%{box-shadow:0 0 0 12px rgba(192,127,44,0)}100%{box-shadow:0 0 0 0 rgba(192,127,44,0)}}
+@media (prefers-reduced-motion:reduce){.pin{animation:none}.viewer img{transition:none}}
+.side,.main{display:grid;gap:16px}
+.card{background:var(--panel);border-radius:14px;padding:16px}
+.card h2{font-size:22px;margin-bottom:6px}
+.card .meta{color:var(--mute);font-size:14px;margin-bottom:10px}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:3px 0}
+.plan{width:100%;height:auto;display:block}
+.zone{cursor:pointer;fill:var(--room);stroke:var(--ink);stroke-width:3;transition:fill .2s}
+.zone.out{fill:light-dark(#dfe9d9,#1f2a22);stroke-width:1.5;stroke-dasharray:6 5}
+.zone.pool{fill:light-dark(#bfe1e6,#18363b)}
+.zone:hover{fill:var(--roomhi)}
+.zone.on{fill:var(--roomhi)}
+.zlabel{font:600 21px Inter,system-ui,sans-serif;fill:var(--ink);pointer-events:none}
+.furn{fill:none;stroke:var(--mute);stroke-width:1.2;pointer-events:none}
+.cone{fill:rgba(192,127,44,.35);stroke:var(--ochre);stroke-width:1.5;pointer-events:none;transition:all .3s}
+.eye{fill:var(--ochre);stroke:#fff;stroke-width:2;pointer-events:none}
+.hint{font-size:13px;color:var(--mute);margin-top:6px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin-top:20px}
+.thumb{flex:none;width:clamp(150px,18vw,200px);scroll-snap-align:start;border:2px solid transparent;border-radius:10px;padding:0;background:none;color:inherit;cursor:pointer;text-align:left;font:inherit}
+.thumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.thumb span{display:block;font-size:14px;font-weight:600;padding:6px 2px 0}
+.thumb.on{border-color:var(--ochre)}
+.details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.details figure{margin:0}.details img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}.details figcaption{font-size:14px;color:var(--mute);padding-top:6px}
+@media(max-width:700px){.details{grid-template-columns:minmax(0,1fr)}}
+.vbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.vbtn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:10px;background:#fff;color:#17191b;font-weight:600;text-decoration:none}
+.vbtn.alt{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.vbtn:focus-visible,.vposter:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.vposter{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/9}
+.vposter img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.vposter:hover img{transform:scale(1.02)}
+.play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.92);color:#17191b;display:grid;place-items:center;font-size:30px;padding-left:6px}
+.film{background:var(--euc);color:#fff}
+.film .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:28px;align-items:center}
+.film h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
+.film p{margin:0 0 8px;max-width:46ch;opacity:.92}
+
+.enq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px}
+.enq h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
+form{display:grid;gap:12px}
+label{font-size:14px;font-weight:600;display:grid;gap:5px}
+input,select,textarea{font:16px Inter;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ochre);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{min-height:48px;border:0;border-radius:10px;background:var(--ochre);color:#fff;font:600 16px Inter;cursor:pointer}
+.ok{background:var(--panel);border-radius:10px;padding:12px 14px;font-size:15px}
+footer{padding:18px max(4vw,16px) 30px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:900px){.stage,.film .wrap,.enq .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mode{font-size:13px;min-height:34px;padding:0 11px;top:10px;right:10px}.row2{grid-template-columns:1fr}.pin{width:26px;height:26px;font-size:13px}.label{font-size:13px;padding:6px 11px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Cybersilk <span>Virtual Tours</span></div>
+  <div class="demo">Demo listing · fictional property, photos styled by AI from a 3D model</div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <div class="title">
+      <div>
+        <h1>12 Banksia Avenue</h1>
+        <div class="facts"><span><b>1</b> bed</span><span><b>1</b> bath</span><span><b>73 m²</b> open-plan living</span><span>Pool &amp; covered deck</span></div>
+      </div>
+      <div class="demo">Click a room on the plan, a thumbnail, or use ← → keys</div>
+    </div>
+
+    <div class="stage">
+      <div class="main">
+      <div class="viewer" id="viewer" tabindex="-1">
+        <img id="shot" alt="">
+        <div class="label" id="lab"></div>
+        <div id="pins"></div>
+        <div class="tip" id="tip" hidden></div>
+        <button class="mode" id="mode" aria-pressed="false">Show 3D model</button>
+        <div class="nav">
+          <button id="prev" aria-label="Previous room">‹</button>
+          <button id="next" aria-label="Next room">›</button>
+        </div>
+      </div>
+      <div class="card" id="info" aria-live="polite"></div>
+      </div>
+      <div class="side">
+        <div class="card">
+          <svg class="plan" id="plan" viewBox="0 0 760 620" role="img" aria-label="Floor plan, click a room to visit it"></svg>
+          <div class="hint">The orange cone shows where you're standing and which way you're looking.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="strip" id="strip" aria-label="All rooms"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:14px">The details</h2>
+    <div class="details">
+      <figure><img src="img/kitchen_detail.jpg" alt="Stone waterfall island detail" loading="lazy"><figcaption>Stone waterfall island and brass tapware</figcaption></figure>
+      <figure><img src="img/bed_detail.jpg" alt="Bedside detail" loading="lazy"><figcaption>Upholstered bedhead and walnut bedsides</figcaption></figure>
+      <figure><img src="img/vanity.jpg" alt="Bathroom vanity" loading="lazy"><figcaption>Floating walnut double vanity</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band film">
+  <div class="wrap">
+    <div>
+      <h2>The 55-second walkthrough</h2>
+      <p>From the street, through the front door, across the living, kitchen and bedroom, then out to the deck and pool, finishing at twilight.</p>
+      <div class="vbtns"><a class="vbtn" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3LbahBAQxZCGltz81CW0q3WVd82/7e528b90-4a72-4ff2-a37c-f4fc822324b0.mp4" target="_blank" rel="noopener">▶ Watch walkthrough (16:9)</a><a class="vbtn alt" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3LbahBAQxZCGltz81CW0q3WVd82/1e2d8e60-3c07-4118-9d4f-c9fa3ad7bd90.mp4" target="_blank" rel="noopener">Vertical reel (9:16)</a></div>
+      <p style="font-size:14px;margin-top:12px">Opens the full-quality video in a new tab. Made from the AI-styled photos of this demo home.</p>
+    </div>
+    <a class="vposter" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3LbahBAQxZCGltz81CW0q3WVd82/7e528b90-4a72-4ff2-a37c-f4fc822324b0.mp4" target="_blank" rel="noopener" aria-label="Watch the walkthrough video"><img src="img/dusk.jpg" alt="Twilight exterior, walkthrough video poster"><span class="play">▶</span></a>
+  </div>
+</section>
+
+<section class="band enq">
+  <div class="wrap">
+    <div>
+      <h2>Like what you see?</h2>
+      <p style="color:var(--mute);max-width:44ch">Book a private inspection or ask the agent a question. Buyers who've already toured online arrive knowing what they want to see.</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="row2">
+        <label>Name<input id="f-name" autocomplete="name" required></label>
+        <label>Phone or email<input id="f-contact" required></label>
+      </div>
+      <label>I'd like to
+        <select id="f-type"><option>Book an inspection</option><option>Get the price guide</option><option>Ask a question</option></select>
+      </label>
+      <label>Message (optional)<textarea id="f-msg" rows="3"></textarea></label>
+      <button class="btn" type="submit">Send enquiry</button>
+      <div class="ok" id="ok" hidden></div>
+    </form>
+  </div>
+</section>
+
+<footer>Demo by Cybersilk. 12 Banksia Avenue is a fictional property. Every photo is AI-generated from a 3D model built for this demo, so it is not a real home. Room names, sizes and features are sample content.</footer>
+
+<script>
+{
+const R=[
+ {id:'street',name:'Street view',img:'exterior_front',size:'Frontage approx. 16 m',feat:['Low-maintenance render & timber cladding','Landscaped front garden','Off-street parking'],cam:null,
+  pins:[[23,53,'Picture window','Double-glazed, full-width window to the living room.',19,52],[67,50,'Timber-clad entry','Recessed front door under the roof line.',66,50],[40,66,'Front garden','Clipped hedging and a fresh lawn.',35,66]]},
+ {id:'twilight',name:'Twilight',img:'dusk',no3d:1,size:'Street frontage at dusk',feat:['Garden and path lighting','Warm interior glow through the picture window','Feature-lit timber entry'],cam:null,
+  pins:[[23,53,'Picture window','Living room glows at dusk.',0,0],[67,52,'Lit entry','Uplights wash the timber cladding.',0,0],[79,72,'Path lights','Lit path from the street to the door.',0,0]]},
+ {id:'entry',name:'Entry',img:'entry',size:'2.9 × 2.9 m',feat:['Wide entry with console & mirror','Sightline straight through to dining'],cam:[12.7,2.7,7.0,1.6],
+  pins:[[15,58,'Solid timber door','Pivot-style front door with brass pull.',17,55],[45,55,'Open-plan beyond','Entry opens straight into the dining and living zone.',48,58],[93,80,'Console & lamp','Somewhere for keys and mail.',89,86]]},
+ {id:'living',name:'Living',img:'living',size:'5.2 × 7.5 m',feat:['Corner glazing on two sides','Wall-mounted TV over walnut credenza','Opens to deck through stacker doors'],cam:[5.6,7.2,1.2,2.6],
+  pins:[[63,41,'Media wall','TV over a long walnut credenza.',62,40],[37,57,'Lounge zone','Room for a 3-seat sofa plus two armchairs.',37,56],[27,40,'Corner windows','Garden views on two sides.',42,30]]},
+ {id:'kitchen',name:'Kitchen',img:'kitchen',size:'4.5 × 4.9 m',feat:['Stone island with waterfall ends','Integrated tall fridge & pantry','Globe pendant lighting'],cam:[4.3,6.3,9.4,3.8],
+  pins:[[40,57,'Stone island','Waterfall stone island, seats three.',40,54],[42,33,'Pendant lights','Three globe pendants over the island.',42,32],[22,32,'Full-height storage','Charcoal cabinetry and integrated fridge.',21,28]]},
+ {id:'dining',name:'Dining',img:'dining',size:'4.5 × 2.6 m',feat:['Seats six','Brass pendant over table','Next to kitchen and entry'],cam:[4.6,3.4,8.5,0.6],
+  pins:[[58,62,'Six-seat table','Dining sits between the kitchen and entry.',58,60],[72,33,'Feature wall','Space for large artwork.',78,28],[52,37,'Brass pendant','Statement light over the table.',56,28]]},
+ {id:'bedroom',name:'Bedroom',img:'bedroom',size:'5.7 × 4.5 m',feat:['Built-in walnut robes','Glazing on two sides, looks to pool','Room for king bed and reading chair'],cam:[15.4,4.15,10.3,6.2],
+  pins:[[50,62,'King bed','Bedside tables and lamps on both sides.',48,60],[85,42,'Pool outlook','Floor-to-ceiling glass to the garden.',86,38],[12,45,'Built-in robes','Full wall of walnut wardrobes.',14,42]]},
+ {id:'bathroom',name:'Bathroom',img:'bathroom',size:'2.7 × 2.9 m',feat:['Freestanding bath','Green feature tiling','Double vanity & walk-in shower'],cam:[14.6,2.45,14.6,0.3],
+  pins:[[45,72,'Freestanding bath','Set against the feature wall.',45,62],[60,25,'Feature tiling','Deep green tiles, floor to ceiling.',52,20],[73,65,'WC','Tucked beside the bath.',86,62]]},
+ {id:'vanity',name:'Vanity & shower',img:'vanity',no3d:1,size:'Other side of the bathroom',feat:['Floating walnut double vanity','Brushed brass tapware','Walk-in shower with rain head'],cam:[14.4,1.0,14.4,3.1],
+  pins:[[44,70,'Double vanity','Two vessel basins on a stone top.',0,0],[82,40,'Walk-in shower','Frameless glass and brass rain head.',0,0],[44,28,'Full-width mirror','Reflects the green feature wall.',0,0]]},
+ {id:'deck',name:'Deck & garden',img:'deck',size:'10 × 3.5 m covered deck',feat:['Steel pergola','Outdoor dining and lounge','Opens fully to living'],cam:[10.6,13.0,3.0,7.5],
+  pins:[[55,15,'Steel pergola','Covered outdoor room, usable year-round.',60,13],[45,42,'Stacker doors','Glass slides open to the living room.',30,55],[60,58,'Outdoor dining','Table for six under cover.',61,62]]},
+ {id:'pool',name:'Pool & garden',img:'pool',no3d:1,size:'Pool approx. 6.4 × 3 m',feat:['Stone-coped plunge pool','Bedroom and living open to the garden','Established trees, private lawn'],cam:[16.5,13.8,9.0,5.5],
+  pins:[[48,72,'Pool','Clear water, pale stone coping.',0,0],[37,42,'Bedroom outlook','Main bedroom looks straight onto the pool.',0,0],[72,45,'Covered deck','Outdoor lounge and dining under the pergola.',0,0]]},
+ {id:'aerial',name:'Aerial',img:'aerial_rear',size:'Approx. 23 × 28 m block',feat:['Pool with stone coping','Private rear lawn','Fully fenced'],cam:null,
+  pins:[[45,80,'Pool','Plunge pool with stone coping.',52,78],[63,55,'Covered deck','Links the living room to the garden.',61,57],[45,35,'Single level','Everything on one floor, no stairs.',30,42]]}
+];
+const Z=[ // floor-plan zones in house metres: id,x1,y1,x2,y2,label,cls
+ ['living',0.25,0.25,5.4,7.75,'Living',''],['dining',5.4,0.25,9.94,2.9,'Dining',''],['kitchen',5.4,2.9,9.94,7.75,'Kitchen',''],
+ ['entry',10.06,0.25,12.94,3.14,'Entry',''],['bathroom',13.06,0.25,15.75,3.14,'Bath',''],['bedroom',10.06,3.26,15.75,7.75,'Bedroom',''],
+ ['deck',0,8,10,11.5,'Deck','out'],['pool',11,10,18,13.6,'Pool','out pool'],['street',3,-1.3,13,-0.15,'Street view','out']];
+const K=40,X=x=>(x+0.5)*K,Y=y=>(14.1-y)*K;
+const $=id=>document.getElementById(id);
+const plan=$('plan'),shot=$('shot'),pins=$('pins'),tip=$('tip');
+const furn=[[1.6,2.5,4.6,3.45],[7.05,3.85,8.15,6.75],[5.9,0.9,8.3,1.9],[10.15,4.6,12.35,6.4],[14,0.35,15.65,1.15],[9.25,3.4,9.94,7.6],[12.3,3.27,15.7,3.85],[2,9.2,4.4,10.2],[6.5,9.4,9.3,10.3]];
+plan.innerHTML=Z.map(z=>`<rect class="zone ${z[6]}" data-id="${z[0]}" tabindex="0" role="button" aria-label="${z[5]}" x="${X(z[1])}" y="${Y(z[4])}" width="${(z[3]-z[1])*K}" height="${(z[4]-z[2])*K}" rx="3"/>`).join('')
+ +furn.map(f=>`<rect class="furn" x="${X(f[0])}" y="${Y(f[3])}" width="${(f[2]-f[0])*K}" height="${(f[3]-f[1])*K}" rx="2"/>`).join('')
+ +Z.map(z=>`<text class="zlabel" x="${X((z[1]+z[3])/2)}" y="${Y((z[2]+z[4])/2)+(z[0]==='living'?-70:7)}" text-anchor="middle">${z[5]}</text>`).join('')
+ +'<polygon class="cone" id="cone" points=""/><circle class="eye" id="eye" r="7"/>';
+let cur=0,mode3d=false;
+const go=(i,push)=>{
+  cur=(i+R.length)%R.length;const r=R[cur];
+  const m3=mode3d&&!r.no3d;$('mode').hidden=!!r.no3d;
+  shot.classList.add('fade');
+  const src=(m3?'img3d/':'img/')+r.img+'.jpg';
+  const im=new Image();im.onload=()=>{shot.src=src;shot.alt=r.name+' render';shot.classList.remove('fade')};im.src=src;
+  $('lab').textContent=r.name;
+  const P=r.pins.map(p=>m3?[p[4],p[5],p[2],p[3]]:p);
+  pins.innerHTML=P.map((p,k)=>`<button class="pin" style="left:${p[0]}%;top:${p[1]}%" data-k="${k}" aria-expanded="false" aria-label="${p[2]}">${k+1}</button>`).join('');
+  tip.hidden=true;
+  $('info').innerHTML=`<h2>${r.name}</h2><div class="meta">${r.size}</div><ul>${r.feat.map(f=>`<li>${f}</li>`).join('')}</ul>`;
+  plan.querySelectorAll('.zone').forEach(z=>z.classList.toggle('on',z.dataset.id===r.id));
+  document.querySelectorAll('.thumb').forEach((t,k)=>{t.classList.toggle('on',k===cur);if(k===cur&&push!==false)t.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})});
+  const cone=$('cone'),eye=$('eye');
+  if(r.cam){const[cx,cy,tx,ty]=r.cam,a=Math.atan2(ty-cy,tx-cx),L=3.2,s=0.55;
+    const p1=[cx+L*Math.cos(a-s),cy+L*Math.sin(a-s)],p2=[cx+L*Math.cos(a+s),cy+L*Math.sin(a+s)];
+    cone.setAttribute('points',`${X(cx)},${Y(cy)} ${X(p1[0])},${Y(p1[1])} ${X(p2[0])},${Y(p2[1])}`);
+    eye.setAttribute('cx',X(cx));eye.setAttribute('cy',Y(cy));cone.style.display=eye.style.display='';
+  }else{cone.style.display=eye.style.display='none'}
+  try{if(location.hash.slice(1)!==r.id)history.replaceState(null,'','#'+r.id)}catch(e){}
+};
+$('strip').innerHTML=R.map((r,k)=>`<button class="thumb" data-k="${k}"><img src="img/${r.img}.jpg" alt="" loading="lazy"><span>${r.name}</span></button>`).join('');
+$('strip').addEventListener('click',e=>{const b=e.target.closest('.thumb');if(b)go(+b.dataset.k)});
+const byId=id=>R.findIndex(r=>r.id===id);
+plan.addEventListener('click',e=>{const z=e.target.closest('.zone');if(z)go(byId(z.dataset.id))});
+plan.addEventListener('keydown',e=>{const z=e.target.closest('.zone');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(byId(z.dataset.id))}});
+$('mode').onclick=()=>{mode3d=!mode3d;$('mode').textContent=mode3d?'Show photo':'Show 3D model';$('mode').setAttribute('aria-pressed',mode3d);go(cur,false)};
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+pins.addEventListener('click',e=>{const b=e.target.closest('.pin');if(!b)return;const q=R[cur].pins[+b.dataset.k],p=(mode3d&&!R[cur].no3d)?[q[4],q[5],q[2],q[3]]:q;
+  const open=b.getAttribute('aria-expanded')==='true';pins.querySelectorAll('.pin').forEach(x=>x.setAttribute('aria-expanded','false'));
+  if(open){tip.hidden=true;return}
+  b.setAttribute('aria-expanded','true');tip.innerHTML='';const t=document.createElement('b');t.textContent=p[2];tip.append(t,document.createTextNode(p[3]));
+  tip.hidden=false;tip.style.left=(p[0]>60?'':`calc(${p[0]}% + 22px)`);tip.style.right=(p[0]>60?`calc(${100-p[0]}% + 22px)`:'');tip.style.top=`calc(${Math.min(p[1],70)}% - 10px)`;});
+let sx=null;$('viewer').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('viewer').addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));sx=null});
+const start=()=>{const i=byId(location.hash.slice(1));go(i<0?0:i,false)};
+window.addEventListener('hashchange',start);start();
+$('form').addEventListener('submit',e=>{e.preventDefault();const n=$('f-name').value.trim(),c=$('f-contact').value.trim(),ok=$('ok');ok.hidden=false;
+  ok.textContent=(!n||!c)?'Please add your name and a phone number or email.':`Thanks ${n}. This is a demo, so nothing was sent. On a live listing this enquiry would go straight to the agent.`});
+}
+</script>
+</body>
+</html>
