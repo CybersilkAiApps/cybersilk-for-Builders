@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Residence A Finishes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-premium: a builder's selections studio, calm and expensive
+   IDEA the colour-scheme board in a display-home design studio
+   PICTURE a real photograph of the Residence A kitchen in the chosen scheme, morning or dusk
+   COLOUR white ground, warm charcoal band, brass accent; the photos carry the colour
+   TYPE Manrope 800 + Manrope
+   LAYOUT laptop: photo 60% left, schemes right; phone: title, sticky photo, schemes */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131211);--ink:light-dark(#1c1a18,#efebe6);--mute:light-dark(#625c55,#a9a39b);--line:light-dark(#e6e1d9,#2d2a27);--soft:light-dark(#f5f2ed,#1c1a18);--band:#24211e;--acc:light-dark(#9a6d24,#d6a957)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--band);color:#efe9df;padding-block:14px}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
+.mark{font-weight:800;letter-spacing:-.01em;font-size:18px}
+.mark span{color:#d6a957}
+header small{color:#bdb4a7;font-size:14px}
+.intro{padding-block:28px 18px}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.intro p{margin:0;color:var(--mute);max-width:62ch}
+.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;padding-bottom:32px}
+.stage{position:sticky;top:16px;border-radius:14px;overflow:hidden;background:#d9d3c9;aspect-ratio:1500/996}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease}
+.light{position:absolute;left:12px;top:12px;display:flex;background:rgba(24,22,20,.72);border-radius:999px;padding:3px}
+.light button{font:600 14px Manrope,sans-serif;color:#efe9df;background:none;border:0;border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer}
+.light button[aria-pressed=true]{background:#efe9df;color:#24211e}
+.cap{position:absolute;right:12px;bottom:10px;left:12px;text-align:right;font-size:13px;color:#fff;pointer-events:none}
+.cap span{background:rgba(24,22,20,.62);padding:4px 10px;border-radius:6px;display:inline-block}
+.panel h2{font-size:20px;margin:0 0 12px;letter-spacing:-.01em}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{font:600 15px Manrope,sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cat{border-top:1px solid var(--line);padding:14px 0}
+.cat-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:10px}
+.cat-head b{font-size:15px}
+.cat-head span{color:var(--mute);font-size:15px;text-align:right}
+.cat-head em{font-style:normal;color:var(--acc);font-weight:700;white-space:nowrap}
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sw button{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);font:500 13px/1.25 Manrope,sans-serif;text-align:center}
+.dot{width:52px;height:52px;border-radius:50%;border:1px solid rgba(0,0,0,.18);box-shadow:inset -6px -8px 12px rgba(0,0,0,.14),inset 5px 6px 10px rgba(255,255,255,.25);outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s;background-color:#ccc}
+.sw button[aria-pressed=true] .dot{outline-color:var(--acc)}
+.sw button:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:8px}
+.chip:focus-visible,.light button:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.total{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-top:2px solid var(--ink);padding-top:14px;margin-top:2px}
+.total small{display:block;color:var(--mute);font-size:14px}
+.total strong{font-size:clamp(28px,3.4vw,36px);letter-spacing:-.02em;line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{color:var(--mute);font-size:13px;margin:10px 0 0}
+.lower{background:var(--soft);padding-block:clamp(28px,4vw,56px)}
+.lower .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td+td{padding-left:12px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:800;border-bottom:0}
+.btn{font:700 16px Manrope,sans-serif;border-radius:10px;padding:12px 20px;min-height:48px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+.btn.ghost{background:none;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+form{display:grid;gap:12px}
+label{font-size:14px;font-weight:600;display:grid;gap:5px}
+input,select{font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:8px;padding:11px 12px;min-height:46px;width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ok{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:16px;display:none}
+footer.band{padding-block:18px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.stage canvas{transition:none}}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.stage{top:0;z-index:3;border-radius:0 0 12px 12px;margin-inline:calc(-1*max(5vw,16px))}.lower .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stage{aspect-ratio:auto;height:38svh}.two{grid-template-columns:minmax(0,1fr)}.dot{width:44px;height:44px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><div class="mark">Ardent Lane <span>Residences</span></div><small>Residence A · Finishes selection</small></div></header>
+
+<section class="band intro"><div class="wrap">
+<h1>Make Residence A yours</h1>
+<p>Choose the finishes for your kitchen and living level. Mix any benchtop, joinery, floor and tapware, see it morning and night, and watch your price update.</p>
+</div></section>
+
+<section class="band"><div class="wrap main">
+<div class="stage" id="stage" role="img" aria-label="Photo of the Residence A kitchen in your chosen scheme">
+<canvas id="ca" width="1500" height="996"></canvas>
+<canvas id="cb" width="1500" height="996" style="opacity:0"></canvas>
+<div class="light" role="group" aria-label="Lighting"><button id="lm" aria-pressed="true">Morning</button><button id="ld" aria-pressed="false">Dusk</button></div>
+<div class="cap"><span id="cap"></span></div>
+</div>
+
+<div class="panel">
+<h2>Start from a palette</h2>
+<div class="presets" id="presets" role="group" aria-label="Palettes"></div>
+<div id="cats"></div>
+<div class="total"><div><small>Residence A, with your finishes</small><strong id="tot"></strong></div><div style="text-align:right"><small>Upgrades</small><b id="upg"></b></div></div>
+</div>
+</div></section>
+
+<section class="lower band"><div class="wrap">
+<div>
+<h2 style="font-size:24px;margin:0 0 8px">Your selection</h2>
+<table><thead><tr><th>Item</th><th>Finish</th><th class="n">Price</th></tr></thead><tbody id="sum"></tbody><tfoot><tr><td colspan="2">Total upgrades</td><td class="n" id="sumt"></td></tr></tfoot></table>
+<div class="row"><button class="btn ghost" id="copy">Copy selection</button><button class="btn ghost" id="reset">Reset to standard</button></div>
+<p class="note" id="copied" aria-live="polite"></p>
+</div>
+<div>
+<h2 style="font-size:24px;margin:0 0 8px">Save it and book a design consult</h2>
+<form id="f">
+<div class="two"><label>Name<input id="fn" required autocomplete="name"></label><label>Phone<input id="fp" type="tel" autocomplete="tel"></label></div>
+<label>Email<input id="fe" type="email" required autocomplete="email"></label>
+<div class="two"><label>Buying as<select id="fb"><option>Owner-occupier</option><option>Investor</option><option>First home buyer</option></select></label><label>Timeframe<select id="ft"><option>Ready now</option><option>Next 3 months</option><option>3–6 months</option><option>Just looking</option></select></label></div>
+<button class="btn" type="submit">Save my selection</button>
+</form>
+<div class="ok" id="ok" aria-live="polite"></div>
+<p class="note">Sample property and prices for demonstration. Images are visualisations; final finishes may vary. This demo doesn't send your details anywhere.</p>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">Interactive finishes selector · Demo by <a href="/" style="color:inherit">Cybersilk</a></div></footer>
+
+<script>
+{
+const BASE=1185000;
+const cats=[
+{id:'bench',name:'Benchtop & splashback',pt:'62% 30%',o:[
+ {n:'Calacatta stone',d:'Calacatta-look engineered stone, 20mm, mitred waterfall',p:0,s:'coastal'},
+ {n:'Travertine',d:'Natural travertine, honed and filled, full-height splashback',p:8900,s:'warm'},
+ {n:'Grey concrete',d:'Concrete-look engineered stone, 20mm, mitred waterfall',p:0,s:'concrete'},
+ {n:'Nero marble',d:'Nero Marquina marble, sealed, full-height splashback',p:12400,s:'dark'}]},
+{id:'cab',name:'Joinery',pt:'6% 50%',o:[
+ {n:'Chalk white',d:'Chalk white satin polyurethane, fluted island',p:0,s:'coastal'},
+ {n:'Natural oak',d:'Natural oak veneer, fluted island',p:7600,s:'warm'},
+ {n:'Charcoal',d:'Charcoal satin polyurethane, fluted island',p:1900,s:'dark'},
+ {n:'Sage',d:'Sage satin polyurethane, fluted island',p:1900,s:'garden'}]},
+{id:'floor',name:'Flooring',pt:'5% 95%',o:[
+ {n:'Light oak',d:'Light oak engineered boards, 14mm',p:0,s:'coastal'},
+ {n:'Smoked oak',d:'Smoked oak engineered boards, 14mm',p:3800,s:'dark'},
+ {n:'Polished concrete',d:'Ground and sealed concrete slab, satin finish',p:5400,s:'concrete'},
+ {n:'Spotted gum',d:'Spotted gum solid hardwood, 19mm',p:6200,s:'garden'}]},
+{id:'tap',name:'Tapware, handles & pendants',pt:'29.3% 25.4%',o:[
+ {n:'Brushed brass',d:'Brushed brass',p:1450,s:'warm'},
+ {n:'Matte black',d:'Matte black',p:0,s:'concrete'},
+ {n:'Brushed nickel',d:'Brushed nickel',p:0,s:'coastal'},
+ {n:'Aged copper',d:'Aged copper',p:1700,s:'garden'}]}];
+const presets=[
+ {n:'Coastal light',s:{bench:0,cab:0,floor:0,tap:2}},
+ {n:'Warm modern',s:{bench:1,cab:1,floor:0,tap:0}},
+ {n:'Dark luxe',s:{bench:3,cab:2,floor:1,tap:0}},
+ {n:'Garden',s:{bench:0,cab:3,floor:3,tap:3}},
+ {n:'Urban concrete',s:{bench:2,cab:0,floor:2,tap:1}}];
+const std={bench:0,cab:0,floor:0,tap:2};
+let sel=Object.assign({},presets[1].s),dusk=false,front='ca',drawN=0;
+try{const v=JSON.parse(localStorage.getItem('al-sel2')||'null');if(v&&cats.every(c=>Number.isInteger(v[c.id])&&c.o[v[c.id]]))sel=v}catch(e){}
+const $=id=>document.getElementById(id);
+const money=n=>'$'+n.toLocaleString('en-AU');
+const plus=n=>n?'+'+money(n):'Included';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const cache={};
+const load=u=>cache[u]||(cache[u]=new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u}));
+const opt=id=>{const c=cats.find(x=>x.id===id);return c.o[sel[id]]};
+const tmp=document.createElement('canvas');tmp.width=1500;tmp.height=996;const tx=tmp.getContext('2d');
+async function draw(){
+ const n=++drawN,t=dusk?'pm':'am';
+ const im=k=>load(`img/${k}-${t}.jpg`),mk=k=>load(`img/m-${k}.png`);
+ try{
+  const [base,fl,be,ta,mf,mb,mm]=await Promise.all([im(opt('cab').s),im(opt('floor').s),im(opt('bench').s),im(opt('tap').s),mk('floor'),mk('bench'),mk('metal')]);
+  if(n!==drawN)return;
+  const back=$(front==='ca'?'cb':'ca'),ctx=back.getContext('2d');
+  ctx.globalCompositeOperation='source-over';ctx.drawImage(base,0,0,1500,996);
+  for(const [src,m] of [[fl,mf],[be,mb],[ta,mm]]){
+   tx.globalCompositeOperation='source-over';tx.clearRect(0,0,1500,996);tx.drawImage(src,0,0,1500,996);
+   tx.globalCompositeOperation='destination-in';tx.drawImage(m,0,0,1500,996);
+   ctx.drawImage(tmp,0,0);
+  }
+  back.style.opacity=1;$(front).style.opacity=0;front=back.id;
+ }catch(e){}
+}
+function render(){
+ $('presets').innerHTML=presets.map((p,i)=>`<button class="chip" data-p="${i}" aria-pressed="${cats.every(c=>p.s[c.id]===sel[c.id])}">${esc(p.n)}</button>`).join('');
+ $('cats').innerHTML=cats.map(c=>{const o=c.o[sel[c.id]];return `<div class="cat"><div class="cat-head"><b>${esc(c.name)}</b><span>${esc(o.n)} · <em>${plus(o.p)}</em></span></div><div class="sw" role="group" aria-label="${esc(c.name)}">${c.o.map((x,i)=>`<button data-c="${c.id}" data-i="${i}" aria-pressed="${i===sel[c.id]}" aria-label="${esc(x.n)}, ${x.p?'plus '+money(x.p):'included'}"><span class="dot" style="background-image:url(img/${x.s}-am.jpg);background-size:2000% auto;background-position:${c.pt}"></span>${esc(x.n)}</button>`).join('')}</div></div>`}).join('');
+ const u=cats.reduce((a,c)=>a+c.o[sel[c.id]].p,0);
+ $('tot').textContent=money(BASE+u);$('upg').textContent=u?'+'+money(u):'None';
+ $('sum').innerHTML=cats.map(c=>{const o=c.o[sel[c.id]];return `<tr><td>${esc(c.name)}</td><td>${esc(o.d)}</td><td class="n">${plus(o.p)}</td></tr>`}).join('');
+ $('sumt').textContent=u?'+'+money(u):'$0';
+ $('cap').textContent=`${opt('bench').n} · ${opt('cab').n} · ${opt('floor').n} · ${opt('tap').n} · ${dusk?'Dusk':'Morning'}`;
+ $('lm').setAttribute('aria-pressed',!dusk);$('ld').setAttribute('aria-pressed',dusk);
+ $('stage').setAttribute('aria-label',`Photo of the Residence A kitchen: ${$('cap').textContent}`);
+ draw();try{localStorage.setItem('al-sel2',JSON.stringify(sel))}catch(e){}
+}
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-c]');if(s){sel[s.dataset.c]=+s.dataset.i;render();return}
+ const p=e.target.closest('[data-p]');if(p){sel=Object.assign({},presets[+p.dataset.p].s);render()}
+});
+$('lm').onclick=()=>{dusk=false;render()};$('ld').onclick=()=>{dusk=true;render()};
+$('reset').onclick=()=>{sel=Object.assign({},std);render()};
+$('copy').onclick=async()=>{const u=cats.reduce((a,c)=>a+c.o[sel[c.id]].p,0);const txt='Ardent Lane Residence A, my finishes\n'+cats.map(c=>{const o=c.o[sel[c.id]];return `${c.name}: ${o.d} (${plus(o.p).toLowerCase()})`}).join('\n')+`\nUpgrades: ${money(u)}\nTotal: ${money(BASE+u)}`;try{await navigator.clipboard.writeText(txt);$('copied').textContent='Selection copied.'}catch(err){$('copied').textContent='Copy isn’t available here.'}};
+$('f').addEventListener('submit',e=>{e.preventDefault();const n=$('fn').value.trim().split(' ')[0]||'there';const ok=$('ok');ok.style.display='block';ok.textContent=`Thanks ${n}. In the live version, your selection is saved, a copy is emailed to you, and a design consult is offered at a time that suits you.`;e.target.style.display='none'});
+render();
+setTimeout(()=>['coastal','warm','dark','garden','concrete'].forEach(k=>load(`img/${k}-am.jpg`)),400);
+}
+</script>
+</body>
+</html>
