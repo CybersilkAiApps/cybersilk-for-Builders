@@ -137,6 +137,14 @@ svg.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-
 .ex .play span{display:flex;align-items:center;gap:12px;background:var(--lime);color:var(--ink);font:600 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;height:58px;padding:0 26px 0 20px;border-radius:999px;box-shadow:0 10px 40px rgba(0,0,0,.5);transition:transform .2s}
 .ex .play:hover span{transform:scale(1.05)}
 .ex .play svg{width:20px;height:20px}
+.ex .exg{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}.ex .exg .vid{margin-top:0}
+.ex .tabs3{display:grid;gap:12px}
+.ex .t3{display:flex;gap:14px;align-items:center;text-align:left;border:1px solid var(--line);background:#0c0d0b;color:var(--paper);padding:10px;border-radius:12px;cursor:pointer;font-family:Inter,sans-serif;transition:border-color .2s}
+.ex .t3 img{width:110px;aspect-ratio:16/9;object-fit:cover;border-radius:7px;flex:none;opacity:.7}
+.ex .t3 b{display:block;font-size:14px;font-weight:600}.ex .t3 small{display:block;margin-top:3px;font-size:12px;color:var(--grey)}
+.ex .t3 .n{color:var(--lime);font-weight:600;font-size:11px;letter-spacing:.12em}
+.ex .t3:hover{border-color:rgba(184,255,44,.5)}.ex .t3.on{border-color:var(--lime)}.ex .t3.on img{opacity:1}
+@media (max-width:900px){.ex .exg{grid-template-columns:1fr;margin-top:28px}.ex .tabs3{gap:8px}.ex .t3 img{width:84px}}
 @media (max-width:900px){.ex{padding:80px 6vw 10px}.ex .play span{height:40px;font-size:11px;padding:0 18px 0 14px}.ex .play svg{width:16px;height:16px}}
 .get{padding:120px 6vw 40px}
 .get .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-weight:600}
@@ -325,12 +333,19 @@ footer a{color:var(--grey)}
 </div>
 
 <section class="ex" id="explainer">
- <div class="k">Explainer · 60 seconds</div>
+ <div class="k">Explainer · 3 short videos</div>
  <h2>See how it <em>works.</em></h2>
- <p class="lead">A one-minute look at what your buyers get: a tour built from your plans, an interactive floor plan and a finishes selector, all on one link.</p>
+ <p class="lead">Three quick demos of what your buyers get on one link: the finishes selector, a tour built from your plans and an interactive floor plan.</p>
+ <div class="exg">
  <div class="vid">
-  <video id="exv" src="/explainer/cybersilk-explainer.mp4" poster="/explainer/poster.jpg" playsinline preload="metadata"></video>
-  <button class="play" id="exp" aria-label="Play the explainer video"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>Play explainer · 1:04</span></button>
+  <video id="exv" src="/explainer/01-finishes-selector.mp4" poster="/explainer/01-finishes-selector.jpg" playsinline preload="metadata"></video>
+  <button class="play" id="exp" aria-label="Play video"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><em id="exl" style="font-style:normal">Play · Finishes selector · 0:34</em></span></button>
+ </div>
+ <div class="tabs3" id="ext">
+  <button class="t3 on" data-v="01-finishes-selector" data-t="Finishes selector · 0:34"><img src="/explainer/01-finishes-selector.jpg" alt="" loading="lazy"><span><span class="n">01</span><b>Finishes selector</b><small>Buyers pick their finishes · 0:34</small></span></button>
+  <button class="t3" data-v="02-tour-from-plans" data-t="Tour from your plans · 0:31"><img src="/explainer/02-tour-from-plans.jpg" alt="" loading="lazy"><span><span class="n">02</span><b>Tour from your plans</b><small>Walk it before slab · 0:31</small></span></button>
+  <button class="t3" data-v="03-interactive-floor-plan" data-t="Interactive floor plan · 0:26"><img src="/explainer/03-interactive-floor-plan.jpg" alt="" loading="lazy"><span><span class="n">03</span><b>Interactive floor plan</b><small>Tap a room, be there · 0:26</small></span></button>
+ </div>
  </div>
 </section>
 
@@ -516,11 +531,24 @@ footer a{color:var(--grey)}
 </script>
 <script>
 (function(){
-  var v=document.getElementById('exv'),b=document.getElementById('exp');
-  function play(){b.style.display='none';v.controls=true;v.play()}
-  b.onclick=play;
-  v.addEventListener('pause',function(){if(v.ended){b.style.display='';v.controls=false}});
-  if(location.hash==='#explainer'){window.addEventListener('load',function(){setTimeout(function(){document.getElementById('explainer').scrollIntoView()},60)})}
+  var v=document.getElementById('exv'),b=document.getElementById('exp'),l=document.getElementById('exl'),
+      tabs=[].slice.call(document.querySelectorAll('#ext .t3'));
+  function pick(i,autoplay){
+    var t=tabs[i];tabs.forEach(function(x){x.classList.toggle('on',x===t)});
+    v.src='/explainer/'+t.dataset.v+'.mp4';v.poster='/explainer/'+t.dataset.v+'.jpg';
+    l.textContent=window.innerWidth<600?'Play · '+t.dataset.t.split(' · ').pop():'Play · '+t.dataset.t;
+    if(autoplay){b.style.display='none';v.controls=true;v.play()}else{b.style.display='';v.controls=false}
+  }
+  if(window.innerWidth<600)l.textContent='Play · 0:34';
+  b.onclick=function(){b.style.display='none';v.controls=true;v.play()};
+  tabs.forEach(function(t,i){t.onclick=function(){pick(i,true)}});
+  v.addEventListener('ended',function(){
+    var i=tabs.findIndex(function(x){return x.classList.contains('on')});
+    if(i<tabs.length-1)pick(i+1,true);else pick(0,false);
+  });
+  var h={'#finishes':0,'#tour':1,'#plan':2}[location.hash];
+  if(h!=null)pick(h,false);
+  if(h!=null||location.hash==='#explainer'){window.addEventListener('load',function(){setTimeout(function(){document.getElementById('explainer').scrollIntoView()},60)})}
 })();
 </script>
 </body>
