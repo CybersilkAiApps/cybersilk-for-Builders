@@ -125,6 +125,47 @@ svg.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-
 .ai i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(184,255,44,.2);animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(184,255,44,.05)}}
 
+/* ---------- what you get ---------- */
+.get{padding:120px 6vw 40px}
+.get .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-weight:600}
+.get h2{margin-top:14px;font-weight:900;text-transform:uppercase;font-size:clamp(34px,5.4vw,80px);line-height:.92;letter-spacing:-.045em;max-width:15ch}
+.get h2 em{font-style:normal;background:var(--lime);color:var(--ink);padding:0 .1em}
+.get .lead{margin-top:20px;font-size:17px;line-height:1.5;color:#b9b7b0;max-width:52ch}
+.gwrap{margin-top:54px;display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start}
+.browser{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 40px 90px -40px rgba(184,255,44,.18)}
+.bbar{display:flex;align-items:center;gap:7px;height:42px;padding:0 14px;border-bottom:1px solid var(--line)}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#2a2b28}
+.bbar .url{margin-left:14px;flex:1;max-width:360px;height:26px;border-radius:7px;background:#171815;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:12px;color:#a9a7a0;white-space:nowrap;overflow:hidden}
+.bbar .url b{color:var(--paper);font-weight:500}
+.bbar .url svg{width:11px;height:11px;color:var(--lime)}
+.btabs{display:flex;gap:4px;padding:8px 10px 0;border-bottom:1px solid var(--line)}
+.btab{padding:9px 14px;border-radius:9px 9px 0 0;font-size:12px;color:#7d8079;cursor:pointer;white-space:nowrap}
+.btab.on{background:#f3f1ea;color:var(--ink);font-weight:600}
+.view{position:relative;aspect-ratio:16/10;background:#f3f1ea}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transform:scale(1.02);transition:opacity .5s,transform .8s}
+.view img.contain{object-fit:contain;padding:14px}
+.view img.on{opacity:1;transform:none}
+.view .live{position:absolute;right:12px;bottom:12px;height:34px;padding:0 14px;border-radius:8px;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;text-decoration:none}
+.view .live i{width:7px;height:7px;border-radius:50%;background:var(--lime)}
+.feats{display:flex;flex-direction:column;gap:10px}
+.feat{position:relative;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:20px 22px;cursor:pointer;overflow:hidden;transition:border-color .3s,background .3s}
+.feat .n{font-size:12px;color:var(--grey);font-weight:600;letter-spacing:.08em}
+.feat b{display:block;margin-top:6px;font-size:20px;font-weight:900;text-transform:uppercase;letter-spacing:-.025em;line-height:1.05}
+.feat p{margin-top:8px;font-size:14px;line-height:1.5;color:#a9a7a0}
+.feat .more{max-height:0;opacity:0;overflow:hidden;transition:max-height .45s,opacity .35s}
+.feat ul{list-style:none;margin-top:12px;display:grid;gap:6px}
+.feat li{display:flex;gap:8px;font-size:13px;color:#d9d7d0}
+.feat li svg{flex:none;width:14px;height:14px;color:var(--lime);margin-top:2px}
+.feat a.try{display:inline-flex;margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--lime);text-decoration:none}
+.feat .tm{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--lime)}
+.feat.on{border-color:rgba(184,255,44,.45);background:#11130e}
+.feat.on .n{color:var(--lime)}
+.feat.on .more{max-height:220px;opacity:1}
+.incl{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.incl span{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);font-size:13px;color:#d9d7d0}
+.incl svg{width:13px;height:13px;color:var(--lime)}
+@media (max-width:900px){.gwrap{grid-template-columns:1fr}.get{padding:80px 6vw 20px}.btab{padding:8px 10px;font-size:11px}}
+
 /* ---------- after the story ---------- */
 .after{position:relative;padding:110px 6vw 60px;border-top:1px solid var(--line)}
 .after .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-weight:600}
@@ -170,6 +211,7 @@ footer a{color:var(--grey)}
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
 <symbol id="i-load" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
@@ -188,7 +230,7 @@ footer a{color:var(--grey)}
 
    <nav class="nav" id="nav">
     <a class="logo" href="/" id="logo"><span class="tile">C</span>CYBER<b>SILK</b></a>
-    <div class="links"><a href="#walkthroughs" data-go=".66">Walkthroughs</a><a href="#receptionist" data-go="1">AI Receptionist</a><a href="/tour/12-banksia-ave/">Sample tour</a><a href="/finishes/residence-a/">Finishes selector</a></div>
+    <div class="links"><a href="#get">What you get</a><a href="#walkthroughs" data-go=".66">Walkthroughs</a><a href="#receptionist" data-go="1">AI Receptionist</a><a href="/tour/12-banksia-ave/">Sample tour</a><a href="/finishes/residence-a/">Finishes selector</a></div>
     <a class="btn lime" href="mailto:hello@cybersilk.cloud?subject=Presales%20walkthrough">Book a demo</a>
    </nav>
 
@@ -269,6 +311,33 @@ footer a{color:var(--grey)}
 
  </div>
 </div>
+
+<section class="get" id="get">
+ <div class="k">What you get</div>
+ <h2>One link. <em>Your whole</em> project.</h2>
+ <p class="lead">Every development gets its own Cybersilk project site. Buyers open one link on their phone, pick their finishes, walk the home and explore the plan, all before you've poured the slab.</p>
+ <div class="gwrap">
+  <div class="browser">
+   <div class="bbar"><i></i><i></i><i></i><div class="url"><svg class="ic"><use href="#i-lock"/></svg><span><b>yourproject</b>.cybersilk.online</span></div></div>
+   <div class="btabs" id="btabs"><span class="btab on" data-i="0">Finishes</span><span class="btab" data-i="1">Tour</span><span class="btab" data-i="2">Floor plan</span></div>
+   <div class="view" id="view">
+    <img class="on" style="object-position:left top" src="img/get/finishes.jpg" alt="Finishes selector with benchtop, joinery and flooring options" loading="lazy">
+    <img src="img/get/tour.jpg" alt="3D tour of 12 Banksia Ave built from the plans" loading="lazy">
+    <img class="contain" src="img/get/plan.jpg" alt="Interactive floor plan with clickable rooms" loading="lazy">
+    <a class="live" id="live" href="/finishes/residence-a/"><i></i>Open live demo</a>
+   </div>
+  </div>
+  <div class="feats" id="feats">
+   <div class="feat on" data-i="0" data-href="/finishes/residence-a/"><span class="n">01</span><b>Finishes selector</b><p>Buyers choose benchtops, joinery, flooring and tapware, see it morning and night, and watch the price update.</p>
+    <div class="more"><ul><li><svg class="ic"><use href="#i-check"/></svg>Your real options and upgrade prices</li><li><svg class="ic"><use href="#i-check"/></svg>Ready-made palettes to start from</li><li><svg class="ic"><use href="#i-check"/></svg>Selections sent to you, ready for the consult</li></ul><a class="try" href="/finishes/residence-a/">Try the finishes →</a></div><span class="tm"></span></div>
+   <div class="feat" data-i="1" data-href="/tour/12-banksia-ave/"><span class="n">02</span><b>Tour built from your plans</b><p>A walkthrough of the finished home, room by room, made from your plans and elevations.</p>
+    <div class="more"><ul><li><svg class="ic"><use href="#i-check"/></svg>Street view to backyard, every room</li><li><svg class="ic"><use href="#i-check"/></svg>60-second film plus hero stills</li><li><svg class="ic"><use href="#i-check"/></svg>Checked against your drawings</li></ul><a class="try" href="/tour/12-banksia-ave/">Try the tour →</a></div><span class="tm"></span></div>
+   <div class="feat" data-i="2" data-href="/tour/12-banksia-ave/#plan"><span class="n">03</span><b>Interactive floor plan</b><p>Buyers tap any room on the plan and jump straight into it, so they always know where they're standing.</p>
+    <div class="more"><ul><li><svg class="ic"><use href="#i-check"/></svg>Click a room to visit it</li><li><svg class="ic"><use href="#i-check"/></svg>Live "you are here" marker</li><li><svg class="ic"><use href="#i-check"/></svg>Room sizes and features</li></ul><a class="try" href="/tour/12-banksia-ave/#plan">Try the plan →</a></div><span class="tm"></span></div>
+  </div>
+ </div>
+ <div class="incl"><span><svg class="ic"><use href="#i-check"/></svg>Built from your plans</span><span><svg class="ic"><use href="#i-check"/></svg>Works on any phone</span><span><svg class="ic"><use href="#i-check"/></svg>Your branding</span><span><svg class="ic"><use href="#i-check"/></svg>One shareable link</span><span><svg class="ic"><use href="#i-check"/></svg>Enquiries go to your AI receptionist</span></div>
+</section>
 
 <section class="after" id="services">
  <div class="k">What we do</div>
@@ -401,6 +470,26 @@ footer a{color:var(--grey)}
   tab0.onclick=function(){go(.62)};tab1.onclick=function(){go(1)};
   [].forEach.call(document.querySelectorAll('[data-go]'),function(a){a.onclick=function(e){e.preventDefault();go(+a.dataset.go)}});
   raf=requestAnimationFrame(tick);
+})();
+/* what you get: tabs + auto-rotate */
+(function(){
+  var feats=[].slice.call(document.querySelectorAll('.feat')),tabs=[].slice.call(document.querySelectorAll('.btab')),
+      imgs=[].slice.call(document.querySelectorAll('#view img')),live=document.getElementById('live'),cur=0,start=0,raf=0,DUR=6000,paused=false,seen=false;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(i){cur=i;start=performance.now();
+    feats.forEach(function(f,j){f.classList.toggle('on',j===i);f.querySelector('.tm').style.width='0'});
+    tabs.forEach(function(t,j){t.classList.toggle('on',j===i)});
+    imgs.forEach(function(im,j){im.classList.toggle('on',j===i)});
+    live.href=feats[i].dataset.href;}
+  function tick(now){
+    if(!paused&&seen&&!still){var k=(now-start)/DUR; feats[cur].querySelector('.tm').style.width=Math.min(100,k*100)+'%'; if(k>=1)show((cur+1)%3);}
+    else start=now-(parseFloat(feats[cur].querySelector('.tm').style.width)||0)/100*DUR;
+    raf=requestAnimationFrame(tick);}
+  feats.forEach(function(f,i){f.addEventListener('click',function(e){if(e.target.closest('a'))return;show(i);paused=true;})});
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i);paused=true;})});
+  var box=document.getElementById('get');
+  new IntersectionObserver(function(es){seen=es[0].isIntersecting},{threshold:.35}).observe(box);
+  show(0);raf=requestAnimationFrame(tick);
 })();
 </script>
 </body>
