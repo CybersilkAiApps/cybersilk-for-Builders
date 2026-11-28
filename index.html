@@ -126,6 +126,18 @@ svg.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(184,255,44,.05)}}
 
 /* ---------- what you get ---------- */
+.ex{padding:120px 6vw 20px;scroll-margin-top:0}
+.ex .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-weight:600}
+.ex h2{margin-top:14px;font-weight:900;text-transform:uppercase;font-size:clamp(34px,5.4vw,80px);line-height:.92;letter-spacing:-.045em;max-width:15ch}
+.ex h2 em{font-style:normal;background:var(--lime);color:var(--ink);padding:0 .1em}
+.ex .lead{margin-top:20px;font-size:17px;line-height:1.5;color:#b9b7b0;max-width:56ch}
+.ex .vid{position:relative;margin-top:36px;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 40px 90px -40px rgba(184,255,44,.25);aspect-ratio:16/9}
+.ex video{display:block;width:100%;height:100%;object-fit:cover}
+.ex .play{position:absolute;inset:0;display:grid;place-items:end start;padding:clamp(14px,2.4vw,32px);border:0;background:linear-gradient(180deg,rgba(5,5,5,0) 40%,rgba(5,5,5,.55));cursor:pointer;color:var(--paper)}
+.ex .play span{display:flex;align-items:center;gap:12px;background:var(--lime);color:var(--ink);font:600 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;height:58px;padding:0 26px 0 20px;border-radius:999px;box-shadow:0 10px 40px rgba(0,0,0,.5);transition:transform .2s}
+.ex .play:hover span{transform:scale(1.05)}
+.ex .play svg{width:20px;height:20px}
+@media (max-width:900px){.ex{padding:80px 6vw 10px}.ex .play span{height:40px;font-size:11px;padding:0 18px 0 14px}.ex .play svg{width:16px;height:16px}}
 .get{padding:120px 6vw 40px}
 .get .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-weight:600}
 .get h2{margin-top:14px;font-weight:900;text-transform:uppercase;font-size:clamp(34px,5.4vw,80px);line-height:.92;letter-spacing:-.045em;max-width:15ch}
@@ -230,7 +242,7 @@ footer a{color:var(--grey)}
 
    <nav class="nav" id="nav">
     <a class="logo" href="/" id="logo"><span class="tile">C</span>CYBER<b>SILK</b></a>
-    <div class="links"><a href="#get">What you get</a><a href="#walkthroughs" data-go=".66">Walkthroughs</a><a href="#receptionist" data-go="1">AI Receptionist</a><a href="/tour/12-banksia-ave/">Sample tour</a><a href="/finishes/residence-a/">Finishes selector</a></div>
+    <div class="links"><a href="#explainer">Explainer</a><a href="#get">What you get</a><a href="#walkthroughs" data-go=".66">Walkthroughs</a><a href="#receptionist" data-go="1">AI Receptionist</a><a href="/tour/12-banksia-ave/">Sample tour</a><a href="/finishes/residence-a/">Finishes selector</a></div>
     <a class="btn lime" href="mailto:hello@cybersilk.cloud?subject=Presales%20walkthrough">Book a demo</a>
    </nav>
 
@@ -311,6 +323,16 @@ footer a{color:var(--grey)}
 
  </div>
 </div>
+
+<section class="ex" id="explainer">
+ <div class="k">Explainer · 60 seconds</div>
+ <h2>See how it <em>works.</em></h2>
+ <p class="lead">A one-minute look at what your buyers get: a tour built from your plans, an interactive floor plan and a finishes selector, all on one link.</p>
+ <div class="vid">
+  <video id="exv" src="/explainer/cybersilk-explainer.mp4" poster="/explainer/poster.jpg" playsinline preload="metadata"></video>
+  <button class="play" id="exp" aria-label="Play the explainer video"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>Play explainer · 1:04</span></button>
+ </div>
+</section>
 
 <section class="get" id="get">
  <div class="k">What you get</div>
@@ -490,6 +512,15 @@ footer a{color:var(--grey)}
   var box=document.getElementById('get');
   new IntersectionObserver(function(es){seen=es[0].isIntersecting},{threshold:.35}).observe(box);
   show(0);raf=requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function(){
+  var v=document.getElementById('exv'),b=document.getElementById('exp');
+  function play(){b.style.display='none';v.controls=true;v.play()}
+  b.onclick=play;
+  v.addEventListener('pause',function(){if(v.ended){b.style.display='';v.controls=false}});
+  if(location.hash==='#explainer'){window.addEventListener('load',function(){setTimeout(function(){document.getElementById('explainer').scrollIntoView()},60)})}
 })();
 </script>
 </body>
