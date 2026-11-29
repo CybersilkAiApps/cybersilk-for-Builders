@@ -627,9 +627,12 @@ footer a{color:var(--grey)}
         f.className='cf done';
         f.innerHTML='<h3>Thanks, '+d.name.split(' ')[0].replace(/[<>&"]/g,'')+'.</h3><p>Your enquiry is with us. We\'ll reply to '+d.email.replace(/[<>&"]/g,'')+' within one business day.</p>';
       })
-      .catch(function(){
+      .catch(function(err){
         b.disabled=false;b.textContent='Send enquiry';
-        msg('Sorry, that didn\'t send. Please email hello@cybersilk.cloud instead.','err');
+        var m=String(err&&err.message||'');
+        if(/activat/i.test(m))msg('Form not activated yet: check hello@cybersilk.cloud for the FormSubmit "Activate Form" email.','err');
+        else msg('Sorry, that didn\'t send. Please email hello@cybersilk.cloud instead.','err');
+        if(window.console)console.warn('Form error:',m);
       });
   });
 })();
