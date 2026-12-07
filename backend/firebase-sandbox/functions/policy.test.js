@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {authorized,ownsOrder,checkoutEligible,validSession,verifiedPayment,returnUrl} from './policy.js';
+const id='example',order={environment:'sandbox',ownerUid:'a',attempt:'attempt',synthetic:true,scope:'approved_test',status:'approved',productionBlocked:true};
+const metadata={brand:'cybersilk',environment:'sandbox',order_id:id,attempt:'attempt'};
+const session={livemode:false,mode:'payment',currency:'aud',client_reference_id:id,metadata,amount_subtotal:80000,automatic_tax:{enabled:true,status:'complete'},status:'complete',payment_status:'paid',total_details:{amount_tax:8000},amount_total:88000,payment_intent:'pi_test'};
+const pi={id:'pi_test',livemode:false,status:'succeeded',currency:'aud',amount_received:88000,metadata};
+test('deny anonymous and unverified testers',()=>{assert.equal(authorized(null),false);assert.equal(authorized({cybersilkTester:true,email_verified:false}),false);assert.equal(authorized({cybersilkTester:true,email_verified:true},true),false);});
+test('project ownership',()=>{assert.equal(ownsOrder(order,'a'),true);assert.equal(ownsOrder(order,'b'),false);});
+test('scope and production guards',()=>{assert.equal(checkoutEligible(order),true);for(const patch of [{scope:'pending'},{synthetic:false},{productionBlocked:false},{riskHold:true},{status:'paid_test'},{environment:'live'}])assert.equal(checkoutEligible({...order,...patch}),false);});
+test('valid paid session',()=>assert.equal(verifiedPayment(session,pi,order,id),true));
+test('reject tampered or live payment',()=>{for(const patch of [{livemode:true},{amount_subtotal:1},{currency:'usd'},{client_reference_id:'other'},{payment_status:'unpaid'},{amount_total:1},{metadata:{...metadata,attempt:'bad'}}])assert.equal(verifiedPayment({...session,...patch},pi,order,id),false);assert.equal(verifiedPayment(session,{...pi,amount_received:1},order,id),false);});
+test('return URL rejects credentials and HTTP',()=>{assert.throws(()=>returnUrl('http://example.com/'));assert.throws(()=>returnUrl('https://a:b@example.com/'));assert.equal(returnUrl('https://example.com/'),'https://example.com/');});
