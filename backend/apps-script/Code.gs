@@ -63,6 +63,6 @@ function issueOffer(ss,auditId,token){
  const email=String(leads.getRange(lead.getRow(),4).getValue()).toLowerCase();
  const rows=sh.getLastRow()>1?sh.getRange(2,1,sh.getLastRow()-1,10).getValues():[];
  for(const r of rows){const l=findRow(leads,String(r[1]));if(l&&String(leads.getRange(l.getRow(),4).getValue()).toLowerCase()===email)return {};}
- const now=Date.now(),expires=new Date(now+20*60000).toISOString();sh.appendRow([key,leadId,new Date(now).toISOString(),expires,'issued','','',800,'Pending eligibility review','']);SpreadsheetApp.flush();
+ const now=Date.now(),expires=new Date(now+30*60000).toISOString();sh.appendRow([key,leadId,new Date(now).toISOString(),expires,'issued','','',800,'Pending eligibility review','']);SpreadsheetApp.flush();
  return {offer:{expires_at:expires,server_now:new Date(now).toISOString()}};
 }
