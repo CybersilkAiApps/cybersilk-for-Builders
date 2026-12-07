@@ -1,0 +1,37 @@
+name: Finishes browser QA
+on:
+  push:
+    branches: [finishes-live-room-previews]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - name: Install browser
+        run: npx playwright install --with-deps ${{ matrix.mode == 'mobile' && 'webkit' || 'chromium' }}
+      - name: Start local server
+        run: |
+          python3 -m http.server 8765 > /tmp/finishes-server.log 2>&1 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8765/finishes/residence-a/ > /dev/null
+      - name: Run browser QA
+        env:
+          QA_MODE: ${{ matrix.mode }}
+        run: node tests/finishes-visual.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: finishes-qa-${{ matrix.mode }}
+          path: qa-artifacts/
+          if-no-files-found: warn
