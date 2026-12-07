@@ -14,6 +14,8 @@ function setupProductionIntake(){
 const PRODUCTION_DOC_KEYS_=['floor_plans','exterior_elevations','interior_elevations','sections','finishes','site_plan','landscape','reference_images','model'];
 function createProductionPackage_(manifest, trustedStagingFolderId){
  // Call only after authenticating customer and validating project ownership.
+ // Fail closed until a trusted scanner and authenticated staging service are deployed.
+ if(PropertiesService.getScriptProperties().getProperty('PRODUCTION_INTAKE_ENABLED')!=='true')throw Error('Production intake disabled');
  const lock=LockService.getScriptLock();lock.waitLock(10000);
  try{
  const rootId=PropertiesService.getScriptProperties().getProperty('PRODUCTION_ROOT_ID');
@@ -29,6 +31,9 @@ function createProductionPackage_(manifest, trustedStagingFolderId){
  if(record[6])throw Error('Project already has a package; review manually');
  if(!Array.isArray(manifest.documents)||manifest.documents.length!==PRODUCTION_DOC_KEYS_.length)throw Error('All categories must be answered');
  const staged=DriveApp.getFolderById(trustedStagingFolderId);
+ // The legacy bridge cannot attest malware scan results or authenticated ownership.
+ // Do not allow it to copy untrusted documents into the agent-accessible production root.
+ throw Error('Secure staging and scan attestation integration required');
  const docs=[],used=new Set(),files=[];
  for(const key of PRODUCTION_DOC_KEYS_){
  const entries=manifest.documents.filter(d=>d.category===key);
