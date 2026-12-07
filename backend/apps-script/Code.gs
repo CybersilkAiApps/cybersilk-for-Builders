@@ -3,7 +3,7 @@
 const VERSION='2026-12-07';
 const PILLARS=['Spatial clarity','Material realism','Views & orientation','Lifestyle immersion','Digital experience'];
 const SERVICES=['3D floorplans and interactive walkthroughs','Architectural renders and finishes selectors','Site-specific architectural visualisation','Lifestyle renders and walkthroughs','Interactive project websites and walkthroughs'];
-function doGet(){return ContentService.createTextOutput(JSON.stringify({service:'CyberSilk audit intake',version:VERSION})).setMimeType(ContentService.MimeType.JSON);}
+function doGet(){return ContentService.createTextOutput(JSON.stringify({service:'CyberSilk audit intake',version:'3.0',offers_enabled:offerEnabled(),offer_duration_minutes:30,database_configured:Boolean(PropertiesService.getScriptProperties().getProperty('DATABASE_ID'))})).setMimeType(ContentService.MimeType.JSON);}
 function doPost(e){
  const response=(ok,extra)=>ContentService.createTextOutput(JSON.stringify(Object.assign({ok:ok},extra||{}))).setMimeType(ContentService.MimeType.JSON);
  let lock;
@@ -11,6 +11,7 @@ function doPost(e){
   if(!e||!e.postData||e.postData.length>12000)return response(false,{error:'Invalid request'});
   const d=JSON.parse(e.postData.contents);
   if(d.action==='reserve'){const id=PropertiesService.getScriptProperties().getProperty('DATABASE_ID');if(!id)throw Error('Configuration missing');lock=LockService.getScriptLock();if(!lock.tryLock(10000))return response(false,{error:'Please retry'});return offerAction(d,SpreadsheetApp.openById(id),response);}
+  if(d.action==='audit_v3'){const id=PropertiesService.getScriptProperties().getProperty('DATABASE_ID');if(!id)throw Error('Configuration missing');lock=LockService.getScriptLock();if(!lock.tryLock(10000))return response(false,{error:'Please retry'});return auditV3(d,SpreadsheetApp.openById(id),response);}
   if(d.action!=='audit')return response(false,{error:'Unsupported action'});
   const name=String(d.name||'').trim(),email=String(d.email||'').trim().toLowerCase(),company=String(d.company||'').trim(),url=String(d.project_url||'').trim();
   if(!name||name.length>100||!company||company.length>200||email.length>254||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||url.length>1000||(url&&!/^https?:\/\//i.test(url))||d.privacy_acknowledged!==true||d.notice_version!==VERSION||!Array.isArray(d.answers)||d.answers.length!==5||!d.answers.every(x=>Number.isInteger(x)&&x>=1&&x<=5)||!/^[a-f0-9-]{36}$/i.test(String(d.request_id||'')))return response(false,{error:'Invalid audit fields'});
@@ -65,4 +66,21 @@ function issueOffer(ss,auditId,token){
  for(const r of rows){const l=findRow(leads,String(r[1]));if(l&&String(leads.getRange(l.getRow(),4).getValue()).toLowerCase()===email)return {};}
  const now=Date.now(),expires=new Date(now+30*60000).toISOString();sh.appendRow([key,leadId,new Date(now).toISOString(),expires,'issued','','',800,'Pending eligibility review','']);SpreadsheetApp.flush();
  return {offer:{expires_at:expires,server_now:new Date(now).toISOString()}};
+}
+
+const V3_KEYS=['spatial','emotion','finishes','layout','remote'];
+const V3_PILLARS=['Floor-Plan & Spatial Clarity','Off-the-Plan Emotional Connection','Finishes & Upgrade Visualisation','Layout & Facade Customisation','Remote & Stakeholder Alignment'];
+const V3_FOCUS=['Custom Homes','Townhouses','Volume Builds','Luxury Builds','Off-the-Plan Developments'];
+function auditV3(d,ss,response){
+ const name=String(d.name||'').trim(),email=String(d.email||'').trim().toLowerCase(),company=String(d.company||'').trim(),id=String(d.request_id||'');
+ const scores=V3_KEYS.map(k=>d.pillarScores&&d.pillarScores[k]);
+ if(!name||name.length>100||!company||company.length>200||email.length>254||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||!V3_FOCUS.includes(d.focus)||!scores.every(x=>Number.isInteger(x)&&x>=1&&x<=5)||d.privacy_acknowledged!==true||d.notice_version!=='2026-12-07-v3'||!/^[a-f0-9-]{36}$/i.test(id))return response(false,{error:'Invalid audit fields'});
+ const leads=ss.getSheetByName('Audit Leads'),leadId='lead-'+id;
+ let sh=ss.getSheetByName('Audit Results v3');
+ if(!sh){sh=ss.insertSheet('Audit Results v3');sh.appendRow(['Audit ID','Lead ID','Completed UTC','Primary focus',...V3_PILLARS,'Total score','Stage','Lowest pillar','Source']);sh.setFrozenRows(1);sh.getRange(1,1,1,13).setFontWeight('bold').setBackground('#eeeeee');}
+ if(findRow(sh,id))return response(true,Object.assign({audit_id:id},issueOffer(ss,id,d.offer_token)));
+ const safe=v=>/^[=+@\-\t\r]/.test(v)?"'"+v:v,now=new Date().toISOString(),total=scores.reduce((a,b)=>a+b,0),lowest=V3_PILLARS[scores.indexOf(Math.min(...scores))];
+ if(!findRow(leads,leadId))leads.appendRow([leadId,now,safe(name),safe(email),safe(company),'','yes','2026-12-07-v3',d.followup_requested===true?'yes':'no','cybersilk-buyer-confidence-audit',['A','B','C'].includes(d.variant)?d.variant:'']);
+ sh.appendRow([id,leadId,now,d.focus,...scores,total,total<=11?'High Friction (Early Deposit Hesitation)':total<=18?'Moderate Friction (Selection & Approval Bottleneck)':'Low Friction (High Buyer Clarity)',lowest,'cybersilk-buyer-confidence-audit']);
+ SpreadsheetApp.flush();return response(true,Object.assign({audit_id:id},issueOffer(ss,id,d.offer_token)));
 }
