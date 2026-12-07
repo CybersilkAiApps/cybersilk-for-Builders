@@ -87,7 +87,7 @@ footer.band{padding-block:18px;font-size:13px;color:var(--mute);border-top:1px s
 
 <section class="band intro"><div class="wrap">
 <h1>Make Residence A yours</h1>
-<p>Explore finishes room by room. Customise the kitchen and preview finish colours in the bathroom, bedroom, living areas, exterior and outdoor spaces.</p>
+<p>Explore finishes room by room. Customise the kitchen and preview textured finishes in the bathroom, bedroom, living areas, exterior and outdoor spaces.</p>
 </div></section>
 
 <section class="band"><div class="wrap"><h2 style="font-size:20px;margin:0">Choose a space</h2><div class="room-nav" id="roomNav" role="group" aria-label="Choose a room"></div></div></section><section class="band" id="kitchenSection"><div class="wrap main">
@@ -106,7 +106,7 @@ footer.band{padding-block:18px;font-size:13px;color:var(--mute);border-top:1px s
 </div>
 </div></section>
 
-<section class="band" id="otherRoom" hidden><div class="wrap main"><div><div class="stage room-live-stage" id="roomStage" role="img" aria-label="Room finish preview"><canvas id="roomCanvas" width="1592" height="900"></canvas><div class="light" role="group" aria-label="Room lighting"><button id="roomMorning" type="button" aria-pressed="true">Morning</button><button id="roomDusk" type="button" aria-pressed="false">Dusk</button></div><div class="cap"><span id="roomCap" aria-live="polite"></span></div></div><div class="row" role="group" aria-label="Room view"><button type="button" class="chip" id="roomPrimary" aria-pressed="true">Main view</button><button type="button" class="chip" id="roomSecondary" aria-pressed="false">Detail view</button></div><p class="note" id="roomViewNote">Illustrative colour and lighting preview using the sample property imagery. Materials are not physically re-rendered; exact texture and reflectance may differ.</p></div><div class="panel"><h2 id="roomTitle"></h2><h2>Start from a palette</h2><div id="roomPresets" class="presets" role="group" aria-label="Room palettes"></div><div id="roomCats"></div><div class="total"><div><small>Selected finishes</small><b>Quote required</b></div></div><p class="note">Selections are included in your selection board.</p></div></div></section><section class="lower band"><div class="wrap">
+<section class="band" id="otherRoom" hidden><div class="wrap main"><div><div class="stage room-live-stage" id="roomStage" role="img" aria-label="Room finish preview"><canvas id="roomCanvas" width="1592" height="900"></canvas><div class="light" role="group" aria-label="Room lighting"><button id="roomMorning" type="button" aria-pressed="true">Morning</button><button id="roomDusk" type="button" aria-pressed="false">Dusk</button></div><div class="cap"><span id="roomCap" aria-live="polite"></span></div></div><div class="row" role="group" aria-label="Room view"><button type="button" class="chip" id="roomPrimary" aria-pressed="true">Main view</button><button type="button" class="chip" id="roomSecondary" aria-pressed="false">Detail view</button></div><p class="note" id="roomViewNote">Illustrative textured finish preview using sample property imagery and real diffuse textures. Surface perspective, reflectance and lighting are approximations, not exact supplier renders.</p></div><div class="panel"><h2 id="roomTitle"></h2><h2>Start from a palette</h2><div id="roomPresets" class="presets" role="group" aria-label="Room palettes"></div><div id="roomCats"></div><div class="total"><div><small>Selected finishes</small><b>Quote required</b></div></div><p class="note">Selections are included in your selection board.</p></div></div></section><section class="lower band"><div class="wrap">
 <div>
 <h2 style="font-size:24px;margin:0 0 8px">Your selection</h2>
 <table><thead><tr><th>Item</th><th>Finish</th><th class="n">Price</th></tr></thead><tbody id="sum"></tbody><tbody id="roomSummary"></tbody><tfoot><tr><td colspan="2">Kitchen upgrades (sample prices)</td><td class="n" id="sumt"></td></tr></tfoot></table>
@@ -122,7 +122,7 @@ footer.band{padding-block:18px;font-size:13px;color:var(--mute);border-top:1px s
 <button class="btn" type="submit">Save my selection</button>
 </form>
 <div class="ok" id="ok" aria-live="polite"></div>
-<p class="note">Sample properties and kitchen prices for demonstration. Other-room selections are unpriced; their live previews approximate finish colours rather than exact supplier materials. Images are visualisations; final finishes may vary. This demo doesn't send your details anywhere.</p>
+<p class="note">Sample properties and kitchen prices for demonstration. Other-room selections are unpriced; previews use illustrative texture references rather than exact supplier materials. Images are visualisations; final finishes may vary. This demo doesn't send your details anywhere.</p>
 </div>
 </div></section>
 
@@ -169,6 +169,18 @@ const regions=[
  [[region('#d9cfbd',[480,532,562,503,562,590,753,520,753,435,806,410,806,527,510,651,480,615])],[],[region('#272727',[562,503,753,434,753,520,562,593],[[568,507,654,477,654,553,568,585],[661,474,747,442,747,517,661,550]])]]
  ]
 ];
+// Local CC0 diffuse textures; approximate material classes, not exact supplier products.
+const materialFiles={'Warm limestone':'stone','White porcelain':'porcelain','Charcoal stone':'slate','Natural oak':'oak','Chalk white':'plaster','Walnut':'walnut','Brushed brass':'metal','Brushed nickel':'metal','Matte black':'metal','Light oak':'oak-floor','Smoked oak':'smoked-oak','Wool carpet':'wool','Warm white':'plaster','Soft sage':'plaster','Stone grey':'plaster','Polished concrete':'concrete','Spotted gum':'decking','Natural timber':'oak','Composite charcoal':'decking','Grey concrete':'concrete','Sandstone':'paving','Charcoal':'plaster'};
+const materialCache=new Map();
+function textureData(name){
+ if(!materialCache.has(name))materialCache.set(name,load('materials/'+name+'.jpg').then(img=>{
+  const c=document.createElement('canvas');c.width=c.height=256;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,256,256);
+  const data=ctx.getImageData(0,0,256,256).data;let sum=0;const light=new Float32Array(65536);for(let i=0;i<light.length;i++){let p=i*4;light[i]=.2126*data[p]+.7152*data[p+1]+.0722*data[p+2];sum+=light[i]}
+  const mean=Math.max(1,sum/light.length);return {light,mean};
+ }).catch(err=>{materialCache.delete(name);throw err}));
+ return materialCache.get(name);
+}
+function textureMod(map,x,y,period){let tx=Math.floor(((x%period+period)%period)*256/period),ty=Math.floor(((y%period+period)%period)*256/period);return Math.max(.55,Math.min(1.55,map.light[ty*256+tx]/map.mean))}
 function tracePath(ctx,coords,sx,sy){ctx.moveTo(coords[0]*sx,coords[1]*sy);for(let j=2;j<coords.length;j+=2)ctx.lineTo(coords[j]*sx,coords[j+1]*sy);ctx.closePath()}
 function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))}
 function tintPixel(r,g,b,source,target){const lum=(a,b,c)=>.2126*a+.7152*b+.0722*c;const ratio=lum(r,g,b)/Math.max(1,lum(...source));const sheen=Math.max(0,(ratio-1.18)*.22);return target.map(v=>Math.round(Math.max(0,Math.min(255,v*ratio+255*sheen))))}
@@ -177,7 +189,8 @@ async function drawRoom(){
  const n=++roomDrawN,i=activeRoom,v=roomView,night=roomDusk,selection=[...roomSelections[i]],r=rooms[i],canvas=$('roomCanvas');
  const name=r[v===0?1:2],caption=$('roomCap');caption.textContent='Loading preview…';
  try{
-  const img=await load('/tour/12-banksia-ave/img/'+name);
+  const names=r[3].map((c,j)=>materialFiles[c[1][selection[j]]]);
+  const [img,...maps]=await Promise.all([load('/tour/12-banksia-ave/img/'+name),...names.map(textureData)]);
   if(n!==roomDrawN||activeRoom!==i)return;
   const width=Math.min(1592,img.naturalWidth),height=Math.round(width*img.naturalHeight/img.naturalWidth),sx=width/1592,sy=height/900;
   const work=document.createElement('canvas');work.width=width;work.height=height;
@@ -187,12 +200,19 @@ async function drawRoom(){
   regions[i][v].forEach((group,j)=>{const target=rgb(colours[r[3][j][1][selection[j]]]);group.forEach(surface=>{
     mx.clearRect(0,0,width,height);mx.beginPath();tracePath(mx,surface.outer,sx,sy);surface.holes.forEach(h=>tracePath(mx,h,sx,sy));mx.fillStyle='#fff';mx.fill('evenodd');
     const alpha=mx.getImageData(0,0,width,height).data,ref=rgb(surface.colour);
-    for(let p=0;p<alpha.length;p+=4){const a=alpha[p+3]/255;if(!a)continue;const changed=tintPixel(source.data[p],source.data[p+1],source.data[p+2],ref,target);for(let c=0;c<3;c++)out.data[p+c]=Math.round(out.data[p+c]*(1-a)+changed[c]*a)}
+    for(let p=0;p<alpha.length;p+=4){const a=alpha[p+3]/255;if(!a)continue;const changed=tintPixel(source.data[p],source.data[p+1],source.data[p+2],ref,target);
+      const x=(p/4)%width,y=Math.floor(p/4/width);
+      // Apply real texture detail within each surface, retaining the source photo's lighting.
+      // Screen-space projection is an approximation; true perspective/roughness requires 3D geometry.
+      const period=Math.max(32,(names[j]==='wool'?110:names[j]==='metal'?90:440)*sx);
+      const strength=names[j]==='plaster'||names[j]==='metal'?.24:.72;
+      const m=1+(textureMod(maps[j],x,y,period)-1)*strength;
+      for(let c=0;c<3;c++)out.data[p+c]=Math.round(out.data[p+c]*(1-a)+Math.max(0,Math.min(255,changed[c]*m))*a)}
   })});
   if(night)for(let p=0;p<out.data.length;p+=4){out.data[p]*=.69;out.data[p+1]*=.67;out.data[p+2]*=.77}
   if(n!==roomDrawN||activeRoom!==i)return;
   ctx.putImageData(out,0,0);canvas.width=width;canvas.height=height;canvas.getContext('2d').drawImage(work,0,0);
-  caption.textContent=r[0]+' · '+(v===0?'Main':'Detail')+' · '+(night?'Dusk approximation':'Morning')+' · Colour preview';
+  caption.textContent=r[0]+' · '+(v===0?'Main':'Detail')+' · '+(night?'Dusk approximation':'Morning')+' · Textured preview';
   $('roomStage').setAttribute('aria-label',r[0]+' illustrative finish preview: '+r[3].map((c,j)=>c[0]+' '+c[1][selection[j]]).join(', '));
  }catch(e){if(n===roomDrawN)caption.textContent='Preview unavailable. Try another view.'}
 }
@@ -204,7 +224,7 @@ function renderRoom(){
  const r=rooms[activeRoom];$('roomTitle').textContent=r[0]+' finishes';
  $('roomPresets').innerHTML=roomPalettes.map((p,i)=>'<button type="button" class="chip" data-room-preset="'+i+'" aria-pressed="'+p.s.every((v,j)=>v===roomSelections[activeRoom][j])+'">'+p.n+'</button>').join('');
  $('roomPresets').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{roomSelections[activeRoom]=[...roomPalettes[i].s];renderRoom();$('roomPresets').children[i].focus()});
- $('roomCats').innerHTML=r[3].map((c,j)=>'<div class="cat"><div class="cat-head"><b>'+esc(c[0])+'</b><span>'+esc(c[1][roomSelections[activeRoom][j]])+' · <em>Quote</em></span></div><div class="sw" role="group" aria-label="'+esc(c[0])+'">'+c[1].map((v,k)=>'<button type="button" aria-pressed="'+(k===roomSelections[activeRoom][j])+'" aria-label="'+esc(c[0]+': '+v)+'"><span class="dot" style="background-color:'+colours[v]+'"></span>'+esc(v)+'</button>').join('')+'</div></div>').join('');
+ $('roomCats').innerHTML=r[3].map((c,j)=>'<div class="cat"><div class="cat-head"><b>'+esc(c[0])+'</b><span>'+esc(c[1][roomSelections[activeRoom][j]])+' · <em>Quote</em></span></div><div class="sw" role="group" aria-label="'+esc(c[0])+'">'+c[1].map((v,k)=>'<button type="button" aria-pressed="'+(k===roomSelections[activeRoom][j])+'" aria-label="'+esc(c[0]+': '+v)+'"><span class="dot" style="background-color:'+colours[v]+';background-image:linear-gradient(135deg, '+colours[v]+'66,'+colours[v]+'33),url(materials/'+materialFiles[v]+'.jpg);background-size:cover;background-blend-mode:multiply"></span>'+esc(v)+'</button>').join('')+'</div></div>').join('');
  Array.from($('roomCats').children).forEach((section,j)=>section.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>chooseRoomFinish(j,k)));
  updateRoomView();
 }
