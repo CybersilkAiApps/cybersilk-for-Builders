@@ -77,6 +77,8 @@ footer.band{padding-block:18px;font-size:13px;color:var(--mute);border-top:1px s
 @media(prefers-reduced-motion:reduce){.stage canvas{transition:none}}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.stage{top:0;z-index:3;border-radius:0 0 12px 12px;margin-inline:calc(-1*max(5vw,16px))}.lower .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.stage{aspect-ratio:auto;height:38svh}.two{grid-template-columns:minmax(0,1fr)}.dot{width:44px;height:44px}}
+
+.room-nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 22px}.room-nav .chip{min-height:46px}.room-stage{display:grid;gap:12px;min-width:0}.room-stage img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:var(--soft);border-radius:12px}.room-stage .detail{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.room-stage .detail img{aspect-ratio:4/3}.room-stage figure{margin:0}.room-stage figcaption{font-size:12px;color:var(--mute);margin-top:6px}.room-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding-bottom:32px}.room-choice{display:flex;flex-wrap:wrap;gap:8px}.room-choice button{display:flex;align-items:center;gap:8px;text-align:left;max-width:100%}.sample-dot{width:22px;height:22px;border:1px solid #777;border-radius:50%;flex-shrink:0}.room-panel h2{margin-top:0}.room-notice{padding:12px;border:1px solid var(--line);border-radius:8px;color:var(--mute);font-size:13px}.room-board{display:grid;gap:8px}.board-item{display:flex;gap:8px;align-items:center;font-size:14px}.room-panel .cat-head{align-items:flex-start}.room-panel .cat-head span{font-size:13px}[hidden]{display:none!important}@media(max-width:900px){.room-layout{grid-template-columns:minmax(0,1fr)}.room-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.room-nav button{padding:8px}.room-nav button:first-child{grid-column:1/-1}.stage{margin-inline:0;position:relative;top:auto;z-index:auto;aspect-ratio:1500/996;height:auto;border-radius:12px}.stage canvas{object-fit:contain}}
 </style>
 </head>
 <body>
@@ -84,10 +86,10 @@ footer.band{padding-block:18px;font-size:13px;color:var(--mute);border-top:1px s
 
 <section class="band intro"><div class="wrap">
 <h1>Make Residence A yours</h1>
-<p>Choose the finishes for your kitchen and living level. Mix any benchtop, joinery, floor and tapware, see it morning and night, and watch your price update.</p>
+<p>Explore finishes room by room. Customise the kitchen with live visual previews, then build a selection board for the bathroom, bedroom, living areas, exterior and outdoor spaces.</p>
 </div></section>
 
-<section class="band"><div class="wrap main">
+<section class="band"><div class="wrap"><h2 style="font-size:20px;margin:0">Choose a space</h2><div class="room-nav" id="roomNav" role="group" aria-label="Choose a room"></div></div></section><section class="band" id="kitchenSection"><div class="wrap main">
 <div class="stage" id="stage" role="img" aria-label="Photo of the Residence A kitchen in your chosen scheme">
 <canvas id="ca" width="1500" height="996"></canvas>
 <canvas id="cb" width="1500" height="996" style="opacity:0"></canvas>
@@ -103,10 +105,10 @@ footer.band{padding-block:18px;font-size:13px;color:var(--mute);border-top:1px s
 </div>
 </div></section>
 
-<section class="lower band"><div class="wrap">
+<section class="band" id="otherRoom" hidden><div class="wrap room-layout"><div class="room-stage"><figure><img id="roomImage" alt="" width="800" height="500"><figcaption>Illustrative room reference from the CyberSilk Banksia Ave sample project, not a live render of selected finishes.</figcaption></figure><div class="detail"><figure><img id="roomDetail" alt="" width="400" height="300"><figcaption>Additional reference view</figcaption></figure><div><strong>Your selected palette</strong><div class="room-board" id="roomBoard"></div></div></div></div><div class="room-panel"><h2 id="roomTitle"></h2><p class="room-notice">Room selection demo: choose finishes to build a specification. The reference images stay unchanged. Project-specific visual previews require additional rendered variants.</p><div id="roomCats"></div></div></div></section><section class="lower band"><div class="wrap">
 <div>
 <h2 style="font-size:24px;margin:0 0 8px">Your selection</h2>
-<table><thead><tr><th>Item</th><th>Finish</th><th class="n">Price</th></tr></thead><tbody id="sum"></tbody><tfoot><tr><td colspan="2">Total upgrades</td><td class="n" id="sumt"></td></tr></tfoot></table>
+<table><thead><tr><th>Item</th><th>Finish</th><th class="n">Price</th></tr></thead><tbody id="sum"></tbody><tbody id="roomSummary"></tbody><tfoot><tr><td colspan="2">Kitchen upgrades (sample prices)</td><td class="n" id="sumt"></td></tr></tfoot></table>
 <div class="row"><button class="btn ghost" id="copy">Copy selection</button><button class="btn ghost" id="reset">Reset to standard</button></div>
 <p class="note" id="copied" aria-live="polite"></p>
 </div>
@@ -119,7 +121,7 @@ footer.band{padding-block:18px;font-size:13px;color:var(--mute);border-top:1px s
 <button class="btn" type="submit">Save my selection</button>
 </form>
 <div class="ok" id="ok" aria-live="polite"></div>
-<p class="note">Sample property and prices for demonstration. Images are visualisations; final finishes may vary. This demo doesn't send your details anywhere.</p>
+<p class="note">Sample properties and kitchen prices for demonstration. Other-room selections are unpriced and reference-only. Images are visualisations; final finishes may vary. This demo doesn't send your details anywhere.</p>
 </div>
 </div></section>
 
@@ -128,6 +130,14 @@ footer.band{padding-block:18px;font-size:13px;color:var(--mute);border-top:1px s
 <script>
 {
 const BASE=1185000;
+const rooms=[["Bathroom","bathroom.jpg","vanity.jpg",[["Wall tiles",["Warm limestone","White porcelain","Charcoal stone"]],["Vanity",["Natural oak","Chalk white","Walnut"]],["Tapware",["Brushed brass","Brushed nickel","Matte black"]]]],["Bedroom","bedroom.jpg","bed_detail.jpg",[["Flooring",["Light oak","Smoked oak","Wool carpet"]],["Wall finish",["Warm white","Soft sage","Stone grey"]],["Wardrobe joinery",["Natural oak","Chalk white","Walnut"]]]],["Living & dining","living.jpg","dining.jpg",[["Flooring",["Light oak","Smoked oak","Polished concrete"]],["Wall finish",["Warm white","Soft sage","Stone grey"]],["Joinery",["Natural oak","Chalk white","Walnut"]]]],["Outdoor living","deck.jpg","pool.jpg",[["Decking",["Spotted gum","Natural timber","Composite charcoal"]],["Paving",["Warm limestone","Grey concrete","Sandstone"]],["External accents",["Natural timber","Charcoal","Warm white"]]]],["Exterior","exterior_front.jpg","aerial_rear.jpg",[["Facade",["Warm white","Stone grey","Charcoal"]],["Cladding",["Natural timber","Spotted gum","Chalk white"]],["Window frames",["Matte black","Charcoal","Brushed nickel"]]]]];
+const colours={'Warm limestone':'#c5b49a','White porcelain':'#eeeae2','Charcoal stone':'#3e3c39','Natural oak':'#b88b59','Chalk white':'#e8e4db','Walnut':'#62412d','Brushed brass':'#b89a5b','Brushed nickel':'#bcbfbe','Matte black':'#292929','Light oak':'#d4bb91','Smoked oak':'#80634d','Wool carpet':'#b3a99d','Warm white':'#f3eee1','Soft sage':'#9da892','Stone grey':'#98958f','Polished concrete':'#9b9992','Spotted gum':'#986a45','Natural timber':'#a98253','Composite charcoal':'#454644','Grey concrete':'#999a98','Sandstone':'#c7ae85','Charcoal':'#414141'};
+let activeRoom=-1,roomSelections=rooms.map(r=>r[3].map(()=>0));
+try{const saved=JSON.parse(localStorage.getItem('al-room-selections-v1')||'null');if(Array.isArray(saved)&&saved.length===rooms.length&&rooms.every((r,i)=>Array.isArray(saved[i])&&saved[i].length===r[3].length&&r[3].every((c,j)=>Number.isInteger(saved[i][j])&&c[1][saved[i][j]])))roomSelections=saved}catch(e){}
+function roomSummary(){const body=$('roomSummary');body.replaceChildren();rooms.forEach((r,i)=>r[3].forEach((c,j)=>{const tr=document.createElement('tr');[r[0]+' · '+c[0],c[1][roomSelections[i][j]],'Quote'].forEach((v,k)=>{const td=document.createElement('td');td.textContent=v;if(k===2)td.className='n';tr.append(td)});body.append(tr)}));try{localStorage.setItem('al-room-selections-v1',JSON.stringify(roomSelections))}catch(e){}}
+function renderRoom(){const nav=$('roomNav');nav.replaceChildren();['Kitchen',...rooms.map(r=>r[0])].forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=name;b.setAttribute('aria-pressed',String(activeRoom===i-1));b.onclick=()=>{activeRoom=i-1;renderRoom();nav.children[i].focus()};nav.append(b)});$('kitchenSection').hidden=activeRoom!==-1;$('otherRoom').hidden=activeRoom===-1;if(activeRoom===-1){roomSummary();return}const r=rooms[activeRoom],base='/tour/12-banksia-ave/img/';$('roomTitle').textContent=r[0]+' finishes';$('roomImage').src=base+r[1];$('roomImage').alt=r[0]+' sample visualisation';$('roomDetail').src=base+r[2];$('roomDetail').alt=r[0]+' additional sample view';const cats=$('roomCats'),board=$('roomBoard');cats.replaceChildren();board.replaceChildren();r[3].forEach((c,j)=>{const selected=roomSelections[activeRoom][j],section=document.createElement('section');section.className='cat';const h=document.createElement('div');h.className='cat-head';const b=document.createElement('b');b.textContent=c[0];const s=document.createElement('span');s.textContent=c[1][selected];h.append(b,s);const choices=document.createElement('div');choices.className='room-choice';choices.setAttribute('role','group');choices.setAttribute('aria-label',c[0]);c[1].forEach((v,k)=>{const button=document.createElement('button');button.type='button';button.className='chip';button.setAttribute('aria-pressed',String(k===selected));const dot=document.createElement('span');dot.className='sample-dot';dot.style.backgroundColor=colours[v]||'#aaa';button.append(dot,document.createTextNode(v));button.onclick=()=>{roomSelections[activeRoom][j]=k;renderRoom();$('roomCats').children[j].querySelectorAll('button')[k].focus()};choices.append(button)});section.append(h,choices);cats.append(section);const item=document.createElement('div');item.className='board-item';const dot=document.createElement('span');dot.className='sample-dot';dot.style.backgroundColor=colours[c[1][selected]]||'#aaa';item.append(dot,document.createTextNode(c[0]+': '+c[1][selected]));board.append(item)});roomSummary()}
+function extraCopy(){return rooms.map((r,i)=>r[0]+': '+r[3].map((c,j)=>c[0]+' — '+c[1][roomSelections[i][j]]).join(', ')).join('\n')}
+
 const cats=[
 {id:'bench',name:'Benchtop & splashback',pt:'62% 30%',o:[
  {n:'Calacatta stone',d:'Calacatta-look engineered stone, 20mm, mitred waterfall',p:0,s:'coastal'},
@@ -180,7 +190,7 @@ async function draw(){
    ctx.drawImage(tmp,0,0);
   }
   back.style.opacity=1;$(front).style.opacity=0;front=back.id;
- }catch(e){}
+ }catch(e){if(n===drawN)$('cap').textContent='Preview unavailable. Please try another selection.'}
 }
 function render(){
  $('presets').innerHTML=presets.map((p,i)=>`<button class="chip" data-p="${i}" aria-pressed="${cats.every(c=>p.s[c.id]===sel[c.id])}">${esc(p.n)}</button>`).join('');
@@ -199,10 +209,10 @@ document.addEventListener('click',e=>{
  const p=e.target.closest('[data-p]');if(p){sel=Object.assign({},presets[+p.dataset.p].s);render()}
 });
 $('lm').onclick=()=>{dusk=false;render()};$('ld').onclick=()=>{dusk=true;render()};
-$('reset').onclick=()=>{sel=Object.assign({},std);render()};
-$('copy').onclick=async()=>{const u=cats.reduce((a,c)=>a+c.o[sel[c.id]].p,0);const txt='Ardent Lane Residence A, my finishes\n'+cats.map(c=>{const o=c.o[sel[c.id]];return `${c.name}: ${o.d} (${plus(o.p).toLowerCase()})`}).join('\n')+`\nUpgrades: ${money(u)}\nTotal: ${money(BASE+u)}`;try{await navigator.clipboard.writeText(txt);$('copied').textContent='Selection copied.'}catch(err){$('copied').textContent='Copy isn’t available here.'}};
+$('reset').onclick=()=>{sel=Object.assign({},std);roomSelections=rooms.map(r=>r[3].map(()=>0));render();renderRoom()};
+$('copy').onclick=async()=>{const u=cats.reduce((a,c)=>a+c.o[sel[c.id]].p,0);const txt='Ardent Lane Residence A, my finishes\n'+cats.map(c=>{const o=c.o[sel[c.id]];return `${c.name}: ${o.d} (${plus(o.p).toLowerCase()})`}).join('\n')+`\nUpgrades: ${money(u)}\nTotal: ${money(BASE+u)}`;try{await navigator.clipboard.writeText(txt+'\n\nOther room specifications (quote required)\n'+extraCopy());$('copied').textContent='Selection copied.'}catch(err){$('copied').textContent='Copy isn’t available here.'}};
 $('f').addEventListener('submit',e=>{e.preventDefault();const n=$('fn').value.trim().split(' ')[0]||'there';const ok=$('ok');ok.style.display='block';ok.textContent=`Thanks ${n}. In the live version, your selection is saved, a copy is emailed to you, and a design consult is offered at a time that suits you.`;e.target.style.display='none'});
-render();
+render();renderRoom();
 setTimeout(()=>['coastal','warm','dark','garden','concrete'].forEach(k=>load(`img/${k}-am.jpg`)),400);
 }
 </script>
