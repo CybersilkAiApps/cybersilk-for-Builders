@@ -1,0 +1,4 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {body{@apply bg-[#faf9f6] text-ink antialiased; font-family:Inter,system-ui,sans-serif;} button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{@apply outline outline-2 outline-offset-4 outline-orange-600;} } @layer components {.panel{@apply border border-zinc-200 bg-white shadow-sm rounded-sm p-5 sm:p-8;} .cta{@apply inline-flex items-center justify-center bg-accent text-zinc-950 font-bold px-5 py-3 rounded-sm hover:bg-orange-400 disabled:opacity-50;} .eyebrow{@apply text-xs uppercase tracking-widest font-bold text-orange-800;} .field{@apply w-full border border-zinc-300 rounded-sm bg-white p-3 mt-2;} }
