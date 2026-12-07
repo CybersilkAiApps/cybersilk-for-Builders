@@ -11,3 +11,4 @@ test('scope and production guards',()=>{assert.equal(checkoutEligible(order),tru
 test('valid paid session',()=>assert.equal(verifiedPayment(session,pi,order,id),true));
 test('reject tampered or live payment',()=>{for(const patch of [{livemode:true},{amount_subtotal:1},{currency:'usd'},{client_reference_id:'other'},{payment_status:'unpaid'},{amount_total:1},{metadata:{...metadata,attempt:'bad'}}])assert.equal(verifiedPayment({...session,...patch},pi,order,id),false);assert.equal(verifiedPayment(session,{...pi,amount_received:1},order,id),false);});
 test('return URL rejects credentials and HTTP',()=>{assert.throws(()=>returnUrl('http://example.com/'));assert.throws(()=>returnUrl('https://a:b@example.com/'));assert.equal(returnUrl('https://example.com/'),'https://example.com/');});
+test('missing payment intent is denied',()=>{assert.equal(verifiedPayment({...session,payment_intent:undefined},undefined,order,id),false);});
