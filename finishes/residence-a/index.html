@@ -32,8 +32,8 @@ h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margi
 .intro p{margin:0;color:var(--mute);max-width:62ch}
 .main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;padding-bottom:32px}
 .stage{position:sticky;top:16px;border-radius:14px;overflow:hidden;background:#d9d3c9;aspect-ratio:1500/996}
-.stage canvas{position:absolute;pointer-events:none;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease}
-.light{position:absolute;z-index:5;left:12px;top:12px;display:flex;background:rgba(24,22,20,.72);border-radius:999px;padding:3px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease}
+.light{position:absolute;left:12px;top:12px;display:flex;background:rgba(24,22,20,.72);border-radius:999px;padding:3px}
 .light button{font:600 14px Manrope,sans-serif;color:#efe9df;background:none;border:0;border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer}
 .light button[aria-pressed=true]{background:#efe9df;color:#24211e}
 .cap{position:absolute;right:12px;bottom:10px;left:12px;text-align:right;font-size:13px;color:#fff;pointer-events:none}
@@ -79,7 +79,6 @@ footer.band{padding-block:18px;font-size:13px;color:var(--mute);border-top:1px s
 @media(max-width:600px){.stage{aspect-ratio:auto;height:38svh}.two{grid-template-columns:minmax(0,1fr)}.dot{width:44px;height:44px}}
 
 .room-nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 22px}.room-nav .chip{min-height:46px}.room-stage{display:grid;gap:12px;min-width:0}.room-stage img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:var(--soft);border-radius:12px}.room-stage .detail{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.room-stage .detail img{aspect-ratio:4/3}.room-stage figure{margin:0}.room-stage figcaption{font-size:12px;color:var(--mute);margin-top:6px}.room-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding-bottom:32px}.room-choice{display:flex;flex-wrap:wrap;gap:8px}.room-choice button{display:flex;align-items:center;gap:8px;text-align:left;max-width:100%}.sample-dot{width:22px;height:22px;border:1px solid #777;border-radius:50%;flex-shrink:0}.room-panel h2{margin-top:0}.room-notice{padding:12px;border:1px solid var(--line);border-radius:8px;color:var(--mute);font-size:13px}.room-board{display:grid;gap:8px}.board-item{display:flex;gap:8px;align-items:center;font-size:14px}.room-panel .cat-head{align-items:flex-start}.room-panel .cat-head span{font-size:13px}[hidden]{display:none!important}@media(max-width:900px){.room-layout{grid-template-columns:minmax(0,1fr)}.room-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.room-nav button{padding:8px}.room-nav button:first-child{grid-column:1/-1}.stage{margin-inline:0;position:relative;top:auto;z-index:auto;aspect-ratio:1500/996;height:auto;border-radius:12px}.stage canvas{object-fit:contain}}
-.room-live-stage{aspect-ratio:1592/900}.room-live-stage canvas{object-fit:contain}.room-live-stage .cap{text-align:left;font-size:12px}.room-live-stage .light{z-index:1}.room-live-stage .cap{max-width:96%}@media(max-width:900px){.room-live-stage{aspect-ratio:1592/900;height:auto}}@media(max-width:600px){.room-live-stage .cap{font-size:10px}.room-live-stage .light button{font-size:12px;padding:5px 10px;min-height:32px}}
 </style>
 </head>
 <body>
@@ -87,7 +86,7 @@ footer.band{padding-block:18px;font-size:13px;color:var(--mute);border-top:1px s
 
 <section class="band intro"><div class="wrap">
 <h1>Make Residence A yours</h1>
-<p>Explore finishes room by room. Customise the kitchen and preview textured finishes in the bathroom, bedroom, living areas, exterior and outdoor spaces.</p>
+<p>Explore finishes room by room. Customise the kitchen with live visual previews, then build a selection board for the bathroom, bedroom, living areas, exterior and outdoor spaces.</p>
 </div></section>
 
 <section class="band"><div class="wrap"><h2 style="font-size:20px;margin:0">Choose a space</h2><div class="room-nav" id="roomNav" role="group" aria-label="Choose a room"></div></div></section><section class="band" id="kitchenSection"><div class="wrap main">
@@ -106,7 +105,7 @@ footer.band{padding-block:18px;font-size:13px;color:var(--mute);border-top:1px s
 </div>
 </div></section>
 
-<section class="band" id="otherRoom" hidden><div class="wrap main"><div><div class="stage room-live-stage" id="roomStage" role="img" aria-label="Room finish preview"><canvas id="roomCanvas" width="1592" height="900"></canvas><div class="light" role="group" aria-label="Room lighting"><button id="roomMorning" type="button" aria-pressed="true">Morning</button><button id="roomDusk" type="button" aria-pressed="false">Dusk</button></div><div class="cap"><span id="roomCap" aria-live="polite"></span></div></div><div class="row" role="group" aria-label="Room view"><button type="button" class="chip" id="roomPrimary" aria-pressed="true">Main view</button><button type="button" class="chip" id="roomSecondary" aria-pressed="false">Detail view</button></div><p class="note" id="roomViewNote">Illustrative textured finish preview using sample property imagery and real diffuse textures. Surface perspective and reflectance are approximations. Dusk uses the original evening exterior render where available and localized simulated light in other rooms.</p></div><div class="panel"><h2 id="roomTitle"></h2><h2>Start from a palette</h2><div id="roomPresets" class="presets" role="group" aria-label="Room palettes"></div><div id="roomCats"></div><div class="total"><div><small>Selected finishes</small><b>Quote required</b></div></div><p class="note">Selections are included in your selection board.</p></div></div></section><section class="lower band"><div class="wrap">
+<section class="band" id="otherRoom" hidden><div class="wrap room-layout"><div class="room-stage"><figure><img id="roomImage" alt="" width="800" height="500"><figcaption>Illustrative room reference from the CyberSilk Banksia Ave sample project, not a live render of selected finishes.</figcaption></figure><div class="detail"><figure><img id="roomDetail" alt="" width="400" height="300"><figcaption>Additional reference view</figcaption></figure><div><strong>Your selected palette</strong><div class="room-board" id="roomBoard"></div></div></div></div><div class="room-panel"><h2 id="roomTitle"></h2><p class="room-notice">Room selection demo: choose finishes to build a specification. The reference images stay unchanged. Project-specific visual previews require additional rendered variants.</p><div id="roomCats"></div></div></div></section><section class="lower band"><div class="wrap">
 <div>
 <h2 style="font-size:24px;margin:0 0 8px">Your selection</h2>
 <table><thead><tr><th>Item</th><th>Finish</th><th class="n">Price</th></tr></thead><tbody id="sum"></tbody><tbody id="roomSummary"></tbody><tfoot><tr><td colspan="2">Kitchen upgrades (sample prices)</td><td class="n" id="sumt"></td></tr></tfoot></table>
@@ -122,7 +121,7 @@ footer.band{padding-block:18px;font-size:13px;color:var(--mute);border-top:1px s
 <button class="btn" type="submit">Save my selection</button>
 </form>
 <div class="ok" id="ok" aria-live="polite"></div>
-<p class="note">Sample properties and kitchen prices for demonstration. Other-room selections are unpriced; previews use illustrative texture references rather than exact supplier materials. Images are visualisations; final finishes may vary. This demo doesn't send your details anywhere.</p>
+<p class="note">Sample properties and kitchen prices for demonstration. Other-room selections are unpriced and reference-only. Images are visualisations; final finishes may vary. This demo doesn't send your details anywhere.</p>
 </div>
 </div></section>
 
@@ -136,151 +135,7 @@ const colours={'Warm limestone':'#c5b49a','White porcelain':'#eeeae2','Charcoal 
 let activeRoom=-1,roomSelections=rooms.map(r=>r[3].map(()=>0));
 try{const saved=JSON.parse(localStorage.getItem('al-room-selections-v1')||'null');if(Array.isArray(saved)&&saved.length===rooms.length&&rooms.every((r,i)=>Array.isArray(saved[i])&&saved[i].length===r[3].length&&r[3].every((c,j)=>Number.isInteger(saved[i][j])&&c[1][saved[i][j]])))roomSelections=saved}catch(e){}
 function roomSummary(){const body=$('roomSummary');body.replaceChildren();rooms.forEach((r,i)=>r[3].forEach((c,j)=>{const tr=document.createElement('tr');[r[0]+' · '+c[0],c[1][roomSelections[i][j]],'Quote'].forEach((v,k)=>{const td=document.createElement('td');td.textContent=v;if(k===2)td.className='n';tr.append(td)});body.append(tr)}));try{localStorage.setItem('al-room-selections-v1',JSON.stringify(roomSelections))}catch(e){}}
-let roomView=0,roomDusk=false,roomDrawN=0;
-const roomPalettes=[{n:'Natural',s:[0,0,0]},{n:'Light',s:[1,1,1]},{n:'Dark',s:[2,2,2]}];
-// Hand-traced surface polygons in the 1592 x 900 source images.
-// Holes exclude furniture, windows, fittings and other non-target surfaces.
-// Each surface has a reference colour used to retain the source photograph's shading.
-const region=(colour,outer,holes=[])=>({colour,outer,holes});
-const regions=[
- // Bathroom: bath wall and tapware; vanity view exposes joinery.
- [
- [[region('#43523a',[398,0,1325,0,1202,425,1071,425,1068,599,1011,599,969,544,929,499,897,492,526,492],[[672,418,695,418,695,468,672,468],[718,417,743,417,743,486,718,486],[765,418,790,418,790,468,765,468]])],[],[region('#b28d49',[673,421,694,421,694,441,687,443,687,466,680,466,680,442,673,438]),region('#b28d49',[719,422,742,422,742,441,732,445,732,484,719,484]),region('#b28d49',[768,421,789,421,789,441,781,443,781,467,773,467,773,441,768,438])]],
- [[region('#43523a',[438,182,1002,182,949,398,496,398]),region('#8c8171',[1245,78,1425,78,1570,0,1570,795,1425,715,1245,715],[[1293,410,1328,410,1328,457,1293,457],[1307,118,1440,118,1440,158,1307,158],[1364,22,1378,22,1378,122,1364,122]])],[region('#855130',[221,561,1181,561,1181,723,221,723])],[region('#b28d49',[443,420,467,420,467,443,443,443]),region('#b28d49',[479,421,507,421,507,443,493,443,493,464,479,464]),region('#b28d49',[523,420,545,420,545,443,523,443]),region('#b28d49',[878,420,902,420,902,443,878,443]),region('#b28d49',[917,420,944,420,944,464,932,464,932,444,917,439]),region('#b28d49',[958,420,980,420,980,443,958,443]),region('#b28d49',[1308,121,1440,121,1437,143,1424,152,1330,152,1308,142]),region('#b28d49',[1365,25,1377,25,1377,122,1365,122]),region('#b28d49',[1296,411,1327,411,1327,438,1317,443,1317,456,1309,456,1309,441,1296,434])]]
- ],
- // Bedroom.
- [
- [[region('#c9a77f',[404,566,454,565,454,580,541,580,558,594,437,595,453,900,378,900]),region('#c9a77f',[1026,543,1404,664,1404,706,1441,735,1509,735,1500,764,1438,782,1437,900,972,900,1444,777,1388,740,1242,678,1026,570])],[region('#c8b8a3',[404,155,950,192,1591,0,1591,99,1018,219,1018,471,1398,566,1387,645,1018,541,950,499,926,488,926,464,905,457,905,414,873,414,873,458,847,465,843,375,531,378,524,480,516,480,516,426,477,426,477,480,454,480,454,565,404,565],[[868,257,936,258,936,367,868,367]])],[region('#92623e',[0,0,356,0,403,81,403,747,377,900,34,900,0,508],[[317,394,331,394,331,695,317,695],[375,372,385,372,385,550,375,550]])]],
- [[],[region('#bea18a',[203,0,747,0,747,18,702,32,685,80,681,245,632,235,606,277,519,275,519,177,300,177,300,559,203,580])],[]]
- ],
- // Living and dining.
- [
- [[region('#cda980',[57,588,347,554,347,589,301,624,595,900,0,900,0,662,51,668]),region('#cda980',[1232,594,1442,630,1444,655,1475,678,1549,684,1568,667,1592,680,1592,900,975,900,1129,703,1204,674])],[region('#d2c2ae',[0,172,718,260,1592,100,1592,293,1530,293,1470,317,1380,418,1371,489,1436,544,1442,562,1442,629,1232,595,1232,498,1283,498,1283,223,825,281,825,464,765,476,765,445,666,445,664,286,211,247,216,497,348,488,348,558,63,587,63,510,0,487],[[0,274,124,281,124,433,0,433],[791,340,861,340,861,381,791,381]])],[region('#8e5937',[802,466,1099,487,1232,500,1232,589,1205,605,1205,511,1160,493,1111,513,1093,562,1019,568,836,532,836,494])]],
- [[region('#cda980',[75,681,233,650,233,634,333,620,333,516,500,502,501,622,558,640,553,681,617,716,653,769,744,900,42,900]),region('#cda980',[1194,717,1592,854,1592,900,988,900,989,670,1032,648,1045,727,1098,750,1128,806,1158,803,1160,675,1178,666,1178,728,1194,728])],[region('#d2c2ae',[725,172,1592,0,1592,830,1198,697,1198,501,1085,501,1048,481,964,481,936,467,870,468,770,469,725,346],[[828,250,1417,156,1417,445,828,408],[719,305,952,305,952,354,719,354]])],[region('#875332',[546,256,660,265,660,343,602,387,596,463,660,488,595,505,595,535,548,539])]]
- ],
- // Outdoor: paving is visible in the pool view.
- [
- [[region('#a06f47',[0,780,217,745,217,900,0,900]),region('#a06f47',[840,630,856,602,899,612,897,603,960,597,961,626,972,626,974,596,988,592,989,624,1053,627,1056,594,1103,594,1104,561,1202,549,1204,568,1217,568,979,900,472,900,836,720])],[],[region('#3e3d3b',[245,0,365,0,367,900,248,900]),region('#3e3d3b',[1203,315,1218,316,1217,568,1203,568])]],
- [[region('#a06f47',[837,513,922,492,954,504,986,518,1052,518,1053,536,1077,539,1077,519,1218,507,1218,490,1237,491,1237,473,1278,490,1302,490,1304,484,1356,491,1384,481,1438,480,1187,547,1100,546])],[region('#cbb99e',[103,616,918,534,1445,596,529,899,334,899],[[185,629,921,542,1361,596,437,842]])],[region('#3e3d3b',[1050,267,1073,267,1076,538,1050,538]),region('#3e3d3b',[1445,320,1458,320,1458,488,1445,488])]]
- ],
- // Exterior: front cladding, render and window frames. Rear contains no matching cladding.
- [
- [[region('#d9cfbd',[70,358,970,358,970,537,904,542,888,570,884,591,724,597,724,572,698,557,570,550,542,568,521,599,521,577,497,560,389,560,343,568,324,591,298,591,293,569,232,563,110,569,84,591,83,629,70,629],[[174,393,562,393,562,569,174,569]]),region('#d9cfbd',[1157,357,1350,357,1349,572,1157,577],[[1232,395,1305,395,1305,454,1232,454]])],[region('#a16838',[970,357,1157,357,1157,578,1106,578,1106,396,1018,396,1018,539,970,537])],[region('#272727',[174,393,562,393,562,568,174,568],[[180,401,370,401,370,562,180,562],[379,401,554,401,554,559,379,562]]),region('#272727',[1232,395,1305,395,1305,454,1232,454],[[1238,402,1298,402,1298,447,1238,447]])]],
- [[region('#d9cfbd',[480,532,562,503,562,590,753,520,753,435,806,410,806,527,510,651,480,615])],[],[region('#272727',[562,503,753,434,753,520,562,593],[[568,507,654,477,654,553,568,585],[661,474,747,442,747,517,661,550]])]]
- ]
-];
-// Local CC0 diffuse textures; approximate material classes, not exact supplier products.
-const materialFiles={'Warm limestone':'stone','White porcelain':'porcelain','Charcoal stone':'slate','Natural oak':'oak','Chalk white':'plaster','Walnut':'walnut','Brushed brass':'metal','Brushed nickel':'metal','Matte black':'metal','Light oak':'oak-floor','Smoked oak':'smoked-oak','Wool carpet':'wool','Warm white':'plaster','Soft sage':'plaster','Stone grey':'plaster','Polished concrete':'concrete','Spotted gum':'decking','Natural timber':'oak','Composite charcoal':'decking','Grey concrete':'concrete','Sandstone':'paving','Charcoal':'plaster'};
-const materialCache=new Map();
-function textureData(name){
- if(!materialCache.has(name))materialCache.set(name,load('materials/'+name+'.jpg').then(img=>{
-  const c=document.createElement('canvas');c.width=c.height=256;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,256,256);
-  const data=ctx.getImageData(0,0,256,256).data;let sum=0;const light=new Float32Array(65536);for(let i=0;i<light.length;i++){let p=i*4;light[i]=.2126*data[p]+.7152*data[p+1]+.0722*data[p+2];sum+=light[i]}
-  const mean=Math.max(1,sum/light.length);return {light,mean};
- }).catch(err=>{materialCache.delete(name);throw err}));
- return materialCache.get(name);
-}
-function textureMod(map,x,y,period){let tx=Math.floor(((x%period+period)%period)*256/period),ty=Math.floor(((y%period+period)%period)*256/period);return Math.max(.55,Math.min(1.55,map.light[ty*256+tx]/map.mean))}
-// Evening light positions measured against the existing 1592 × 900 room photographs.
-// These are localized 2D light simulations, not physically re-rendered lighting.
-// Each tuple: centre x/y, horizontal/vertical radius, intensity; visible fixtures use a tight luminous core.
-const eveningFixtures=[
-  [ // bathroom: overhead ambient and vanity/shower task illumination
-    [[730,45,530,410,.42],[730,495,355,280,.25]],
-    [[695,390,480,260,.48],[1369,137,180,245,.32],[487,445,190,180,.19],[938,445,190,180,.19]]
-  ],
-  [ // bedroom: bedside lamps, with wider pools on walls and furniture
-    [[496,455,190,240,.53],[887,443,190,235,.53],[496,454,24,36,.85],[887,443,21,32,.85]],
-    [[410,375,340,390,.46],[410,375,105,185,.85]]
-  ],
-  [ // living/dining: recessed ceiling lights, floor lamp and pendant
-    [[190,154,165,190,.38],[1251,156,165,185,.38],[664,230,130,160,.34],[827,358,185,240,.53],[827,358,38,21,.78],[190,154,9,4,.85],[1251,156,9,4,.85],[664,230,8,3,.85]],
-    [[835,333,380,290,.53],[835,344,115,13,.85],[481,229,150,220,.45],[481,228,24,27,.75]]
-  ],
-  [ // covered deck and pool: downlights and visible indoor windows
-    [[579,181,170,280,.42],[916,282,160,250,.4],[1038,286,145,200,.36],[579,181,11,5,.85],[916,282,8,4,.85],[1038,286,8,4,.85],[510,419,195,150,.36],[774,423,190,155,.36]],
-    [[491,413,190,160,.42],[744,420,170,150,.34],[962,377,175,150,.43],[1150,319,135,145,.32],[1377,336,105,130,.27],[453,704,260,125,.16],[1050,667,250,120,.16]]
-  ],
-  [ // front uses the actual dusk.jpg; aerial view has lit glazing and covered deck
-    [],
-    [[632,510,105,90,.39],[866,469,100,85,.40],[1057,479,150,105,.30]]
-  ]
-];
-const eveningGlass=[
- [[[]],[[]]],
- [[[1034,232,1592,133,1592,566,1042,465]],[[0,0,141,0,141,461,0,488]]],
- [[[220,257,655,294,655,454,225,485],[839,287,1272,237,1272,485,840,454]],[[381,290,482,290,482,454,381,454]]],
- [[[]],[[]]],
- [[[]],[[]]]
-];
-function applyEveningLighting(out,w,h,i,v){
- const d=out.data,sx=w/1592,sy=h/900,lights=eveningFixtures[i][v];
- // Darken ambient daylight and cool exterior daylight, while adding warm light around fixtures.
- const outdoor=i>=3,ambient=outdoor?[.43,.49,.64]:[.54,.52,.60];
- const glass=eveningGlass[i][v].filter(p=>p.length>=6);
- let mask=null;if(glass.length){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.beginPath();glass.forEach(p=>tracePath(x,p,sx,sy));x.fill();mask=x.getImageData(0,0,w,h).data}
- // Render light energy into a lower-resolution field and interpolate to avoid expensive full-res per-light loops.
- const lw=200,lh=114,field=new Float32Array(lw*lh);
- for(let y=0;y<lh;y++)for(let x=0;x<lw;x++){let energy=0;for(const [cx,cy,rx,ry,a] of lights){let dx=(x/(lw-1)*1592-cx)/rx,dy=(y/(lh-1)*900-cy)/ry,dist=dx*dx+dy*dy;if(dist<1)energy+=a*(1-dist)*(1-dist)}field[y*lw+x]=Math.min(1,energy)}
- for(let y=0;y<h;y++){let fy=y/(h-1)*(lh-1),iy=Math.min(lh-2,Math.floor(fy)),ty=fy-iy;for(let x=0;x<w;x++){let fx=x/(w-1)*(lw-1),ix=Math.min(lw-2,Math.floor(fx)),tx=fx-ix,p=(y*w+x)*4;
-  let e=(field[iy*lw+ix]*(1-tx)+field[iy*lw+ix+1]*tx)*(1-ty)+(field[(iy+1)*lw+ix]*(1-tx)+field[(iy+1)*lw+ix+1]*tx)*ty;
-  const outside=mask?mask[p+3]/255:0;
-  e*=1-.88*outside;
-  const a=outside?[ambient[0]*(1-.55*outside),ambient[1]*(1-.48*outside),ambient[2]*(1-.26*outside)]:ambient;
-  const original=[d[p],d[p+1],d[p+2]];
-  // Warm additive bounce; brighter surfaces receive more light, dark surfaces retain contrast.
-  const bounce=.38+.62*(.2126*original[0]+.7152*original[1]+.0722*original[2])/255;
-  for(let c=0;c<3;c++)d[p+c]=Math.min(255,original[c]*a[c]+e*bounce*[228,164,84][c]+e*original[c]*[.22,.16,.09][c]);
- }}
-}
-function tracePath(ctx,coords,sx,sy){ctx.moveTo(coords[0]*sx,coords[1]*sy);for(let j=2;j<coords.length;j+=2)ctx.lineTo(coords[j]*sx,coords[j+1]*sy);ctx.closePath()}
-function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))}
-function tintPixel(r,g,b,source,target){const lum=(a,b,c)=>.2126*a+.7152*b+.0722*c;const ratio=lum(r,g,b)/Math.max(1,lum(...source));const sheen=Math.max(0,(ratio-1.18)*.22);return target.map(v=>Math.round(Math.max(0,Math.min(255,v*ratio+255*sheen))))}
-async function drawRoom(){
- if(activeRoom<0)return;
- const n=++roomDrawN,i=activeRoom,v=roomView,night=roomDusk,selection=[...roomSelections[i]],r=rooms[i],canvas=$('roomCanvas');
- const nativeDusk=night&&i===4&&v===0;
- const name=nativeDusk?'dusk.jpg':r[v===0?1:2],caption=$('roomCap');caption.textContent='Loading preview…';
- try{
-  const names=r[3].map((c,j)=>materialFiles[c[1][selection[j]]]);
-  const [img,...maps]=await Promise.all([load('/tour/12-banksia-ave/img/'+name),...names.map(textureData)]);
-  if(n!==roomDrawN||activeRoom!==i)return;
-  const width=Math.min(1592,img.naturalWidth),height=Math.round(width*img.naturalHeight/img.naturalWidth),sx=width/1592,sy=height/900;
-  const work=document.createElement('canvas');work.width=width;work.height=height;
-  const ctx=work.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,width,height);
-  const source=ctx.getImageData(0,0,width,height),out=ctx.getImageData(0,0,width,height);
-  const mask=document.createElement('canvas');mask.width=width;mask.height=height;const mx=mask.getContext('2d',{willReadFrequently:true});
-  regions[i][v].forEach((group,j)=>{const target=rgb(colours[r[3][j][1][selection[j]]]);group.forEach(surface=>{
-    mx.clearRect(0,0,width,height);mx.beginPath();tracePath(mx,surface.outer,sx,sy);surface.holes.forEach(h=>tracePath(mx,h,sx,sy));mx.fillStyle='#fff';mx.fill('evenodd');
-    const alpha=mx.getImageData(0,0,width,height).data,ref=rgb(surface.colour);
-    for(let p=0;p<alpha.length;p+=4){const a=alpha[p+3]/255;if(!a)continue;const changed=tintPixel(source.data[p],source.data[p+1],source.data[p+2],ref,target);
-      const x=(p/4)%width,y=Math.floor(p/4/width);
-      // Apply real texture detail within each surface, retaining the source photo's lighting.
-      // Screen-space projection is an approximation; true perspective/roughness requires 3D geometry.
-      const period=Math.max(32,(names[j]==='wool'?110:names[j]==='metal'?90:440)*sx);
-      const strength=names[j]==='plaster'||names[j]==='metal'?.24:.72;
-      const m=1+(textureMod(maps[j],x,y,period)-1)*strength;
-      for(let c=0;c<3;c++)out.data[p+c]=Math.round(out.data[p+c]*(1-a)+Math.max(0,Math.min(255,changed[c]*m))*a)}
-  })});
-  if(night&&!nativeDusk)applyEveningLighting(out,width,height,i,v);
-  if(n!==roomDrawN||activeRoom!==i)return;
-  ctx.putImageData(out,0,0);canvas.width=width;canvas.height=height;canvas.getContext('2d').drawImage(work,0,0);
-  caption.textContent=r[0]+' · '+(v===0?'Main':'Detail')+' · '+(night?(nativeDusk?'Dusk':'Dusk · lighting preview'):'Morning')+' · Textured preview';
-  $('roomStage').setAttribute('aria-label',r[0]+' illustrative finish preview: '+r[3].map((c,j)=>c[0]+' '+c[1][selection[j]]).join(', '));
- }catch(e){if(n===roomDrawN)caption.textContent='Preview unavailable. Try another view.'}
-}
-function updateRoomView(){const r=rooms[activeRoom];$('roomPrimary').setAttribute('aria-pressed',roomView===0);$('roomSecondary').setAttribute('aria-pressed',roomView===1);$('roomMorning').setAttribute('aria-pressed',!roomDusk);$('roomDusk').setAttribute('aria-pressed',roomDusk);drawRoom()}
-function chooseRoomFinish(j,k){roomSelections[activeRoom][j]=k;if(!regions[activeRoom][roomView][j].length)roomView=1-roomView;renderRoom();$('roomCats').children[j].querySelectorAll('button')[k].focus()}
-function renderRoom(){
- const nav=$('roomNav');nav.replaceChildren();['Kitchen',...rooms.map(r=>r[0])].forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=name;b.setAttribute('aria-pressed',String(activeRoom===i-1));b.onclick=()=>{activeRoom=i-1;roomView=0;roomDrawN++;renderRoom();nav.children[i].focus()};nav.append(b)});
- $('kitchenSection').hidden=activeRoom!==-1;$('otherRoom').hidden=activeRoom===-1;roomSummary();if(activeRoom<0)return;
- const r=rooms[activeRoom];$('roomTitle').textContent=r[0]+' finishes';
- $('roomPresets').innerHTML=roomPalettes.map((p,i)=>'<button type="button" class="chip" data-room-preset="'+i+'" aria-pressed="'+p.s.every((v,j)=>v===roomSelections[activeRoom][j])+'">'+p.n+'</button>').join('');
- $('roomPresets').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{roomSelections[activeRoom]=[...roomPalettes[i].s];renderRoom();$('roomPresets').children[i].focus()});
- $('roomCats').innerHTML=r[3].map((c,j)=>'<div class="cat"><div class="cat-head"><b>'+esc(c[0])+'</b><span>'+esc(c[1][roomSelections[activeRoom][j]])+' · <em>Quote</em></span></div><div class="sw" role="group" aria-label="'+esc(c[0])+'">'+c[1].map((v,k)=>'<button type="button" aria-pressed="'+(k===roomSelections[activeRoom][j])+'" aria-label="'+esc(c[0]+': '+v)+'"><span class="dot" style="background-color:'+colours[v]+';background-image:linear-gradient(135deg, '+colours[v]+'66,'+colours[v]+'33),url(materials/'+materialFiles[v]+'.jpg);background-size:cover;background-blend-mode:multiply"></span>'+esc(v)+'</button>').join('')+'</div></div>').join('');
- Array.from($('roomCats').children).forEach((section,j)=>section.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>chooseRoomFinish(j,k)));
- updateRoomView();
-}
+function renderRoom(){const nav=$('roomNav');nav.replaceChildren();['Kitchen',...rooms.map(r=>r[0])].forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=name;b.setAttribute('aria-pressed',String(activeRoom===i-1));b.onclick=()=>{activeRoom=i-1;renderRoom();nav.children[i].focus()};nav.append(b)});$('kitchenSection').hidden=activeRoom!==-1;$('otherRoom').hidden=activeRoom===-1;if(activeRoom===-1){roomSummary();return}const r=rooms[activeRoom],base='/tour/12-banksia-ave/img/';$('roomTitle').textContent=r[0]+' finishes';$('roomImage').src=base+r[1];$('roomImage').alt=r[0]+' sample visualisation';$('roomDetail').src=base+r[2];$('roomDetail').alt=r[0]+' additional sample view';const cats=$('roomCats'),board=$('roomBoard');cats.replaceChildren();board.replaceChildren();r[3].forEach((c,j)=>{const selected=roomSelections[activeRoom][j],section=document.createElement('section');section.className='cat';const h=document.createElement('div');h.className='cat-head';const b=document.createElement('b');b.textContent=c[0];const s=document.createElement('span');s.textContent=c[1][selected];h.append(b,s);const choices=document.createElement('div');choices.className='room-choice';choices.setAttribute('role','group');choices.setAttribute('aria-label',c[0]);c[1].forEach((v,k)=>{const button=document.createElement('button');button.type='button';button.className='chip';button.setAttribute('aria-pressed',String(k===selected));const dot=document.createElement('span');dot.className='sample-dot';dot.style.backgroundColor=colours[v]||'#aaa';button.append(dot,document.createTextNode(v));button.onclick=()=>{roomSelections[activeRoom][j]=k;renderRoom();$('roomCats').children[j].querySelectorAll('button')[k].focus()};choices.append(button)});section.append(h,choices);cats.append(section);const item=document.createElement('div');item.className='board-item';const dot=document.createElement('span');dot.className='sample-dot';dot.style.backgroundColor=colours[c[1][selected]]||'#aaa';item.append(dot,document.createTextNode(c[0]+': '+c[1][selected]));board.append(item)});roomSummary()}
 function extraCopy(){return rooms.map((r,i)=>r[0]+': '+r[3].map((c,j)=>c[0]+' — '+c[1][roomSelections[i][j]]).join(', ')).join('\n')}
 
 const cats=[
@@ -357,7 +212,6 @@ $('lm').onclick=()=>{dusk=false;render()};$('ld').onclick=()=>{dusk=true;render(
 $('reset').onclick=()=>{sel=Object.assign({},std);roomSelections=rooms.map(r=>r[3].map(()=>0));render();renderRoom()};
 $('copy').onclick=async()=>{const u=cats.reduce((a,c)=>a+c.o[sel[c.id]].p,0);const txt='Ardent Lane Residence A, my finishes\n'+cats.map(c=>{const o=c.o[sel[c.id]];return `${c.name}: ${o.d} (${plus(o.p).toLowerCase()})`}).join('\n')+`\nUpgrades: ${money(u)}\nTotal: ${money(BASE+u)}`;try{await navigator.clipboard.writeText(txt+'\n\nOther room specifications (quote required)\n'+extraCopy());$('copied').textContent='Selection copied.'}catch(err){$('copied').textContent='Copy isn’t available here.'}};
 $('f').addEventListener('submit',e=>{e.preventDefault();const n=$('fn').value.trim().split(' ')[0]||'there';const ok=$('ok');ok.style.display='block';ok.textContent=`Thanks ${n}. In the live version, your selection is saved, a copy is emailed to you, and a design consult is offered at a time that suits you.`;e.target.style.display='none'});
-$('roomPrimary').onclick=()=>{roomView=0;updateRoomView()};$('roomSecondary').onclick=()=>{roomView=1;updateRoomView()};$('roomMorning').onclick=()=>{roomDusk=false;updateRoomView()};$('roomDusk').onclick=()=>{roomDusk=true;updateRoomView()};
 render();renderRoom();
 setTimeout(()=>['coastal','warm','dark','garden','concrete'].forEach(k=>load(`img/${k}-am.jpg`)),400);
 }
