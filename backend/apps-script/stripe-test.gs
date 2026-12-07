@@ -66,17 +66,22 @@ function testPaymentVerify_(sh,entry){
  if(j.automatic_tax?.status!=='complete'||!Number.isInteger(j.amount_total)||!Number.isInteger(j.total_details?.amount_tax)||j.amount_total!==80000+j.total_details.amount_tax||typeof j.payment_intent!=='string')throw Error('Payment amount validation failed');
  const pi=stripeTest_('/payment_intents/'+j.payment_intent);
  if(pi.livemode!==false||pi.status!=='succeeded'||pi.currency!=='aud'||pi.amount_received!==j.amount_total||pi.metadata?.brand!==TEST_BRAND_||pi.metadata?.environment!=='sandbox'||pi.metadata?.project_reference!==v[0]||pi.metadata?.attempt!==String(v[2]))throw Error('Payment intent validation failed');
+ if(pi.latest_charge){
+ // Refund and dispute monitoring requires the signed event service. Test status is never fulfilment authority.
+ }
  status='paid_test';
  }
  // Never record these payments in the live Payments tab or release production.
  sh.getRange(entry.row,5,1,7).setValues([[typeof j.payment_intent==='string'?j.payment_intent:'','aud',j.amount_subtotal,j.total_details?.amount_tax??'',j.amount_total??'',status,status==='paid_test'?(v[10]||new Date().toISOString()):'']]);SpreadsheetApp.flush();
- return {status,checkout_url:status==='open'?j.url:undefined,total_minor:j.amount_total,tax_minor:j.total_details?.amount_tax,reference:v[0]};
+ return {status,checkout_url:status==='open'&&/^https:\/\/checkout\.stripe\.com\//.test(j.url||'')?j.url:undefined,total_minor:j.amount_total,tax_minor:j.total_details?.amount_tax,reference:v[0],production_blocked:true};
 }
 function testCheckoutAction_(d,response){
+ // Internal sandbox only; do not connect to anonymous public doPost.
+ if(PropertiesService.getScriptProperties().getProperty('STRIPE_TEST_OPERATOR_ONLY')!=='true')return response(false,{error:'Sandbox operator mode disabled'});
  if(!testPaymentConfigured_())return response(false,{error:'Test checkout is not configured'});
  const ss=SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('STRIPE_TEST_DATABASE_ID'));
  const project=testProject_(d.token,ss),sh=testPaymentSheet_(),rows=testPaymentRows_(sh,project.ref);
- const paid=rows.find(x=>x.v[9]==='paid_test');if(paid)return response(true,testPaymentVerify_(sh,paid));
+ const paid=rows.find(x=>x.v[9]==='paid_test');if(paid)return response(true,{status:'paid_test',reference:project.ref,production_blocked:true});
  let latest=rows[rows.length-1];
  if(latest&&latest.v[3]){
  const check=testPaymentVerify_(sh,latest);
