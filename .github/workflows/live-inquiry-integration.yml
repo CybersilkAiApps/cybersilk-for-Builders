@@ -2,7 +2,7 @@ name: Live inquiry integration check
 on:
   push:
     branches: [main]
-    paths: ['assets/inquiry-config.js']
+    paths: ['assets/inquiry-config.js', '.github/workflows/live-inquiry-integration.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,12 +30,21 @@ jobs:
           assert.match(endpoint,/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/);
           (async () => {
             const health = await fetch(endpoint,{signal:AbortSignal.timeout(30000)});
-            const identity = await health.json();
+            async function readJson(response, stage) {
+              const body = await response.text();
+              console.log(stage+' HTTP '+response.status+'; host '+new URL(response.url).hostname+'; content type '+response.headers.get('content-type'));
+              try { return JSON.parse(body); } catch (_) {
+                const title = (body.match(/<title[^>]*>([^<]*)<\/title>/i)||[])[1]||'';
+                const category = /accounts\.google\.com|sign in|signin/i.test(response.url+' '+title) ? 'Google sign-in required' : /unable to open|not found|does not exist/i.test(body) ? 'Google deployment unavailable' : 'Non-JSON response';
+                throw Error(stage+': '+category);
+              }
+            }
+            const identity = await readJson(health,'Health check');
             assert(health.ok && identity.ok === true && identity.service === 'CyberSilk inquiry intake','Endpoint identity mismatch');
             const id = require('node:crypto').createHash('sha256').update('cybersilk-qa-'+process.env.GITHUB_RUN_ID).digest('hex').slice(0,32).replace(/^(........)(....)(....)(....)(............)$/,'$1-$2-$3-$4-$5');
             const payload = {action:'project_inquiry',request_id:id,name:'CyberSilk QA TEST',role:'Principal',company:'CyberSilk INTERNAL TEST — not a prospect',website:'https://cybersilk.online',email:'hello@cybersilk.online',interest:'Priority Pilot Allocation',inquiry_source:'Internal integration check',project_value:'$5M–$10M',timeline:'Within 30 days',project_stage:'Pre-construction',project_type:'Bespoke private residence',message:'Synthetic integration test. No client, booking or commercial commitment.'};
             const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8',Origin:'https://cybersilk.online'},body:JSON.stringify(payload),signal:AbortSignal.timeout(60000)});
-            const j=await r.json();
+            const j=await readJson(r,'Inquiry submission');
             assert(r.ok && j.ok===true && j.recorded===true && j.reference===id,'Backend did not confirm the test record');
             console.log('Confirmed storage acknowledgement for internal QA reference '+id);
             console.log('Final response CORS header: '+(r.headers.get('access-control-allow-origin')||'not present'));
