@@ -1,0 +1,11 @@
+/* Shared CyberSilk architectural visual language. Page-specific layouts and render logic stay local. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#09090b;--ink:#f1f0ec;--mute:#b5b7bd;--line:#35373c;--panel:#14171b;--soft:#111316;--band:#101216;--euc:#171f24;--ochre:#a5dce4;--acc:#a5dce4;--room:#20262c;--roomhi:#42616a;--cs-accent:#a5dce4;--cs-text:#f1f0ec;--cs-muted:#b5b7bd}
+body{background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:500;letter-spacing:-.045em;text-transform:none;line-height:1.12}
+.cs-brand{font-family:Manrope,system-ui,sans-serif;font-weight:600;letter-spacing:.16em;text-decoration:none;color:var(--cs-text);font-size:18px;white-space:nowrap}.cs-brand span{display:block;margin-top:4px;color:var(--cs-accent);font:500 10px/1.4 "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.cs-inquiry{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 19px;border:1px solid #c6e4e7;background:linear-gradient(115deg,#f0f3f2,#b6ced1);color:#101517;font:600 13px/1.5 "DM Sans",system-ui,sans-serif;text-decoration:none;text-align:center;white-space:normal}
+.cs-inquiry:hover{background:#fff;color:#101517}.cs-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-block:20px;border-bottom:1px solid var(--line)}
+.cs-caption{font-size:12px;color:var(--cs-muted);line-height:1.6}.cs-footer{display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap}.cs-footer a:not(.cs-inquiry){color:var(--cs-accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cs-accent);outline-offset:3px}
+@media(max-width:560px){.cs-brand{font-size:15px}.cs-inquiry{padding:10px 12px;font-size:12px}.cs-nav{gap:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

@@ -1,0 +1,209 @@
+/* Mobile-first responsive layer; all desktop enhancements use min-width breakpoints. */
+html{ -webkit-text-size-adjust:100%; scroll-padding-top:16px }
+body{margin:0;min-width:0}
+img,video,canvas,svg{max-width:100%}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+a,button{touch-action:manipulation}
+input,select,textarea{font-size:16px!important;min-width:0}
+.cs-inquiry{min-height:48px;max-width:100%}
+.cs-footer{overflow-wrap:anywhere}
+.cs-footer a{display:inline-block;padding-block:6px}
+.cs-brand{min-width:0}
+:where(.cs-home,.cs-tour,.cs-finishes,.cs-explainer,.cs-assessment) h1,:where(.cs-home,.cs-tour,.cs-finishes,.cs-explainer,.cs-assessment) h2{overflow-wrap:normal;text-wrap:balance}
+
+/* Home: phone is the default. */
+.cs-home{--pad:clamp(16px,4.7vw,24px)}
+.cs-home .hero{min-height:0}
+.cs-home .hero-image{object-position:59% center}
+.cs-home .hero:before{background:linear-gradient(90deg,#09090be0,#09090b73),linear-gradient(0deg,#09090bd9,transparent 70%)}
+.cs-home .nav{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 8px;padding-block:16px}
+.cs-home .wordmark{font-size:clamp(14px,4vw,18px);letter-spacing:.12em}
+.cs-home .wordmark small{font-size:8px;letter-spacing:.14em}
+.cs-home .nav .button{min-height:44px;padding:9px 10px;font-size:11px;white-space:normal}
+.cs-home .navlinks{display:flex;grid-column:1/-1;grid-row:2;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid #ffffff20;padding-top:6px}
+.cs-home .navlinks a{font-size:12px;display:flex;align-items:center;min-height:44px}
+.cs-home .hero-content{padding-block:clamp(40px,8svh,72px) 44px}
+.cs-home .hero h1{font-size:clamp(36px,10.6vw,58px);max-width:13ch;line-height:1.05;margin:20px 0}
+.cs-home .hero .lead{font-size:16px;line-height:1.6;max-width:42ch}
+.cs-home .eyebrow{font-size:10px;letter-spacing:.14em}
+.cs-home .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:24px}
+.cs-home .actions .button{width:100%;min-height:52px;white-space:normal;padding-inline:12px}
+.cs-home .hero-bottom{flex-direction:column;align-items:flex-start;gap:6px;padding-block:16px}
+.cs-home .hero-bottom .micro{font-size:11px}
+.cs-home .section{padding-block:clamp(52px,13vw,80px)}
+.cs-home .sectionhead{grid-template-columns:minmax(0,1fr);gap:20px;margin-bottom:32px;align-items:start}
+.cs-home .sectionhead h2,.cs-home .contact h2{font-size:clamp(32px,9vw,52px);max-width:none}
+.cs-home .grid3,.cs-home .work,.cs-home .process,.cs-home .video-section,.cs-home .guarantee,.cs-home .contact{grid-template-columns:minmax(0,1fr)}
+.cs-home .work{gap:42px}
+.cs-home .study:first-child{grid-column:auto}
+.cs-home .study img,.cs-home .study:first-child img{aspect-ratio:4/3}
+.cs-home .study dl{grid-template-columns:minmax(0,1fr);gap:15px}
+.cs-home .study figcaption{flex-wrap:wrap}
+.cs-home .study .textlink,.cs-home .glass .textlink{min-height:44px;display:inline-flex;align-items:center}
+.cs-home .glass,.cs-home .engagement-scopes .milestone{padding:24px 20px}
+.cs-home .video-select{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cs-home .video-select button{min-height:46px;font-size:11px;padding:8px 3px}
+.cs-home .guarantee{padding:24px 20px;gap:18px}
+.cs-home .guarantee blockquote{font-size:clamp(24px,6.7vw,36px)}
+.cs-home .footer{gap:20px;padding-bottom:max(32px,env(safe-area-inset-bottom))}
+.cs-home .footer nav{flex-direction:column;gap:4px}
+.cs-home .footer nav a,.cs-home .footer nav button{display:flex;align-items:center;min-height:44px;text-align:left}
+.cs-home dialog{width:100%;max-width:100%;height:100%;height:100dvh;max-height:100dvh;inset:0;margin:0;padding:0 max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border:0;scroll-padding-top:84px;scroll-padding-bottom:24px}
+.cs-home .dialog-top{position:sticky;top:0;z-index:3;background:#111316;border-bottom:1px solid #ffffff24;padding: max(12px,env(safe-area-inset-top)) 0 12px;margin-bottom:22px}
+.cs-home .dialog h2{font-size:36px}
+.cs-home .form{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:22px}
+.cs-home .form .full{grid-column:1/-1}
+.cs-home .form input:not(.hp),.cs-home .form select,.cs-home .form textarea{min-height:48px;scroll-margin-block:90px 24px}
+.cs-home .form textarea{min-height:110px}
+.cs-home .form button{min-height:52px}
+.cs-home .form .privacy{font-size:13px}
+.cs-home .close{flex:none}
+
+/* Walkthrough: preserve image coordinates and room navigation; no image cropping on phones. */
+.cs-tour header.top,.cs-finishes header .wrap,.cs-explainer header,.cs-assessment nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.cs-tour header.top .demo,.cs-finishes header small{order:3;flex-basis:100%}
+.cs-tour header.top .cs-inquiry,.cs-finishes header .cs-inquiry{margin-left:auto}
+.cs-tour .band{padding:22px 16px}
+.cs-tour .stage,.cs-tour .film .wrap,.cs-tour .enq .wrap,.cs-tour .details,.cs-tour .row2{grid-template-columns:minmax(0,1fr)}
+.cs-tour .stage{gap:14px}
+.cs-tour .main,.cs-tour .side{display:contents}
+.cs-tour .viewer{grid-row:1;aspect-ratio:16/9;touch-action:pan-y}
+.cs-tour .side>.card{grid-row:2}
+.cs-tour #info{grid-row:3}
+.cs-tour .card{padding:12px}
+.cs-tour .viewer img{object-fit:cover}
+.cs-tour .mode{min-height:44px;top:6px;right:6px;padding:5px 8px;font-size:11px}
+.cs-tour .label{max-width:48%;top:6px;left:6px;font-size:12px;padding:7px}
+.cs-tour .nav{right:6px;bottom:6px;gap:5px}
+.cs-tour .pin{width:30px;height:30px;font-size:13px}
+.cs-tour .pin::after{content:"";position:absolute;inset:-7px;border-radius:50%}
+.cs-tour .tip{max-width:68%;font-size:12px;padding:8px;overflow-wrap:anywhere}
+.cs-tour .strip{gap:8px;overscroll-behavior-x:contain}
+.cs-tour .thumb{width:144px}
+.cs-tour .vbtns{display:grid;grid-template-columns:minmax(0,1fr)}
+.cs-tour .vbtn{min-height:48px;justify-content:center;text-align:center}
+.cs-tour .enq .cs-inquiry{width:100%}
+
+/* Materials: keep the visual reference in its native ratio and use comfortable touch targets. */
+.cs-finishes .band{padding-inline:16px}
+.cs-finishes .main,.cs-finishes .room-layout,.cs-finishes .lower .wrap,.cs-finishes .two{grid-template-columns:minmax(0,1fr)}
+.cs-finishes .stage{position:relative;top:auto;z-index:auto;margin:0;height:auto;aspect-ratio:1500/996}
+.cs-finishes .stage canvas{object-fit:contain}
+.cs-finishes .light{top:6px;left:6px}
+.cs-finishes .light button{min-height:44px;padding:7px 12px}
+.cs-finishes .cap{font-size:11px;left:6px;right:6px;bottom:6px}
+.cs-finishes .room-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cs-finishes .room-nav .chip:first-child{grid-column:1/-1}
+.cs-finishes .chip{min-height:48px;white-space:normal;overflow-wrap:anywhere;padding:9px 12px}
+.cs-finishes .sw{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cs-finishes .sw button{min-height:76px;padding:5px;overflow-wrap:anywhere}
+.cs-finishes .dot{width:48px;height:48px}
+.cs-finishes .cat-head{flex-wrap:wrap;align-items:start;gap:5px}
+.cs-finishes .cat-head span{text-align:left;font-size:13px}
+.cs-finishes .cat-head em{white-space:normal}
+.cs-finishes .room-stage .detail{grid-template-columns:minmax(0,1fr)}
+.cs-finishes .room-choice button{min-height:48px}
+.cs-finishes .lower table{table-layout:fixed;font-size:12px;overflow-wrap:anywhere}
+.cs-finishes .lower th{font-size:12px}
+.cs-finishes .lower td.n,.cs-finishes .lower th.n{white-space:normal}
+.cs-finishes .lower th:nth-child(1){width:35%}
+.cs-finishes .lower th:nth-child(3){width:26%}
+.cs-finishes .lower .row{display:grid;grid-template-columns:minmax(0,1fr)}
+.cs-finishes .lower .cs-inquiry{width:100%}
+.cs-finishes .total{align-items:start}
+.cs-finishes .total strong{font-size:20px}
+
+/* Assessment and film pages. */
+.cs-explainer header,.cs-explainer main,.cs-explainer footer{padding-inline:16px}
+.cs-explainer header .b{margin-left:auto;max-width:52%;font-size:12px!important}
+.cs-explainer .btns{display:grid;grid-template-columns:minmax(0,1fr)}
+.cs-explainer video{width:100%;height:auto}
+.cs-assessment .audit-hero,.cs-assessment .visual-grid,.cs-assessment .scene-grid,.cs-assessment .recommended{grid-template-columns:minmax(0,1fr)}
+.cs-assessment .audit-hero h1{font-size:clamp(32px,8.5vw,54px)}
+.cs-assessment nav .cs-inquiry{width:100%;order:3}
+.cs-assessment .choice{min-height:52px;padding:12px;align-items:flex-start}
+.cs-assessment .choice input{min-width:19px;margin-top:4px}
+.cs-assessment .actions button,.cs-assessment .cta,.cs-assessment #submit{min-height:48px}
+.cs-assessment .actions button{min-width:0;flex:1;white-space:normal}
+.cs-assessment .score{font-size:clamp(32px,9vw,54px);overflow-wrap:anywhere}
+.cs-assessment legend{font-size:21px}
+.cs-assessment .card{padding:16px}
+.cs-assessment .visual-copy a{min-height:44px}
+
+/* Tablet / desktop enhancements. */
+@media(min-width:600px){
+.cs-home{--pad:clamp(26px,5vw,60px)}
+.cs-home .study dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cs-home .actions{display:flex;flex-wrap:wrap}.cs-home .actions .button{width:auto}
+.cs-home .dialog{width:min(100%,620px);inset:0 0 0 auto;padding-inline:28px;border-left:1px solid var(--line)}
+.cs-home .form{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cs-finishes .sw{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cs-finishes .room-stage .detail,.cs-finishes .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cs-finishes .lower table{font-size:15px}
+.cs-finishes .lower th{font-size:14px}
+.cs-tour .details{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cs-tour .row2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cs-tour .vbtns,.cs-explainer .btns{display:flex;flex-wrap:wrap}
+.cs-assessment .visual-grid,.cs-assessment .scene-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cs-assessment .recommended{grid-template-columns:150px minmax(0,1fr)}
+}
+@media(min-width:901px){
+.cs-home{--pad:clamp(36px,6vw,100px)}
+.cs-home .hero{min-height:min(920px,100svh)}
+.cs-home .hero:before{background:linear-gradient(90deg,#09090be8 0%,#09090bb5 36%,#09090b35 75%),linear-gradient(0deg,#09090bc9,transparent 48%,#09090b78)}
+.cs-home .hero-image{object-position:center 56%}
+.cs-home .nav{display:flex;gap:24px;padding-block:24px}
+.cs-home .navlinks{border:0;padding:0;gap:clamp(16px,3vw,40px)}
+.cs-home .navlinks a{font-size:13px}
+.cs-home .nav .button{font-size:13px;padding:12px 22px}
+.cs-home .wordmark{font-size:20px;letter-spacing:.21em}
+.cs-home .wordmark small{font-size:9px}
+.cs-home .hero-content{padding-block:clamp(70px,10vh,150px)}
+.cs-home .hero h1{font-size:clamp(58px,7.6vw,112px);max-width:12ch}
+.cs-home .hero .lead{font-size:clamp(18px,1.6vw,21px);max-width:58ch}
+.cs-home .eyebrow{font-size:11px;letter-spacing:.19em}
+.cs-home .hero-bottom{flex-direction:row;align-items:end;gap:20px}
+.cs-home .section{padding-block:clamp(90px,10vw,160px)}
+.cs-home .sectionhead{grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:clamp(44px,6vw,90px)}
+.cs-home .sectionhead h2,.cs-home .contact h2{font-size:clamp(48px,5.5vw,84px);max-width:16ch}
+.cs-home .grid3,.cs-home .process{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cs-home .work{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,62px)}
+.cs-home .study:first-child{grid-column:1/-1}
+.cs-home .study img{aspect-ratio:16/10}
+.cs-home .study:first-child img{aspect-ratio:2.15/1}
+.cs-home .video-section{grid-template-columns:1.25fr .75fr}
+.cs-home .video-select button{font-size:13px}
+.cs-home .guarantee{grid-template-columns:.65fr 1.35fr;padding:clamp(38px,6vw,84px)}
+.cs-home .guarantee blockquote{font-size:clamp(28px,3.1vw,46px)}
+.cs-home .contact{grid-template-columns:1.15fr .85fr;gap:48px}
+.cs-home .glass,.cs-home .engagement-scopes .milestone{padding:clamp(24px,3vw,44px)}
+.cs-home .footer nav{flex-direction:row;gap:12px 24px}
+.cs-home .dialog{padding-inline:40px}
+.cs-tour header.top .demo,.cs-finishes header small{order:0;flex-basis:auto}
+.cs-tour .band{padding:clamp(24px,3vw,44px) max(4vw,16px)}
+.cs-tour .stage{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px}
+.cs-tour .main,.cs-tour .side{display:grid}
+.cs-tour .viewer,.cs-tour .side>.card,.cs-tour #info{grid-row:auto}
+.cs-tour .card{padding:16px}
+.cs-tour .mode{top:12px;right:12px;font-size:14px;padding-inline:14px}
+.cs-tour .label{top:14px;left:14px;font-size:15px}
+.cs-tour .film .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}
+.cs-tour .enq .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.cs-tour .tip{font-size:14px;max-width:min(260px,70%)}
+.cs-tour .thumb{width:clamp(150px,18vw,200px)}
+.cs-tour .enq .cs-inquiry{width:auto}
+.cs-finishes .band{padding-inline:max(5vw,16px)}
+.cs-finishes .main,.cs-finishes .room-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.cs-finishes .lower .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cs-finishes .stage{position:sticky;top:16px}
+.cs-finishes .room-nav{display:flex;flex-wrap:wrap}
+.cs-finishes .lower .row{display:flex;flex-wrap:wrap}
+.cs-finishes .lower .cs-inquiry{width:auto}
+.cs-finishes .cat-head span{text-align:right}
+.cs-explainer header,.cs-explainer main,.cs-explainer footer{padding-inline:6vw}
+.cs-assessment .audit-hero{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cs-assessment .audit-hero h1{font-size:clamp(42px,6vw,72px)}
+.cs-assessment nav .cs-inquiry{width:auto;order:0}
+.cs-assessment .card{padding:clamp(22px,4vw,36px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important}}

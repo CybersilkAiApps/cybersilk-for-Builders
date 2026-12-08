@@ -1,0 +1,23 @@
+name: Architectural website smoke tests
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.52.0
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/architectural-smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: architectural-browser-screenshots
+          path: test-output/

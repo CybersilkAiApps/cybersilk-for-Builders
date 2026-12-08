@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Residence A Finishes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Material Study | CyberSilk Specification Experience</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -80,13 +80,14 @@ footer.band{padding-block:18px;font-size:13px;color:var(--mute);border-top:1px s
 
 .room-nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 22px}.room-nav .chip{min-height:46px}.room-stage{display:grid;gap:12px;min-width:0}.room-stage img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:var(--soft);border-radius:12px}.room-stage .detail{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.room-stage .detail img{aspect-ratio:4/3}.room-stage figure{margin:0}.room-stage figcaption{font-size:12px;color:var(--mute);margin-top:6px}.room-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding-bottom:32px}.room-choice{display:flex;flex-wrap:wrap;gap:8px}.room-choice button{display:flex;align-items:center;gap:8px;text-align:left;max-width:100%}.sample-dot{width:22px;height:22px;border:1px solid #777;border-radius:50%;flex-shrink:0}.room-panel h2{margin-top:0}.room-notice{padding:12px;border:1px solid var(--line);border-radius:8px;color:var(--mute);font-size:13px}.room-board{display:grid;gap:8px}.board-item{display:flex;gap:8px;align-items:center;font-size:14px}.room-panel .cat-head{align-items:flex-start}.room-panel .cat-head span{font-size:13px}[hidden]{display:none!important}@media(max-width:900px){.room-layout{grid-template-columns:minmax(0,1fr)}.room-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.room-nav button{padding:8px}.room-nav button:first-child{grid-column:1/-1}.stage{margin-inline:0;position:relative;top:auto;z-index:auto;aspect-ratio:1500/996;height:auto;border-radius:12px}.stage canvas{object-fit:contain}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="/assets/architectural-ui.css" rel="stylesheet"><style>header.band{background:#101216;border-bottom:1px solid var(--line)}header small{color:var(--mute)}.intro{padding-block:clamp(30px,5vw,65px) 24px}.intro h1{font-size:clamp(35px,5.5vw,74px);font-weight:500}.stage,.light,.light button,.cap span,.chip,.btn,input,select,.ok,.room-stage img,.room-board>*,.dot{border-radius:0}.stage{background:#121417;border:1px solid var(--line)}.light button[aria-pressed=true],.chip[aria-pressed=true]{background:#c6e2e6;color:#101517;border-color:#c6e2e6}.dot{border-color:#ffffff42;box-shadow:none}.panel,.room-panel{padding:clamp(16px,2vw,28px);border:1px solid var(--line);background:linear-gradient(145deg,#181e23,#111316)}.lower{border-top:1px solid var(--line)}.btn{background:#c6e2e6;color:#101517;border-color:#c6e2e6}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.total{border-top:1px solid var(--line)}.total strong{font-size:clamp(20px,2vw,28px);white-space:normal}.lower .cs-inquiry{margin-top:18px}.room-notice{color:var(--mute)}.cs-footer{padding-block:16px}@media(max-width:900px){.stage{border-radius:0}}@media(max-width:400px){.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><link rel="stylesheet" href="/assets/mobile-first.css">
 </head>
-<body>
-<header class="band"><div class="wrap"><div class="mark">Ardent Lane <span>Residences</span></div><small>Residence A · Finishes selection</small></div></header>
+<body class="cs-finishes">
+<header class="band"><div class="wrap"><a class="cs-brand" href="/">CYBERSILK<span>Pre-construction partner</span></a><small>Material study · Residence A</small><a class="cs-inquiry" href="/#inquire">Request a Project Brief ↗</a></div></header>
 
 <section class="band intro"><div class="wrap">
-<h1>Make Residence A yours</h1>
-<p>Explore finishes room by room. Customise the kitchen with live visual previews, then build a selection board for the bathroom, bedroom, living areas, exterior and outdoor spaces.</p>
+<p class="cs-caption">Selected study / Bespoke specifications</p><h1>Specification sign-off, in context.</h1>
+<p>Review stone, joinery and finishes within the architectural context before committing to the specification. Compare interactive kitchen previews, then assemble a reference selection schedule for the remaining spaces.</p>
 </div></section>
 
 <section class="band"><div class="wrap"><h2 style="font-size:20px;margin:0">Choose a space</h2><div class="room-nav" id="roomNav" role="group" aria-label="Choose a room"></div></div></section><section class="band" id="kitchenSection"><div class="wrap main">
@@ -101,31 +102,32 @@ footer.band{padding-block:18px;font-size:13px;color:var(--mute);border-top:1px s
 <h2>Start from a palette</h2>
 <div class="presets" id="presets" role="group" aria-label="Palettes"></div>
 <div id="cats"></div>
-<div class="total"><div><small>Residence A, with your finishes</small><strong id="tot"></strong></div><div style="text-align:right"><small>Upgrades</small><b id="upg"></b></div></div>
+<div class="total"><div><small>Residence A · Specification</small><strong id="tot"></strong></div><div style="text-align:right"><small>Selections</small><b id="upg"></b></div></div>
 </div>
 </div></section>
 
 <section class="band" id="otherRoom" hidden><div class="wrap room-layout"><div class="room-stage"><figure><img id="roomImage" alt="" width="800" height="500"><figcaption>Illustrative room reference from the CyberSilk Banksia Ave sample project, not a live render of selected finishes.</figcaption></figure><div class="detail"><figure><img id="roomDetail" alt="" width="400" height="300"><figcaption>Additional reference view</figcaption></figure><div><strong>Your selected palette</strong><div class="room-board" id="roomBoard"></div></div></div></div><div class="room-panel"><h2 id="roomTitle"></h2><p class="room-notice">Room selection demo: choose finishes to build a specification. The reference images stay unchanged. Project-specific visual previews require additional rendered variants.</p><div id="roomCats"></div></div></div></section><section class="lower band"><div class="wrap">
 <div>
 <h2 style="font-size:24px;margin:0 0 8px">Your selection</h2>
-<table><thead><tr><th>Item</th><th>Finish</th><th class="n">Price</th></tr></thead><tbody id="sum"></tbody><tbody id="roomSummary"></tbody><tfoot><tr><td colspan="2">Kitchen upgrades (sample prices)</td><td class="n" id="sumt"></td></tr></tfoot></table>
+<table><thead><tr><th>Item</th><th>Finish</th><th class="n">Status</th></tr></thead><tbody id="sum"></tbody><tbody id="roomSummary"></tbody><tfoot><tr><td colspan="2">Kitchen specification</td><td class="n" id="sumt"></td></tr></tfoot></table>
 <div class="row"><button class="btn ghost" id="copy">Copy selection</button><button class="btn ghost" id="reset">Reset to standard</button></div>
 <p class="note" id="copied" aria-live="polite"></p>
 </div>
 <div>
-<h2 style="font-size:24px;margin:0 0 8px">Save it and book a design consult</h2>
-<form id="f">
+<h2 style="font-size:24px;margin:0 0 8px">Review and record your specification</h2>
+<p class="note">The form below demonstrates a client sign-off workflow only. No details are transmitted.</p><form id="f">
 <div class="two"><label>Name<input id="fn" required autocomplete="name"></label><label>Phone<input id="fp" type="tel" autocomplete="tel"></label></div>
 <label>Email<input id="fe" type="email" required autocomplete="email"></label>
 <div class="two"><label>Buying as<select id="fb"><option>Owner-occupier</option><option>Investor</option><option>First home buyer</option></select></label><label>Timeframe<select id="ft"><option>Ready now</option><option>Next 3 months</option><option>3–6 months</option><option>Just looking</option></select></label></div>
-<button class="btn" type="submit">Save my selection</button>
+<button class="btn" type="submit">Preview selection handover</button>
 </form>
 <div class="ok" id="ok" aria-live="polite"></div>
-<p class="note">Sample properties and kitchen prices for demonstration. Other-room selections are unpriced and reference-only. Images are visualisations; final finishes may vary. This demo doesn't send your details anywhere.</p>
+<p class="note">Sample visualisations and specifications only. Final finishes are subject to project-specific approval. No details are transmitted.</p>
+<a class="cs-inquiry" href="/#inquire">Book a Private Walkthrough ↗</a>
 </div>
 </div></section>
 
-<footer class="band"><div class="wrap">Interactive finishes selector · Demo by <a href="/" style="color:inherit">Cybersilk</a></div></footer>
+<footer class="band"><div class="wrap">Interactive finishes selector · Demo by <a href="/" style="color:inherit">Cybersilk</a></div><span>CyberSilk | <a href="https://abr.business.gov.au/ABN/View?abn=96579521717">ABN 96 579 521 717</a> · Melbourne, VIC</span><a href="mailto:hello@cybersilk.online">hello@cybersilk.online</a></footer>
 
 <script>
 {
@@ -170,7 +172,7 @@ let sel=Object.assign({},presets[1].s),dusk=false,front='ca',drawN=0;
 try{const v=JSON.parse(localStorage.getItem('al-sel2')||'null');if(v&&cats.every(c=>Number.isInteger(v[c.id])&&c.o[v[c.id]]))sel=v}catch(e){}
 const $=id=>document.getElementById(id);
 const money=n=>'$'+n.toLocaleString('en-AU');
-const plus=n=>n?'+'+money(n):'Included';
+const plus=n=>n?'Review required':'Reference';
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const cache={};
 const load=u=>cache[u]||(cache[u]=new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u}));
@@ -194,11 +196,11 @@ async function draw(){
 }
 function render(){
  $('presets').innerHTML=presets.map((p,i)=>`<button class="chip" data-p="${i}" aria-pressed="${cats.every(c=>p.s[c.id]===sel[c.id])}">${esc(p.n)}</button>`).join('');
- $('cats').innerHTML=cats.map(c=>{const o=c.o[sel[c.id]];return `<div class="cat"><div class="cat-head"><b>${esc(c.name)}</b><span>${esc(o.n)} · <em>${plus(o.p)}</em></span></div><div class="sw" role="group" aria-label="${esc(c.name)}">${c.o.map((x,i)=>`<button data-c="${c.id}" data-i="${i}" aria-pressed="${i===sel[c.id]}" aria-label="${esc(x.n)}, ${x.p?'plus '+money(x.p):'included'}"><span class="dot" style="background-image:url(img/${x.s}-am.jpg);background-size:2000% auto;background-position:${c.pt}"></span>${esc(x.n)}</button>`).join('')}</div></div>`}).join('');
+ $('cats').innerHTML=cats.map(c=>{const o=c.o[sel[c.id]];return `<div class="cat"><div class="cat-head"><b>${esc(c.name)}</b><span>${esc(o.n)} · <em>${plus(o.p)}</em></span></div><div class="sw" role="group" aria-label="${esc(c.name)}">${c.o.map((x,i)=>`<button data-c="${c.id}" data-i="${i}" aria-pressed="${i===sel[c.id]}" aria-label="${esc(x.n)}, ${x.p?'review required':'reference'}"><span class="dot" style="background-image:url(img/${x.s}-am.jpg);background-size:2000% auto;background-position:${c.pt}"></span>${esc(x.n)}</button>`).join('')}</div></div>`}).join('');
  const u=cats.reduce((a,c)=>a+c.o[sel[c.id]].p,0);
- $('tot').textContent=money(BASE+u);$('upg').textContent=u?'+'+money(u):'None';
+ $('tot').textContent='Scoped to drawings';$('upg').textContent=String(cats.length);
  $('sum').innerHTML=cats.map(c=>{const o=c.o[sel[c.id]];return `<tr><td>${esc(c.name)}</td><td>${esc(o.d)}</td><td class="n">${plus(o.p)}</td></tr>`}).join('');
- $('sumt').textContent=u?'+'+money(u):'$0';
+ $('sumt').textContent='For review';
  $('cap').textContent=`${opt('bench').n} · ${opt('cab').n} · ${opt('floor').n} · ${opt('tap').n} · ${dusk?'Dusk':'Morning'}`;
  $('lm').setAttribute('aria-pressed',!dusk);$('ld').setAttribute('aria-pressed',dusk);
  $('stage').setAttribute('aria-label',`Photo of the Residence A kitchen: ${$('cap').textContent}`);
@@ -210,8 +212,8 @@ document.addEventListener('click',e=>{
 });
 $('lm').onclick=()=>{dusk=false;render()};$('ld').onclick=()=>{dusk=true;render()};
 $('reset').onclick=()=>{sel=Object.assign({},std);roomSelections=rooms.map(r=>r[3].map(()=>0));render();renderRoom()};
-$('copy').onclick=async()=>{const u=cats.reduce((a,c)=>a+c.o[sel[c.id]].p,0);const txt='Ardent Lane Residence A, my finishes\n'+cats.map(c=>{const o=c.o[sel[c.id]];return `${c.name}: ${o.d} (${plus(o.p).toLowerCase()})`}).join('\n')+`\nUpgrades: ${money(u)}\nTotal: ${money(BASE+u)}`;try{await navigator.clipboard.writeText(txt+'\n\nOther room specifications (quote required)\n'+extraCopy());$('copied').textContent='Selection copied.'}catch(err){$('copied').textContent='Copy isn’t available here.'}};
-$('f').addEventListener('submit',e=>{e.preventDefault();const n=$('fn').value.trim().split(' ')[0]||'there';const ok=$('ok');ok.style.display='block';ok.textContent=`Thanks ${n}. In the live version, your selection is saved, a copy is emailed to you, and a design consult is offered at a time that suits you.`;e.target.style.display='none'});
+$('copy').onclick=async()=>{const u=cats.reduce((a,c)=>a+c.o[sel[c.id]].p,0);const txt='Ardent Lane Residence A, my finishes\n'+cats.map(c=>{const o=c.o[sel[c.id]];return `${c.name}: ${o.d} (${plus(o.p).toLowerCase()})`}).join('\n')+`\nSpecification subject to project-specific review.`;try{await navigator.clipboard.writeText(txt+'\n\nOther room specifications (quote required)\n'+extraCopy());$('copied').textContent='Selection copied.'}catch(err){$('copied').textContent='Copy isn’t available here.'}};
+$('f').addEventListener('submit',e=>{e.preventDefault();const n=$('fn').value.trim().split(' ')[0]||'there';const ok=$('ok');ok.style.display='block';ok.textContent=`Selection handover preview for ${n}. Nothing was submitted or emailed. Use the project inquiry to arrange a private consultation.`;e.target.style.display='none'});
 render();renderRoom();
 setTimeout(()=>['coastal','warm','dark','garden','concrete'].forEach(k=>load(`img/${k}-am.jpg`)),400);
 }
