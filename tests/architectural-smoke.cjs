@@ -1,0 +1,70 @@
+const {chromium}=require('playwright');
+const fs=require('node:fs');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..');
+const output=path.join(root,'test-output');
+fs.mkdirSync(output,{recursive:true});
+const origin='https://cybersilk.online';
+const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.gif':'image/gif','.mp4':'video/mp4','.svg':'image/svg+xml'};
+const wait=async(fn,ms=8000)=>{const end=Date.now()+ms;while(Date.now()<end){if(await fn())return;await new Promise(r=>setTimeout(r,100));}throw Error('Timed out waiting for rendered state')};
+async function run(){
+ const browser=await chromium.launch({headless:true});
+ try{
+ for(const [name,width,height] of [['desktop',1440,900],['mobile',390,844]]){
+  const context=await browser.newContext({viewport:{width,height},isMobile:name==='mobile',hasTouch:name==='mobile',deviceScaleFactor:1});
+  let submissions=[];
+  await context.route('**/*',async route=>{
+   const u=new URL(route.request().url());
+   if(u.hostname==='formsubmit.co'){submissions.push(route.request().postDataJSON());return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':origin},body:JSON.stringify({success:'true'})});}
+   if(u.origin!==origin)return route.abort();
+   let local=path.resolve(root,'.'+decodeURIComponent(u.pathname));
+   if(!local.startsWith(root+path.sep)&&local!==root)return route.fulfill({status:403,body:'Forbidden'});
+   if(fs.existsSync(local)&&fs.statSync(local).isDirectory())local=path.join(local,'index.html');
+   if(!fs.existsSync(local)||!fs.statSync(local).isFile())return route.fulfill({status:404,body:'Not found'});
+   const ext=path.extname(local);return route.fulfill({path:local,contentType:types[ext]||'application/octet-stream'});
+  });
+  const page=await context.newPage();
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const overflow=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Horizontal page overflow');
+  const snap=async id=>page.screenshot({path:path.join(output,name+'-'+id+'.png'),fullPage:true,animations:'disabled'});
+  await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+  await page.locator('h1').waitFor();await overflow();
+  assert.match(await page.locator('h1').innerText(),/Precision before construction/);
+  assert(await page.locator('.hero-image').evaluate(i=>i.complete&&i.naturalWidth>0).catch(()=>false)||await page.locator('.hero-image').evaluate(i=>i.decode().then(()=>true)));
+  await snap('home');
+  await page.locator('[data-inquiry="Scoped Project Pilot"]').click();
+  assert(await page.locator('#inquiry').evaluate(d=>d.open));
+  const f=page.locator('#cf');
+  for(const [field,value] of Object.entries({name:'QA Test',company:'CyberSilk Internal QA',website:'https://example.com',email:'qa@example.com',plans_link:'https://example.com/plans',message:'Automated intercepted smoke test — no email sent'}))await f.locator('[name="'+field+'"]').fill(value);
+  for(const field of ['role','project_value','timeline','project_stage','project_type'])await f.locator('[name="'+field+'"]').selectOption({index:1});
+  await snap('inquiry');
+  await f.locator('button[type=submit]').click();
+  await page.locator('#confirmation').waitFor({state:'visible'});
+  assert.equal(submissions.length,1);assert.equal(submissions[0].interest,'Scoped Project Pilot');assert.equal(submissions[0].plans_link,'https://example.com/plans');
+  await page.locator('#finish').click();
+  assert.equal(await page.locator('#inquiry').evaluate(d=>d.open),false);
+  await page.goto(origin+'/tour/12-banksia-ave/',{waitUntil:'domcontentloaded'});
+  await wait(()=>page.locator('#shot').evaluate(i=>i.complete&&i.naturalWidth>0));
+  await overflow();await snap('walkthrough');
+  const before=await page.locator('#lab').textContent();await page.locator('#next').click();assert.notEqual(await page.locator('#lab').textContent(),before);
+  await wait(()=>page.locator('#shot').evaluate(i=>i.complete&&i.naturalWidth>0&&!i.classList.contains('fade')));
+  await page.locator('#plan .zone[data-id="kitchen"]').click();assert.match(await page.locator('#lab').textContent(),/kitchen/i);
+  await page.goto(origin+'/finishes/residence-a/',{waitUntil:'domcontentloaded'});
+  await wait(()=>page.locator('#ca,#cb').evaluateAll(cs=>cs.some(c=>c.getContext('2d').getImageData(750,498,1,1).data[3]>0)));
+  await overflow();await snap('finishes');
+  await page.locator('#ld').click();assert.equal(await page.locator('#ld').getAttribute('aria-pressed'),'true');
+  await wait(()=>page.locator('#cap').textContent().then(x=>x.includes('Dusk')));
+  await page.locator('#roomNav button').nth(1).click();assert(await page.locator('#otherRoom').isVisible());
+  await page.goto(origin+'/explainer/',{waitUntil:'domcontentloaded'});assert.equal(await page.locator('video').count(),3);await overflow();await snap('explainer');
+  await page.goto(origin+'/buyer-confidence-audit/',{waitUntil:'domcontentloaded'});
+  await overflow();await snap('assessment');
+  for(let i=0;i<5;i++){await page.locator('#question input[type=radio]').first().check();await page.locator('#next').click();}
+  assert(await page.locator('#capture').isVisible());
+  assert.equal(await page.locator('#offerDialog').count(),0);
+  assert.deepEqual(errors,[],'Unexpected browser exceptions');
+  await context.close();console.log(name+': all browser checks passed; submission intercepted, no external email sent');
+ }
+ }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1});
