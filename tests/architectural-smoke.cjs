@@ -33,6 +33,23 @@ async function run(){
   assert.match(await page.locator('h1').innerText(),/Pre-Construction Visualization & Interactive Finish Sign-Off for Luxury Builders/);
   assert(await page.locator('.hero-image').evaluate(i=>i.complete&&i.naturalWidth>0).catch(()=>false)||await page.locator('.hero-image').evaluate(i=>i.decode().then(()=>true)));
   assert.equal(await page.locator('.hero-image').getAttribute('src'),'/assets/concepts/estate-limestone-1600.webp');
+  assert.equal(await page.locator('main > section').first().getAttribute('id'),'services');
+  assert.equal(await page.locator('#services .service-card').count(),8);
+  assert.equal(await page.locator('#services .service-copy h3').count(),8);
+  for(const card of await page.locator('#services .service-card').all()){
+   await card.scrollIntoViewIfNeeded();
+   for(const img of await card.locator('img').all()){await img.evaluate(i=>i.decode());assert(await img.evaluate(i=>i.naturalWidth>0),'Service illustration did not load');}
+   const boxes=await card.evaluate(c=>({image:c.querySelector('.service-visual').getBoundingClientRect().toJSON(),copy:c.querySelector('.service-copy').getBoundingClientRect().toJSON()}));
+   assert(boxes.copy.left>=boxes.image.right-2,'Service brief must appear beside image');
+  }
+  assert.equal(await page.locator('#services .service-grid').evaluate(g=>getComputedStyle(g).gridTemplateColumns.split(' ').length),width>=1050?2:1);
+  await overflow();
+  await page.locator('#services').scrollIntoViewIfNeeded();
+  await snap('services');
+  await page.locator('#services [data-inquiry="360° Virtual Tour scope"]').click();
+  assert(await page.locator('#inquiry').evaluate(d=>d.open));
+  assert.equal(await page.locator('#inquiry-source').inputValue(),'360° Virtual Tour scope');
+  await page.locator('#close-inquiry').click();
   assert.equal(await page.locator('#concepts .concept-card img').count(),3);
   for(const img of await page.locator('#concepts .concept-card img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(i=>i.decode());assert(await img.evaluate(i=>i.naturalWidth>0),'Concept image did not load');}
   assert.equal(await page.locator('.material-pair img').count(),2);
