@@ -1,0 +1,43 @@
+name: Live inquiry integration check
+on:
+  push:
+    branches: [main]
+    paths: ['assets/inquiry-config.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: live-inquiry-integration
+  cancel-in-progress: false
+jobs:
+  intake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify public endpoint and record one clearly labelled internal test inquiry
+        run: |
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const context = {window:{}};
+          vm.runInNewContext(fs.readFileSync('assets/inquiry-config.js','utf8'),context);
+          const endpoint = context.window.CYBERSILK_INQUIRY_ENDPOINT;
+          assert.match(endpoint,/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/);
+          (async () => {
+            const health = await fetch(endpoint,{signal:AbortSignal.timeout(30000)});
+            const identity = await health.json();
+            assert(health.ok && identity.ok === true && identity.service === 'CyberSilk inquiry intake','Endpoint identity mismatch');
+            const id = require('node:crypto').createHash('sha256').update('cybersilk-qa-'+process.env.GITHUB_RUN_ID).digest('hex').slice(0,32).replace(/^(........)(....)(....)(....)(............)$/,'$1-$2-$3-$4-$5');
+            const payload = {action:'project_inquiry',request_id:id,name:'CyberSilk QA TEST',role:'Principal',company:'CyberSilk INTERNAL TEST — not a prospect',website:'https://cybersilk.online',email:'hello@cybersilk.online',interest:'Priority Pilot Allocation',inquiry_source:'Internal integration check',project_value:'$5M–$10M',timeline:'Within 30 days',project_stage:'Pre-construction',project_type:'Bespoke private residence',message:'Synthetic integration test. No client, booking or commercial commitment.'};
+            const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8',Origin:'https://cybersilk.online'},body:JSON.stringify(payload),signal:AbortSignal.timeout(60000)});
+            const j=await r.json();
+            assert(r.ok && j.ok===true && j.recorded===true && j.reference===id,'Backend did not confirm the test record');
+            console.log('Confirmed storage acknowledgement for internal QA reference '+id);
+            console.log('Final response CORS header: '+(r.headers.get('access-control-allow-origin')||'not present'));
+          })().catch(e=>{console.error(e.message);process.exitCode=1});
+          NODE
