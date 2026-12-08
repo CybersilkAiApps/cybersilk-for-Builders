@@ -32,6 +32,12 @@ async function run(){
   await page.locator('h1').waitFor();await overflow();
   assert.match(await page.locator('h1').innerText(),/Pre-Construction Visualization & Interactive Finish Sign-Off for Luxury Builders/);
   assert(await page.locator('.hero-image').evaluate(i=>i.complete&&i.naturalWidth>0).catch(()=>false)||await page.locator('.hero-image').evaluate(i=>i.decode().then(()=>true)));
+  assert.equal(await page.locator('.hero-image').getAttribute('src'),'/finishes/residence-a/img/dark-pm.jpg');
+  assert.equal(await page.locator('.material-pair img').count(),2);
+  await page.locator('.material-pair').scrollIntoViewIfNeeded();
+  await page.locator('.material-pair img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
+  await overflow();
+  await page.evaluate(()=>scrollTo(0,0));
   await snap('home');
   assert(await page.locator('.hero-content [data-inquiry]').evaluate(b=>b.getBoundingClientRect().height>=44),'Primary CTA touch target');
   if(name.startsWith('mobile'))assert(await page.locator('.navlinks').isVisible(),'Mobile navigation must remain accessible');
