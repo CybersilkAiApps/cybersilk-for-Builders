@@ -13,10 +13,10 @@ async function run(){
  try{
  for(const [name,width,height] of [['mobile-small',320,568],['mobile',390,844],['mobile-large',430,932],['tablet',768,1024],['desktop',1440,900]]){
   const context=await browser.newContext({viewport:{width,height},isMobile:name.startsWith('mobile'),hasTouch:name.startsWith('mobile'),deviceScaleFactor:1});
-  let submissions=[];
+  let submissions=[],nativeSubmissions=[],rejectInquiry=true;
   await context.route('**/*',async route=>{
    const u=new URL(route.request().url());
-   if(u.hostname==='formsubmit.co'){const headers={'access-control-allow-origin':origin,'access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'Content-Type, Accept'};if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});submissions.push(route.request().postDataJSON());return route.fulfill({status:200,contentType:'application/json',headers,body:JSON.stringify({success:'true'})});}
+   if(u.hostname==='formsubmit.co'){const headers={'access-control-allow-origin':origin,'access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'Content-Type, Accept'};if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});assert.equal(route.request().method(),'POST');const data=route.request().postDataJSON();if(!u.pathname.startsWith('/ajax/')){nativeSubmissions.push(data);return route.fulfill({status:200,contentType:'text/html',body:'<html><body>Intercepted provider verification test</body></html>'});}submissions.push(data);if(rejectInquiry)return route.fulfill({status:503,contentType:'application/json',headers,body:JSON.stringify({success:'false',message:'Temporary failure'})});return route.fulfill({status:200,contentType:'application/json',headers,body:JSON.stringify({success:'true'})});}
    if(u.origin!==origin)return route.abort();
    let local=path.resolve(root,'.'+decodeURIComponent(u.pathname));
    if(!local.startsWith(root+path.sep)&&local!==root)return route.fulfill({status:403,body:'Forbidden'});
@@ -33,7 +33,7 @@ async function run(){
   assert.match(await page.locator('h1').innerText(),/Pre-Construction Visualization & Interactive Finish Sign-Off for Luxury Builders/);
   assert(await page.locator('.hero-image').evaluate(i=>i.complete&&i.naturalWidth>0).catch(()=>false)||await page.locator('.hero-image').evaluate(i=>i.decode().then(()=>true)));
   assert.equal(await page.locator('.hero-image').getAttribute('src'),'/assets/concepts/estate-limestone-1600.webp');
-  assert.equal(await page.locator('main > section').first().getAttribute('id'),'services');
+  assert.equal(await page.locator('main > section').first().getAttribute('id'),'explainer');
   assert.equal(await page.locator('#services .service-card').count(),8);
   assert.equal(await page.locator('#services .service-copy h3').count(),8);
   for(const card of await page.locator('#services .service-card').all()){
@@ -70,9 +70,20 @@ async function run(){
   for(const [field,value] of Object.entries({name:'QA Test',company:'CyberSilk Internal QA',website:'https://example.com',email:'qa@example.com',plans_link:'https://example.com/plans',message:'Automated intercepted smoke test — no email sent'}))await f.locator('[name="'+field+'"]').fill(value);
   for(const field of ['role','project_value','timeline','project_stage','project_type'])await f.locator('[name="'+field+'"]').selectOption({index:1});
   await snap('inquiry');
-  await f.locator('button[type=submit]').click();
+  await f.locator('#cfb').click();
+  await page.locator('#inquiry-recovery').waitFor({state:'visible'});
+  assert.equal(await f.locator('[name=company]').inputValue(),'CyberSilk Internal QA');
+  assert.equal(await page.locator('#confirmation').isVisible(),false);
+  assert.match(await page.locator('#inquiry-email').getAttribute('href'),/^mailto:hello@cybersilk\.online\?/);
+  assert((await page.locator('#inquiry-email').getAttribute('href')).includes('CyberSilk%20Internal%20QA'));
+  const [providerPage]=await Promise.all([context.waitForEvent('page'),f.locator('#native-submit').click()]);
+  await providerPage.getByText('Intercepted provider verification test').waitFor();
+  assert.equal(nativeSubmissions.length,1);assert.equal(nativeSubmissions[0]._url,origin+'/');assert.equal(nativeSubmissions[0].company,'CyberSilk Internal QA');await providerPage.close();
+  assert.equal(await page.locator('#confirmation').isVisible(),false);
+  rejectInquiry=false;
+  await f.locator('#cfb').click();
   await page.locator('#confirmation').waitFor({state:'visible'});
-  assert.equal(submissions.length,1);assert.equal(submissions[0].interest,'Priority Pilot Allocation');assert.equal(submissions[0].plans_link,'https://example.com/plans');assert.equal(submissions[0].inquiry_source,'Priority Pilot Allocation');
+  assert.equal(submissions.length,2);assert.equal(submissions[1].interest,'Priority Pilot Allocation');assert.equal(submissions[1].plans_link,'https://example.com/plans');assert.equal(submissions[1].inquiry_source,'Priority Pilot Allocation');assert.equal(submissions[1]._url,origin+'/');
   await page.locator('#finish').click();
   assert.equal(await page.locator('#inquiry').evaluate(d=>d.open),false);
   await page.locator('[data-inquiry="Signature Single-Build Scope"]').click();
