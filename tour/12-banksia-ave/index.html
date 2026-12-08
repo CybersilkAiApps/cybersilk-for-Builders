@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>12 Banksia Ave Tour</title>
+<title>Residence Study 01 | CyberSilk Architectural Walkthrough</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -94,18 +94,19 @@ footer{padding:18px max(4vw,16px) 30px;color:var(--mute);font-size:13px;border-t
 @media(max-width:900px){.stage,.film .wrap,.enq .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.mode{font-size:13px;min-height:34px;padding:0 11px;top:10px;right:10px}.row2{grid-template-columns:1fr}.pin{width:26px;height:26px;font-size:13px}.label{font-size:13px;padding:6px 11px}}
 </style>
-</head>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="/assets/architectural-ui.css" rel="stylesheet">
+<style>.title h1{font-weight:500;font-size:clamp(36px,5vw,70px)}.viewer,.card,.thumb,.thumb img,.details img,.vposter,.ok,.mode,.nav button,.vbtn,.btn,input,select,textarea{border-radius:0}.card{border:1px solid var(--line);background:linear-gradient(145deg,#1a2025,#111316)}.mode,.nav button,.vbtn{background:#d3e5e6;color:#101517}.pin{background:#a5dce4;color:#101517;border-color:#101517;animation:none}.pin[aria-expanded=true]{color:#fff}.cone{fill:#a5dce44d}.zone.out{fill:#28333b}.zone.pool{fill:#1b414a}.tip{border-radius:0;background:#111316;color:#f1f0ec;border:1px solid #a5dce4;z-index:2}.film{background:#13191d;border-block:1px solid var(--line)}.btn{color:#101517}.label{border-radius:0}.enq .wrap{align-items:start}.enq .cs-inquiry{margin-top:14px}.demo-form-label{margin:0 0 12px;font-size:13px;color:var(--mute)}.enq form{border:1px solid var(--line);padding:20px;background:var(--panel)}.thumb.on{border-color:var(--ochre)}.brand{font-weight:600}header.top{gap:18px}</style></head>
 <body>
 <header class="top">
-  <div class="brand">Cybersilk <span>Virtual Tours</span></div>
-  <div class="demo">Demo listing · fictional property, photos styled by AI from a 3D model</div>
+  <a class="cs-brand" href="/">CYBERSILK<span>Architectural experiences</span></a>
+  <div class="demo">Residence study 01 · Fictional architectural visualisation</div><a class="cs-inquiry" href="/#inquire">Book a Private Walkthrough ↗</a>
 </header>
 
 <section class="band">
   <div class="wrap">
     <div class="title">
       <div>
-        <h1>12 Banksia Avenue</h1>
+        <p class="cs-caption">Selected study / Spatial presentation</p><h1>12 Banksia Avenue</h1>
         <div class="facts"><span><b>1</b> bed</span><span><b>1</b> bath</span><span><b>73 m²</b> open-plan living</span><span>Pool &amp; covered deck</span></div>
       </div>
       <div class="demo">Click a room on the plan, a thumbnail, or use ← → keys</div>
@@ -129,7 +130,7 @@ footer{padding:18px max(4vw,16px) 30px;color:var(--mute);font-size:13px;border-t
       <div class="side">
         <div class="card">
           <svg class="plan" id="plan" viewBox="0 0 760 620" role="img" aria-label="Floor plan, click a room to visit it"></svg>
-          <div class="hint">The orange cone shows where you're standing and which way you're looking.</div>
+          <div class="hint">The cyan cone indicates the current viewpoint and viewing direction.</div>
         </div>
       </div>
     </div>
@@ -164,10 +165,10 @@ footer{padding:18px max(4vw,16px) 30px;color:var(--mute);font-size:13px;border-t
 <section class="band enq">
   <div class="wrap">
     <div>
-      <h2>Like what you see?</h2>
-      <p style="color:var(--mute);max-width:44ch">Book a private inspection or ask the agent a question. Buyers who've already toured online arrive knowing what they want to see.</p>
+      <h2>Present your next residence.</h2>
+      <p style="color:var(--mute);max-width:44ch">Explore how a comparable private client experience could support your architectural drawings, specification review and sales presentation. The adjacent listing form is a demonstration only.</p><a class="cs-inquiry" href="/#inquire">Request a Project Brief ↗</a>
     </div>
-    <form id="form" novalidate>
+    <form id="form" novalidate><p class="demo-form-label">Sample buyer interaction · No details are transmitted.</p>
       <div class="row2">
         <label>Name<input id="f-name" autocomplete="name" required></label>
         <label>Phone or email<input id="f-contact" required></label>
@@ -176,13 +177,13 @@ footer{padding:18px max(4vw,16px) 30px;color:var(--mute);font-size:13px;border-t
         <select id="f-type"><option>Book an inspection</option><option>Get the price guide</option><option>Ask a question</option></select>
       </label>
       <label>Message (optional)<textarea id="f-msg" rows="3"></textarea></label>
-      <button class="btn" type="submit">Send enquiry</button>
+      <button class="btn" type="submit">Preview sample enquiry</button>
       <div class="ok" id="ok" hidden></div>
     </form>
   </div>
 </section>
 
-<footer>Demo by Cybersilk. 12 Banksia Avenue is a fictional property. Every photo is AI-generated from a 3D model built for this demo, so it is not a real home. Room names, sizes and features are sample content.</footer>
+<footer class="cs-footer"><span>Demo by CyberSilk. 12 Banksia Avenue is a fictional property. Every photo is AI-generated from a 3D model built for this demo, so it is not a real home. Room names, sizes and features are sample content.</span><a href="/">CyberSilk.online</a></footer>
 
 <script>
 {
