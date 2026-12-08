@@ -132,7 +132,7 @@ dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(100%,620px);height:100
 <label>Full name<input name="name" autocomplete="name" required maxlength="120"></label>
 <label>Role<select name="role" required><option value="">Select role</option><option>Director</option><option>Principal</option><option>Project Manager</option><option>Architect</option><option>Development Manager</option><option>Other</option></select></label>
 <label>Company name<input name="company" autocomplete="organization" required maxlength="160"></label>
-<label>Company website<input name="website" type="url" autocomplete="url" placeholder="https://example.com" required maxlength="500"></label>
+<label>Company website<input name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="company.com.au" required maxlength="500"></label>
 <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
 <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
 <label>Active project value (AUD)<select name="project_value" required><option value="">Select tier</option><option>$2M–$5M</option><option>$5M–$10M</option><option>$10M+</option></select></label>
@@ -164,10 +164,11 @@ document.querySelectorAll('[data-inquiry]').forEach(function(trigger){trigger.ad
 function close(){if(!sending&&dialog.open)dialog.close()}
 document.getElementById('close-inquiry').addEventListener('click',close);document.getElementById('finish').addEventListener('click',close);
 dialog.addEventListener('cancel',function(e){if(sending)e.preventDefault()});dialog.addEventListener('close',function(){if(lastTrigger)lastTrigger.focus()});
+function normalizeCompanyWebsite(value){var raw=String(value||'').trim();if(!raw||/\s/.test(raw))throw Error('Invalid website');if(!/^[a-z][a-z0-9+.-]*:/i.test(raw))raw='https://'+raw;var u=new URL(raw);if(!['http:','https:'].includes(u.protocol)||u.username||u.password||!u.hostname.includes('.')||u.hostname.split('.').some(function(part){return !part||!/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i.test(part)})||u.href.length>500)throw Error('Invalid website');return u.href;}
 form.addEventListener('submit',async function(e){
 e.preventDefault();if(sending||!form.reportValidity())return;var d=Object.fromEntries(new FormData(form));Object.keys(d).forEach(function(k){d[k]=String(d[k]).trim()});
 if(d._honey)return;if(!d.name||!d.company){message('Please enter your name and company.',true);return}
-try{var u=new URL(d.website);if(!['http:','https:'].includes(u.protocol))throw Error('scheme')}catch(err){message('Please enter a valid company website, including https://.',true);return}
+try{d.website=normalizeCompanyWebsite(d.website)}catch(err){message('Please enter a valid company website, such as company.com.au.',true);form.elements.namedItem('website').focus();return}
 if(d.plans_link){try{var planUrl=new URL(d.plans_link);if(planUrl.protocol!=='https:'||planUrl.username||planUrl.password)throw Error('scheme')}catch(err){message('Please provide an HTTPS architectural plans link without embedded credentials, or leave this field blank.',true);form.elements.namedItem('plans_link').focus();return}}
 if(!live){message('Preview only. No inquiry was transmitted. Please use the live website to submit.',true);return}
 emailFallback.href=recoveryEmail(d);
