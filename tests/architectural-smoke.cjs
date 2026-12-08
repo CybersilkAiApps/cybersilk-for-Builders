@@ -11,12 +11,12 @@ const wait=async(fn,ms=8000)=>{const end=Date.now()+ms;while(Date.now()<end){if(
 async function run(){
  const browser=await chromium.launch({headless:true});
  try{
- for(const [name,width,height] of [['desktop',1440,900],['mobile',390,844]]){
-  const context=await browser.newContext({viewport:{width,height},isMobile:name==='mobile',hasTouch:name==='mobile',deviceScaleFactor:1});
+ for(const [name,width,height] of [['mobile-small',320,568],['mobile',390,844],['mobile-large',430,932],['tablet',768,1024],['desktop',1440,900]]){
+  const context=await browser.newContext({viewport:{width,height},isMobile:name.startsWith('mobile'),hasTouch:name.startsWith('mobile'),deviceScaleFactor:1});
   let submissions=[];
   await context.route('**/*',async route=>{
    const u=new URL(route.request().url());
-   if(u.hostname==='formsubmit.co'){submissions.push(route.request().postDataJSON());return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':origin},body:JSON.stringify({success:'true'})});}
+   if(u.hostname==='formsubmit.co'){const headers={'access-control-allow-origin':origin,'access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'Content-Type, Accept'};if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});submissions.push(route.request().postDataJSON());return route.fulfill({status:200,contentType:'application/json',headers,body:JSON.stringify({success:'true'})});}
    if(u.origin!==origin)return route.abort();
    let local=path.resolve(root,'.'+decodeURIComponent(u.pathname));
    if(!local.startsWith(root+path.sep)&&local!==root)return route.fulfill({status:403,body:'Forbidden'});
@@ -33,8 +33,13 @@ async function run(){
   assert.match(await page.locator('h1').innerText(),/Precision before construction/);
   assert(await page.locator('.hero-image').evaluate(i=>i.complete&&i.naturalWidth>0).catch(()=>false)||await page.locator('.hero-image').evaluate(i=>i.decode().then(()=>true)));
   await snap('home');
+  assert(await page.locator('.hero-content [data-inquiry]').evaluate(b=>b.getBoundingClientRect().height>=44),'Primary CTA touch target');
+  if(name.startsWith('mobile'))assert(await page.locator('.navlinks').isVisible(),'Mobile navigation must remain accessible');
   await page.locator('[data-inquiry="Scoped Project Pilot"]').click();
   assert(await page.locator('#inquiry').evaluate(d=>d.open));
+  assert(await page.locator('#inquiry').evaluate(d=>d.scrollWidth<=d.clientWidth+2),'Inquiry drawer overflows');
+  assert(await page.locator('#close-inquiry').evaluate(b=>b.getBoundingClientRect().height>=44),'Close button touch target');
+  if(name.startsWith('mobile'))assert(await page.locator('#cf').evaluate(f=>getComputedStyle(f).gridTemplateColumns.split(' ').length===1),'Mobile form must be single column');
   const f=page.locator('#cf');
   for(const [field,value] of Object.entries({name:'QA Test',company:'CyberSilk Internal QA',website:'https://example.com',email:'qa@example.com',plans_link:'https://example.com/plans',message:'Automated intercepted smoke test — no email sent'}))await f.locator('[name="'+field+'"]').fill(value);
   for(const field of ['role','project_value','timeline','project_stage','project_type'])await f.locator('[name="'+field+'"]').selectOption({index:1});
@@ -55,6 +60,7 @@ async function run(){
   await overflow();await snap('finishes');
   await page.locator('#ld').click();assert.equal(await page.locator('#ld').getAttribute('aria-pressed'),'true');
   await wait(()=>page.locator('#cap').textContent().then(x=>x.includes('Dusk')));
+  await wait(()=>page.locator('#ca,#cb').evaluateAll(cs=>cs.some(c=>getComputedStyle(c).opacity==='1'&&c.getContext('2d').getImageData(750,498,1,1).data[3]>0)));
   await page.locator('#roomNav button').nth(1).click();assert(await page.locator('#otherRoom').isVisible());
   await page.goto(origin+'/explainer/',{waitUntil:'domcontentloaded'});assert.equal(await page.locator('video').count(),3);await overflow();await snap('explainer');
   await page.goto(origin+'/buyer-confidence-audit/',{waitUntil:'domcontentloaded'});
