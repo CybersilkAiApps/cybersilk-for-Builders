@@ -35,7 +35,7 @@ async function run(){
   await snap('home');
   assert(await page.locator('.hero-content [data-inquiry]').evaluate(b=>b.getBoundingClientRect().height>=44),'Primary CTA touch target');
   if(name.startsWith('mobile'))assert(await page.locator('.navlinks').isVisible(),'Mobile navigation must remain accessible');
-  await page.locator('[data-inquiry="Scoped Project Pilot"]').click();
+  await page.locator('[data-inquiry="Founding Studio Allocation"]').click();
   assert(await page.locator('#inquiry').evaluate(d=>d.open));
   assert(await page.locator('#inquiry').evaluate(d=>d.scrollWidth<=d.clientWidth+2),'Inquiry drawer overflows');
   assert(await page.locator('#close-inquiry').evaluate(b=>b.getBoundingClientRect().height>=44),'Close button touch target');
@@ -46,7 +46,7 @@ async function run(){
   await snap('inquiry');
   await f.locator('button[type=submit]').click();
   await page.locator('#confirmation').waitFor({state:'visible'});
-  assert.equal(submissions.length,1);assert.equal(submissions[0].interest,'Scoped Project Pilot');assert.equal(submissions[0].plans_link,'https://example.com/plans');
+  assert.equal(submissions.length,1);assert.equal(submissions[0].interest,'Founding Studio Allocation');assert.equal(submissions[0].plans_link,'https://example.com/plans');
   await page.locator('#finish').click();
   assert.equal(await page.locator('#inquiry').evaluate(d=>d.open),false);
   await page.goto(origin+'/tour/12-banksia-ave/',{waitUntil:'domcontentloaded'});
