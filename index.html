@@ -85,50 +85,48 @@ h1 span,.hero h1 span{color:#d6a756;font-style:italic}
 .button.secondary{border-color:#d6a75666}
 .button.secondary:hover{background:#2a241b}
 .eyebrow,.wordmark small{color:#d6a756}
-/* Plan-to-property scroll hero: full-screen sequence with step navigation */
+/* Plan-to-property interactive hero: canvas sequence (draw-in, tilt, light sweep, roof) + x-ray lens + step navigator */
 .hero.sh{overflow:visible;min-height:0;display:block;background:#0b0a09;border-bottom:0}
 .hero.sh:before,.hero.sh:after{content:none}
-.hero.sh>.nav{position:absolute;top:0;left:0;right:0;z-index:5;max-width:none;background:linear-gradient(#0b0a09d9,#0b0a0900)}
-.sh-track{height:520vh;position:relative}
-.sh-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.sh-pics,.sh-pics img{position:absolute;inset:0;width:100%;height:100%}
-.sh-pics img{object-fit:contain;object-position:center 50%;opacity:0;will-change:opacity,transform;transform:translateZ(0);backface-visibility:hidden}
-.sh-pics img:first-child{opacity:1}
-.sh-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b0a09e6 0%,#0b0a09a6 32%,#0b0a0900 62%),linear-gradient(0deg,#0b0a09f2 0%,#0b0a0900 38%),linear-gradient(180deg,#0b0a09b3 0%,#0b0a0900 22%)}
-.sh-copy{position:absolute;left:0;right:0;bottom:0;top:0;display:flex;align-items:center;z-index:2;pointer-events:none}
-.sh-copy .hero-content{max-width:none;margin:0;padding-block:96px 140px;pointer-events:auto}.sh-copy .hero-content>*{max-width:min(620px,50vw)}
-.sh-veil{position:absolute;inset:0;background:#0b0a09;pointer-events:none;opacity:.6}
+.hero.sh>.nav{position:absolute;top:0;left:0;right:0;z-index:6;max-width:none;background:linear-gradient(#0b0a09d9,#0b0a0900)}
+.sh-track{height:560vh;position:relative}
+.sh-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0b0a09}
+.sh-stage .hero-image{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#sh-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#sh-plan{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform-origin:50% 62%;will-change:transform,opacity}
+.sh-veil{position:absolute;inset:0;background:#0b0a09;pointer-events:none;opacity:.55}
+.sh-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b0a09e6 0%,#0b0a09a0 30%,#0b0a0900 58%),linear-gradient(0deg,#0b0a09ee 0%,#0b0a0900 34%),linear-gradient(180deg,#0b0a09b3 0%,#0b0a0900 22%)}
+.sh-copy{position:absolute;inset:0;display:flex;align-items:center;z-index:2;pointer-events:none}
+.sh-copy .hero-content{max-width:none;margin:0;padding-block:96px 150px;pointer-events:auto}
+.sh-copy .hero-content>*{max-width:min(620px,50vw)}
 .hero.sh h1{font-size:clamp(40px,4.6vw,76px);max-width:14ch}
-.sh-steps{position:absolute;right:var(--pad);bottom:clamp(28px,6vh,64px);z-index:3;width:min(360px,30vw);display:grid;gap:4px;margin:0;padding:0;list-style:none}
-.sh-steps button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;width:100%;text-align:left;padding:12px 14px 14px;border:0;border-left:2px solid #ffffff26;background:#0b0a0966;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#efe7da;font:inherit;cursor:pointer;transition:background .3s,border-color .3s,opacity .3s;opacity:.62;min-height:44px}
+.sh-hint{position:absolute;left:var(--pad);bottom:clamp(28px,6vh,60px);z-index:3;margin:0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#c9c0b2}
+.sh-tip{position:absolute;left:50%;top:clamp(96px,15vh,140px);transform:translate(-50%,8px);z-index:3;margin:0;padding:9px 16px;border:1px solid #d6a75666;background:#0b0a09b3;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;opacity:0;transition:opacity .4s,transform .4s;pointer-events:none;white-space:nowrap}
+.sh-tip.on{opacity:1;transform:translate(-50%,0)}.sh-tip b{color:#d6a756;font-weight:500}
+.sh-steps{position:absolute;right:var(--pad);bottom:clamp(28px,6vh,60px);z-index:3;width:min(360px,30vw);display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.sh-steps li{position:relative}
+.sh-steps button{display:grid;grid-template-columns:42px minmax(0,1fr);gap:2px 12px;width:100%;min-height:44px;text-align:left;padding:12px 14px 14px;border:0;border-left:2px solid #ffffff26;background:#0b0a0966;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#efe7da;font:inherit;cursor:pointer;opacity:.6;transition:opacity .3s,background .3s,border-color .3s}
 .sh-steps button:hover{opacity:.9}
-.sh-steps button[aria-current=step]{opacity:1;border-left-color:#d6a756;background:#0b0a09b3}
+.sh-steps button[aria-current=step]{opacity:1;border-left-color:#d6a756;background:#0b0a09b8}
 .sh-steps b{grid-row:span 2;font:400 30px/1 "Instrument Serif",serif;color:#d6a756}
 .sh-steps strong{font:400 22px/1.1 "Instrument Serif",serif}
-.sh-steps span{font-size:13px;line-height:1.45;color:#c9c0b2;max-height:0;overflow:hidden;transition:max-height .4s ease}
-.sh-steps button[aria-current=step] span{max-height:60px}
-.sh-steps i{position:absolute;left:-2px;top:0;width:2px;height:0;background:#d6a756}
-.sh-steps li{position:relative}
-.sh-hint{position:absolute;left:var(--pad);bottom:clamp(28px,6vh,64px);z-index:3;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c9c0b2;transition:opacity .3s}
+.sh-steps span{font-size:13px;line-height:1.45;color:#c9c0b2;max-height:0;overflow:hidden;transition:max-height .4s}
+.sh-steps button[aria-current=step] span{max-height:64px}
+.sh-steps i{position:absolute;left:0;top:0;width:2px;height:0;background:#d6a756}
+.sh-desc{display:none}
 @media(max-width:900px){
- .sh-track{height:460vh}
- .sh-scrim{background:linear-gradient(0deg,#0b0a09f5 0%,#0b0a09cc 34%,#0b0a0900 64%),linear-gradient(180deg,#0b0a09d9 0%,#0b0a0900 26%)}
- .sh-copy{align-items:flex-end}
- .sh-copy .hero-content{padding-block:0 150px}.sh-copy .hero-content>*{max-width:none}
- .hero.sh h1{font-size:clamp(32px,8.6vw,52px)}
- .hero.sh .lead{font-size:15px;line-height:1.55}
- .sh-steps{left:var(--pad);right:var(--pad);width:auto;bottom:18px;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .sh-track{height:500vh}
+ .sh-scrim{background:linear-gradient(0deg,#0b0a09f5 0%,#0b0a09cc 34%,#0b0a0900 62%),linear-gradient(180deg,#0b0a09d9 0%,#0b0a0900 24%)}
+ .sh-copy{align-items:flex-end}.sh-copy .hero-content{padding-block:0 150px;width:100%}.sh-copy .hero-content>*{max-width:none}
+ .hero.sh h1{font-size:clamp(32px,8.6vw,52px)}.hero.sh .lead{font-size:15px;line-height:1.55}
+ .sh-steps{left:var(--pad);right:var(--pad);width:auto;bottom:16px;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
  .sh-steps button{display:block;padding:10px 8px;border-left:0;border-top:2px solid #ffffff26}
  .sh-steps button[aria-current=step]{border-top-color:#d6a756}
- .sh-steps b{display:block;font-size:20px}.sh-steps strong{display:block;font-size:14px;line-height:1.15}
- .sh-steps span{display:none}
- .sh-steps i{display:none}
- .sh-desc{display:block!important}
+ .sh-steps b{display:block;font-size:20px}.sh-steps strong{display:block;font-size:14px;line-height:1.15}.sh-steps span,.sh-steps i{display:none}
+ .sh-desc{display:block;position:absolute;left:var(--pad);right:var(--pad);bottom:96px;z-index:3;margin:0;font-size:14px;color:#c9c0b2}
  .sh-hint{display:none}
 }
-.sh-desc{display:none;position:absolute;left:var(--pad);right:var(--pad);bottom:96px;z-index:3;font-size:14px;color:#c9c0b2;transition:opacity .3s}
-@media(max-height:620px) and (max-width:900px){.hero.sh .lead{display:none}}
-@media (prefers-reduced-motion:reduce){.sh-track{height:auto}.sh-stage{position:relative;height:100svh}.sh-pics img{transition:opacity .5s}}
+@media(max-height:640px) and (max-width:900px){.hero.sh .lead{display:none}}
 </style></head>
 <body class="cs-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -138,13 +136,10 @@ h1 span,.hero h1 span{color:#d6a756;font-style:italic}
 <div class="navlinks"><a href="#services">Services</a><a href="#concepts">Selected studies</a><a href="#how">Engagement</a></div>
 <button class="button secondary" type="button" data-inquiry="Private consultation">Private consultation</button>
 </nav>
-<div class="sh-track" id="sh-track"><div class="sh-stage">
-<div class="sh-pics">
-<img class="hero-image" src="/assets/hero/plan.webp" alt="2D architectural floor plan of the residence" width="1344" height="756" fetchpriority="high">
-<img src="/assets/hero/structure.webp" alt="White architectural model of the same residence with landscaping and pool" width="1344" height="756" decoding="async">
-<img src="/assets/hero/interiors.webp" alt="Roofless furnished cutaway of the residence at dusk" width="1344" height="756" decoding="async">
-<img src="/assets/hero/property.webp" alt="Photorealistic single-storey residence at dusk with stone walls, glazed living, lit steps and pool" width="1344" height="756" decoding="async">
-</div>
+<div class="sh-track" id="sh-track"><div class="sh-stage" id="sh-stage">
+<img class="hero-image" src="/assets/hero/plan.webp" alt="" width="1344" height="756" fetchpriority="high">
+<canvas id="sh-cv" role="img" aria-label="Plan to property: floor plan, white model, furnished cutaway, finished residence at dusk"></canvas>
+<canvas id="sh-plan" aria-hidden="true"></canvas>
 <div class="sh-veil" id="sh-veil"></div><div class="sh-scrim"></div>
 <div class="sh-copy" id="sh-copy"><div class="hero-content shell">
 <p class="eyebrow">Melbourne · $5M–$25M+ residential projects</p>
@@ -153,12 +148,13 @@ h1 span,.hero h1 span{color:#d6a756;font-style:italic}
 <div class="actions"><button class="button" type="button" data-inquiry="Priority Pilot Allocation">Request a Priority Pilot Allocation <span aria-hidden="true">↗</span></button></div>
 </div></div>
 <p class="sh-hint" id="sh-hint">Scroll to build the residence ↓</p>
+<p class="sh-tip" id="sh-tip"><b>Look inside:</b> <span id="sh-tipt">move across the house</span></p>
 <p class="sh-desc" id="sh-desc" aria-hidden="true"></p>
 <ol class="sh-steps" id="sh-steps" aria-label="From plan to property">
 <li><i></i><button type="button" aria-current="step"><b>01</b><strong>2D floor plan</strong><span>Your architectural drawings, exactly as supplied.</span></button></li>
 <li><i></i><button type="button"><b>02</b><strong>3D structure</strong><span>An accurate model built from your plan's dimensions.</span></button></li>
-<li><i></i><button type="button"><b>03</b><strong>Interior &amp; detail</strong><span>Layouts, stone, joinery, lighting and landscape resolved.</span></button></li>
-<li><i></i><button type="button"><b>04</b><strong>Photorealistic property</strong><span>The residence your client signs off on, before site.</span></button></li>
+<li><i></i><button type="button"><b>03</b><strong>Interior &amp; detail</strong><span>Stone, joinery, lighting and landscape, resolved.</span></button></li>
+<li><i></i><button type="button"><b>04</b><strong>Photorealistic property</strong><span>The residence your client signs off on, before site. Look inside.</span></button></li>
 </ol>
 </div></div>
 <div class="hero-bottom shell"><p class="micro">Specification sign-off · Architectural intent · Variation prevention</p><p class="micro">Illustrative sequence / Plan to photorealistic property</p></div>
@@ -254,22 +250,94 @@ tabs.forEach(function(t){t.addEventListener('click',function(){select(t)})});var
 })();
 </script>
 <script>
-(function(){var t=document.getElementById('sh-track');if(!t)return;
-var im=[].slice.call(t.querySelectorAll('.sh-pics img')),btn=[].slice.call(t.querySelectorAll('.sh-steps button')),lines=[].slice.call(t.querySelectorAll('.sh-steps i')),copy=document.querySelector('#sh-copy .hero-content'),hint=document.getElementById('sh-hint'),veil=document.getElementById('sh-veil'),narrow=matchMedia('(max-width: 900px)'),desc=document.getElementById('sh-desc'),cur=-1,goal=0,now=0,run=false;
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function c(v){return v<0?0:v>1?1:v}function m(a,b,k){return a+(b-a)*k}function e(v){v=c(v);return v*v*(3-2*v)}
-function len(){return t.offsetHeight-innerHeight}
-function target(){var r=t.getBoundingClientRect(),L=len();goal=L>0?c(-r.top/L)*4:0}
-function draw(x){
- im.forEach(function(el,i){var o=i===0?1:e((x-i+0.35)/0.6);if(i<3)o*=1-e((x-(i+1)+0.35)/0.6);el.style.opacity=o.toFixed(3);
-  if(!reduce){var k=narrow.matches?1.22:1,s=i===0?m(1,.97,c(x/1.35)):i===1?m(1,.97,c((x-0.65)/1.35)):m(1,.965,c((x-1.65)/2.35));el.style.transform='scale('+(s*k).toFixed(4)+') translateZ(0)'}});
- var fade=1-e((x-0.45)/0.5);copy.style.opacity=fade.toFixed(3);veil.style.opacity=(fade*(narrow.matches?.74:.6)).toFixed(3);copy.style.visibility=fade<0.02?'hidden':'visible';hint.style.opacity=(1-e(x/0.3)).toFixed(3);
- lines.forEach(function(l,i){l.style.height=(c(x-i)*100).toFixed(1)+'%'});
- var j=Math.max(0,Math.min(3,Math.floor(x+0.05)));
- if(j!==cur){cur=j;btn.forEach(function(b,i){if(i===j)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});desc.textContent=btn[j].querySelector('span').textContent}}
-function tick(){var d=goal-now;now+=d*0.12;if(Math.abs(d)<0.0008)now=goal;draw(now);if(now!==goal)requestAnimationFrame(tick);else run=false}
-function kick(){target();if(reduce){now=goal;draw(now);return}if(!run){run=true;requestAnimationFrame(tick)}}
-btn.forEach(function(b,i){b.addEventListener('click',function(){var top=t.getBoundingClientRect().top+scrollY,stop=i===0?0:(i+0.15)/4;scrollTo({top:top+len()*stop,behavior:reduce?'auto':'smooth'})})});
-addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);target();now=goal;draw(now)})();
+(function(){if(!document.getElementById('sh-track'))return;
+const stage=document.getElementById('sh-stage'),track=document.getElementById('sh-track'),cv=document.getElementById('sh-cv'),pc=document.getElementById('sh-plan'),
+ ctx=cv.getContext('2d'),pctx=pc.getContext('2d'),veil=document.getElementById('sh-veil'),copy=document.querySelector('#sh-copy .hero-content'),hint=document.getElementById('sh-hint'),
+ tip=document.getElementById('sh-tip'),tipt=document.getElementById('sh-tipt'),mdesc=document.getElementById('sh-desc'),
+ btns=[...document.querySelectorAll('#sh-steps button')],lines=[...document.querySelectorAll('#sh-steps i')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,narrow=matchMedia('(max-width: 900px)'),coarse=matchMedia('(pointer: coarse)');
+const c=v=>v<0?0:v>1?1:v,m=(a,b,k)=>a+(b-a)*k,ss=v=>{v=c(v);return v*v*(3-2*v)},ease=v=>{v=c(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2};
+const names=['plan','structure','interiors','property'],IMG=names.map(n=>{const i=new Image();i.decoding='async';i.src='/assets/hero/'+n+'.webp';return i});
+let W=0,H=0,dpr=1,goal=0,now=0,run=false,intro=reduce?1:0,introStart=0,cur=-1;
+const lens={x:.5,y:.45,tx:.5,ty:.45,r:0,tr:0,active:false};
+const off=document.createElement('canvas'),octx=off.getContext('2d');
+
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=stage.clientWidth;H=stage.clientHeight;
+ for(const k of [cv,pc,off]){k.width=Math.round(W*dpr);k.height=Math.round(H*dpr)}draw()}
+// image placement: contain, enlarged a little on phones, with a zoom z about the centre
+function rect(z){const ar=16/9,k=narrow.matches?1.22:1;let w=W*k,h=w/ar;if(h>H*k){h=H*k;w=h*ar}
+ w*=z;h*=z;return [(W-w)/2,(H-h)/2-(narrow.matches?H*.08:0),w,h]}
+function put(g,img,z,a=1){if(!img.complete||!img.naturalWidth)return;const [x,y,w,h]=rect(z);g.globalAlpha=a;g.drawImage(img,x*dpr,y*dpr,w*dpr,h*dpr);g.globalAlpha=1}
+// draw `img` only where a linear gradient mask (from-colour stops) allows; used for the sweeps
+function masked(img,z,grad){octx.setTransform(1,0,0,1,0,0);octx.clearRect(0,0,off.width,off.height);put(octx,img,z);
+ octx.globalCompositeOperation='destination-in';octx.fillStyle=grad;octx.fillRect(0,0,off.width,off.height);octx.globalCompositeOperation='source-over';ctx.drawImage(off,0,0)}
+
+function draw(){
+ const x=now,zc=m(1,1.05,c((x-1.55)/2.45));
+ ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#0b0a09';ctx.fillRect(0,0,cv.width,cv.height);
+ // --- plan layer (own canvas so CSS can tilt it in 3D)
+ pctx.setTransform(1,0,0,1,0,0);pctx.clearRect(0,0,pc.width,pc.height);
+ const pz=m(1.0,1.03,c(x/0.6));
+ if(intro<1){ // draw-in along a diagonal on first load
+  put(pctx,IMG[0],pz,.16);
+  const s=ease(intro)*1.3,g=pctx.createLinearGradient(0,0,pc.width*.62*1.6,pc.height*.38*1.6);
+  octx.setTransform(1,0,0,1,0,0);octx.clearRect(0,0,off.width,off.height);put(octx,IMG[0],pz);
+  octx.globalCompositeOperation='destination-in';const gg=octx.createLinearGradient(0,0,off.width,off.height*.6);
+  gg.addColorStop(c(s-.16),'#000');gg.addColorStop(c(s),'rgba(0,0,0,0)');octx.fillStyle=gg;octx.fillRect(0,0,off.width,off.height);octx.globalCompositeOperation='source-over';
+  pctx.drawImage(off,0,0);
+ } else put(pctx,IMG[0],pz);
+ const tk=ease((x-0.55)/0.55);
+ pc.style.opacity=(1-ss((tk-.25)/.65)).toFixed(3);
+ pc.style.transform=tk>0?`perspective(${(H*1.6)|0}px) rotateX(${(tk*52).toFixed(2)}deg) scale(${m(1,.92,tk).toFixed(4)})`:'none';
+ // --- model, fading up under the tilting plan
+ const ma=ss((x-0.65)/0.45);
+ if(ma>0&&x<2.45)put(ctx,IMG[1],m(1.1,1.0,c((x-0.6)/0.8))*(x>1.2?m(1,.985,c((x-1.2)/1.2)):1),ma);
+ // --- light sweep: interiors painted on left to right with a gold edge
+ if(x>1.55){
+  const s=ease((x-1.55)/0.75)*1.3-.15;
+  if(s<1.15){const g=ctx.createLinearGradient(0,0,cv.width,0);g.addColorStop(c(s-.16),'#000');g.addColorStop(c(s),'rgba(0,0,0,0)');masked(IMG[2],zc,g);
+   const gx=s*cv.width,gl=ctx.createLinearGradient(gx-cv.width*.05,0,gx+cv.width*.02,0);gl.addColorStop(0,'rgba(214,167,86,0)');gl.addColorStop(.7,'rgba(214,167,86,.38)');gl.addColorStop(1,'rgba(214,167,86,0)');
+   const [,iy,,ih]=rect(zc);ctx.globalCompositeOperation='lighter';ctx.fillStyle=gl;ctx.fillRect(gx-cv.width*.05,(iy+ih*.06)*dpr,cv.width*.07,ih*.88*dpr);ctx.globalCompositeOperation='source-over'}
+  else put(ctx,IMG[2],zc);
+ }
+ // --- roof settles on from the top (same camera as the cutaway)
+ if(x>2.7){
+  const s=ease((x-2.7)/0.7)*1.35-.15;
+  if(s<1.2){const g=ctx.createLinearGradient(0,0,0,cv.height);g.addColorStop(c(s-.22),'#000');g.addColorStop(c(s),'rgba(0,0,0,0)');masked(IMG[3],zc,g)}
+  else put(ctx,IMG[3],zc);
+ }
+ // --- x-ray lens on the finished house
+ const lensOn=x>3.45;
+ if(lens.r>1){const [rx,ry,rw,rh]=rect(zc),cx=(rx+lens.x*rw)*dpr,cy=(ry+lens.y*rh)*dpr,r=lens.r*dpr;
+  octx.setTransform(1,0,0,1,0,0);octx.clearRect(0,0,off.width,off.height);put(octx,IMG[2],zc);
+  octx.globalCompositeOperation='destination-in';const rg=octx.createRadialGradient(cx,cy,r*.55,cx,cy,r);rg.addColorStop(0,'#000');rg.addColorStop(1,'rgba(0,0,0,0)');
+  octx.fillStyle=rg;octx.fillRect(0,0,off.width,off.height);octx.globalCompositeOperation='source-over';ctx.drawImage(off,0,0);
+  ctx.beginPath();ctx.arc(cx,cy,r*.9,0,Math.PI*2);ctx.strokeStyle='rgba(214,167,86,.8)';ctx.lineWidth=1.5*dpr;ctx.stroke()}
+ tip.classList.toggle('on',lensOn&&!lens.active);
+ // --- copy, veil, navigator
+ const fade=1-ss((x-0.25)/0.4);copy.style.opacity=fade.toFixed(3);copy.style.visibility=fade<.02?'hidden':'visible';
+ veil.style.opacity=(fade*(narrow.matches?.72:.55)).toFixed(3);hint.style.opacity=(1-ss(x/.3)).toFixed(3);
+ const st=x<0.8?0:x<1.95?1:x<3.05?2:3;
+ lines.forEach((l,i)=>{const a=[0,.8,1.95,3.05,4.0];l.style.height=(c((x-a[i])/(a[i+1]-a[i]))*100).toFixed(1)+'%'});
+ if(st!==cur){cur=st;btns.forEach((b,i)=>i===st?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));mdesc.textContent=btns[st].querySelector('span').textContent}
+}
+function target(){const r=track.getBoundingClientRect(),L=track.offsetHeight-innerHeight;goal=L>0?c(-r.top/L)*4:0}
+function tick(t){let busy=false;
+ if(intro<1){if(!introStart)introStart=t;intro=c((t-introStart-250)/1900);busy=true}
+ const d=goal-now;if(Math.abs(d)>.0008){now+=d*(reduce?1:.12);busy=true}else now=goal;
+ lens.tr=now>3.45&&lens.active?Math.min(W,H)*(narrow.matches?.2:.17):0;
+ lens.x+=(lens.tx-lens.x)*.2;lens.y+=(lens.ty-lens.y)*.2;const dr=lens.tr-lens.r;lens.r+=dr*.18;if(Math.abs(dr)>.5||Math.abs(lens.tx-lens.x)>.001)busy=true;
+ draw();if(busy)requestAnimationFrame(tick);else run=false}
+function kick(){target();if(!run){run=true;requestAnimationFrame(tick)}}
+// lens input: hover on desktop, tap/drag on touch
+function aim(e){const [rx,ry,rw,rh]=rect(1),b=cv.getBoundingClientRect();lens.tx=c((e.clientX-b.left-rx)/rw);lens.ty=c((e.clientY-b.top-ry)/rh);lens.active=now>3.45;if(lens.r<2){lens.x=lens.tx;lens.y=lens.ty}kick()}
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)aim(e)});
+cv.addEventListener('pointerdown',aim);cv.addEventListener('click',aim);
+cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){lens.active=false;kick()}});
+tipt.textContent=coarse.matches?'tap the house':'move across the house';
+btns.forEach((b,i)=>b.addEventListener('click',()=>{const top=track.getBoundingClientRect().top+scrollY,L=track.offsetHeight-innerHeight,stops=[0,1.3,2.5,3.8];scrollTo({top:top+L*stops[i]/4,behavior:reduce?'auto':'smooth'})}));
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',size);
+IMG.forEach(i=>i.addEventListener('load',kick));size();kick();
+})();
 </script></body>
 </html>
