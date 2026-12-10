@@ -97,9 +97,14 @@ h1 span,.hero h1 span{color:#d6a756;font-style:italic}
 .sh-veil{position:absolute;inset:0;background:#0b0a09;pointer-events:none;opacity:.55}
 .sh-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b0a09e6 0%,#0b0a09a0 30%,#0b0a0900 58%),linear-gradient(0deg,#0b0a09ee 0%,#0b0a0900 34%),linear-gradient(180deg,#0b0a09b3 0%,#0b0a0900 22%)}
 .sh-copy{position:absolute;inset:0;display:flex;align-items:center;z-index:2;pointer-events:none}
-.sh-copy .hero-content{max-width:none;margin:0;padding-block:96px 150px;pointer-events:auto}
-.sh-copy .hero-content>*{max-width:min(620px,50vw)}
-.hero.sh h1{font-size:clamp(40px,4.6vw,76px);max-width:14ch}
+.sh-copy .hero-content{max-width:none;margin:0;padding-block:clamp(104px,15vh,150px) clamp(72px,12vh,150px);pointer-events:auto}
+.sh-copy{align-items:stretch}.sh-copy .hero-content{display:flex;flex-direction:column;justify-content:center}
+.hero.sh .sh-copy .hero-content>*{max-width:min(600px,calc(100vw - min(360px,30vw) - var(--pad)*2 - 48px))}
+.hero.sh h1 .nb{white-space:nowrap}
+.hero.sh h1{font-size:clamp(34px,min(4.4vw,7vh),76px);max-width:14ch;margin:clamp(12px,2.2vh,24px) 0}
+.hero.sh .sh-copy .lead{font-size:clamp(15px,min(1.25vw,2.1vh),19px);line-height:1.55}
+.hero.sh .sh-copy .actions{margin-top:clamp(16px,2.8vh,30px)}
+@media(min-width:901px) and (max-height:760px){.sh-steps button{padding:8px 12px 10px}.sh-steps strong{font-size:19px}.sh-steps b{font-size:26px}}
 .sh-hint{position:absolute;left:var(--pad);bottom:clamp(28px,6vh,60px);z-index:3;margin:0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#c9c0b2}
 .sh-tip{position:absolute;left:50%;top:clamp(96px,15vh,140px);transform:translate(-50%,8px);z-index:3;margin:0;padding:9px 16px;border:1px solid #d6a75666;background:#0b0a09b3;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;opacity:0;transition:opacity .4s,transform .4s;pointer-events:none;white-space:nowrap}
 .sh-tip.on{opacity:1;transform:translate(-50%,0)}.sh-tip b{color:#d6a756;font-weight:500}
@@ -117,7 +122,8 @@ h1 span,.hero h1 span{color:#d6a756;font-style:italic}
 @media(max-width:900px){
  .sh-track{height:500vh}
  .sh-scrim{background:linear-gradient(0deg,#0b0a09f5 0%,#0b0a09cc 34%,#0b0a0900 62%),linear-gradient(180deg,#0b0a09d9 0%,#0b0a0900 24%)}
- .sh-copy{align-items:flex-end}.sh-copy .hero-content{padding-block:0 150px;width:100%}.sh-copy .hero-content>*{max-width:none}
+ .sh-copy{align-items:flex-end}.sh-copy .hero-content{display:block;padding-block:0 150px;width:100%}.hero.sh .sh-copy .hero-content>*{max-width:none}
+ .hero.sh .sh-copy .lead{font-size:15px}
  .hero.sh h1{font-size:clamp(32px,8.6vw,52px)}.hero.sh .lead{font-size:15px;line-height:1.55}
  .sh-steps{left:var(--pad);right:var(--pad);width:auto;bottom:16px;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
  .sh-steps button{display:block;padding:10px 8px;border-left:0;border-top:2px solid #ffffff26}
@@ -143,7 +149,7 @@ h1 span,.hero h1 span{color:#d6a756;font-style:italic}
 <div class="sh-veil" id="sh-veil"></div><div class="sh-scrim"></div>
 <div class="sh-copy" id="sh-copy"><div class="hero-content shell">
 <p class="eyebrow">Melbourne · $5M–$25M+ residential projects</p>
-<h1>Pre-Construction Visualization &amp; <span>Interactive Finish Sign-Off</span> for Luxury Builders</h1>
+<h1>Pre-Construction Visualization &amp; <span>Interactive Finish <span class="nb">Sign-Off</span></span> for Luxury Builders</h1>
 <p class="lead">Turn architectural plans into interactive finish environments and pre-construction walkthroughs in 5 days for a single priority zone—so clients lock in stone, joinery, and lighting earlier with fewer site variations.</p>
 <div class="actions"><button class="button" type="button" data-inquiry="Priority Pilot Allocation">Request a Priority Pilot Allocation <span aria-hidden="true">↗</span></button></div>
 </div></div>
