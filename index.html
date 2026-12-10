@@ -95,13 +95,13 @@ h1 span,.hero h1 span{color:#d6a756;font-style:italic}
 .sh-track{height:440vh;position:relative}
 .sh-stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:22px}
 .sh-pics{position:relative;width:100%;aspect-ratio:988/588}
-.sh-pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;will-change:opacity,transform;-webkit-mask:radial-gradient(50% 50% at 50% 50%,#000 72%,transparent 100%);mask:radial-gradient(50% 50% at 50% 50%,#000 72%,transparent 100%)}
+.sh-pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;will-change:opacity,transform;transform:translateZ(0);backface-visibility:hidden}
 .sh-pics img:first-child{opacity:1}
 .sh-cap{display:flex;align-items:baseline;gap:16px;min-height:64px}
 .sh-cap b{font:400 40px/1 "Instrument Serif",serif;color:#d6a756}
 .sh-cap strong{display:block;font:400 26px/1.1 "Instrument Serif",serif}
 .sh-cap span{display:block;font-size:14px;color:#a59c8d}
-.sh-cap>*{transition:opacity .3s}
+.sh-cap>*{transition:opacity .35s ease}
 .sh-bar{display:flex;gap:6px}.sh-bar i{flex:1;height:2px;background:#ffffff1f;overflow:hidden}.sh-bar i b{display:block;height:100%;width:0;background:#d6a756}
 @media(max-width:900px){.sh-wrap{grid-template-columns:minmax(0,1fr);gap:0}.sh-copy{position:static;min-height:0}.sh-track{height:360vh}.sh-stage{gap:14px}.sh-cap b{font-size:30px}.sh-cap strong{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.sh-track{height:auto}.sh-stage{position:static;height:auto;padding-block:24px}.sh-pics{aspect-ratio:auto;display:grid;gap:16px}.sh-pics img{position:static;opacity:1!important;transform:none!important;clip-path:none!important}.sh-cap,.sh-bar{display:none}}
@@ -226,15 +226,23 @@ tabs.forEach(function(t){t.addEventListener('click',function(){select(t)})});var
 </script>
 <script>
 (function(){var t=document.getElementById('sh-track');if(!t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var im=[].slice.call(t.querySelectorAll('.sh-pics img')),bars=[].slice.call(t.querySelectorAll('.sh-bar b')),n=document.getElementById('sh-n'),ti=document.getElementById('sh-t'),d=document.getElementById('sh-d'),cur=0;
+var im=[].slice.call(t.querySelectorAll('.sh-pics img')),bars=[].slice.call(t.querySelectorAll('.sh-bar b')),n=document.getElementById('sh-n'),ti=document.getElementById('sh-t'),d=document.getElementById('sh-d'),cur=0,goal=0,now=0,run=false;
 var S=[['01','2D floor plan','Your architectural drawings, as supplied.'],['02','3D structure','An accurate model built from your dimensions.'],['03','Interior & detail','Layouts, materials, finishes and light.'],['04','Photorealistic property','The residence your client signs off on, before site.']];
-function c(v){return v<0?0:v>1?1:v}function m(a,b,k){return a+(b-a)*k}
-function f(){var r=t.getBoundingClientRect(),len=t.offsetHeight-innerHeight;if(len<=0)return;var p=c(-r.top/len),x=p*4;
-im.forEach(function(e,i){var o=i===0?1:c((x-i+0.2)/0.35);if(i<3)o*=1-c((x-(i+1)+0.2)/0.35);e.style.opacity=o;
-if(i===0){var k=c((x-0.6)/0.5);e.style.transform='perspective(1400px) rotateX('+k*48+'deg) rotateZ('+(-k*12)+'deg) scale('+m(1,.86,k)+')'}
-else if(i===3)e.style.transform='scale('+m(1.12,1,c((x-3)/0.9))+')';else e.style.transform='scale('+m(1.04,.98,c(x-i))+')'});
-bars.forEach(function(b,i){b.style.width=c(x-i)*100+'%'});
-var j=Math.max(0,Math.min(3,Math.floor(x+0.03)));if(j!==cur){cur=j;[n,ti,d].forEach(function(e){e.style.opacity=0});setTimeout(function(){n.textContent=S[j][0];ti.textContent=S[j][1];d.textContent=S[j][2];[n,ti,d].forEach(function(e){e.style.opacity=1})},160)}}
-var q=0;addEventListener('scroll',function(){if(!q){q=1;requestAnimationFrame(function(){f();q=0})}},{passive:true});addEventListener('resize',f);f()})();
+function c(v){return v<0?0:v>1?1:v}function m(a,b,k){return a+(b-a)*k}function e(v){v=c(v);return v*v*(3-2*v)}
+function target(){var r=t.getBoundingClientRect(),len=t.offsetHeight-innerHeight;goal=len>0?c(-r.top/len)*4:0}
+function draw(x){
+ im.forEach(function(el,i){
+  var o=i===0?1:e((x-i+0.35)/0.6);if(i<3)o*=1-e((x-(i+1)+0.35)/0.6);
+  var tf;
+  if(i===0){var k=e((x-0.45)/0.8);tf='perspective(1600px) rotateX('+(k*38).toFixed(2)+'deg) rotateZ('+(-k*9).toFixed(2)+'deg) scale('+m(1,.9,k).toFixed(4)+')'}
+  else if(i===3)tf='scale('+m(1.08,1,e((x-2.7)/1.2)).toFixed(4)+')';
+  else tf='scale('+m(1.03,.985,c((x-i+0.35)/1.35)).toFixed(4)+')';
+  el.style.opacity=o.toFixed(3);el.style.transform=tf+' translateZ(0)'});
+ bars.forEach(function(b,i){b.style.width=(c(x-i)*100).toFixed(1)+'%'});
+ var j=Math.max(0,Math.min(3,Math.floor(x+0.05)));
+ if(j!==cur){cur=j;[n,ti,d].forEach(function(el){el.style.opacity=0});setTimeout(function(){if(cur!==j)return;n.textContent=S[j][0];ti.textContent=S[j][1];d.textContent=S[j][2];[n,ti,d].forEach(function(el){el.style.opacity=1})},180)}}
+function tick(){var diff=goal-now;now+=diff*0.12;if(Math.abs(diff)<0.0008)now=goal;draw(now);if(now!==goal)requestAnimationFrame(tick);else run=false}
+function kick(){target();if(!run){run=true;requestAnimationFrame(tick)}}
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);target();now=goal;draw(now)})();
 </script></body>
 </html>
