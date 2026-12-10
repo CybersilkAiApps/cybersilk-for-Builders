@@ -85,26 +85,50 @@ h1 span,.hero h1 span{color:#d6a756;font-style:italic}
 .button.secondary{border-color:#d6a75666}
 .button.secondary:hover{background:#2a241b}
 .eyebrow,.wordmark small{color:#d6a756}
-/* Plan-to-property scroll hero */
-.hero.sh{overflow:visible;min-height:0;display:block;background:#0b0a09}
+/* Plan-to-property scroll hero: full-screen sequence with step navigation */
+.hero.sh{overflow:visible;min-height:0;display:block;background:#0b0a09;border-bottom:0}
 .hero.sh:before,.hero.sh:after{content:none}
-.sh-wrap{overflow-x:clip;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(24px,3.5vw,56px);align-items:start}
-.sh-copy{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
-.sh .hero-content{padding-block:clamp(40px,8vh,96px)}
-.hero.sh h1{font-size:clamp(44px,5vw,80px);max-width:14ch}
-.sh-track{height:440vh;position:relative}
-.sh-stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:22px}
-.sh-pics{position:relative;width:100%;aspect-ratio:16/9}
-.sh-pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;will-change:opacity,transform;transform:translateZ(0);backface-visibility:hidden}
+.hero.sh>.nav{position:absolute;top:0;left:0;right:0;z-index:5;max-width:none;background:linear-gradient(#0b0a09d9,#0b0a0900)}
+.sh-track{height:520vh;position:relative}
+.sh-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.sh-pics,.sh-pics img{position:absolute;inset:0;width:100%;height:100%}
+.sh-pics img{object-fit:cover;object-position:center 55%;opacity:0;will-change:opacity,transform;transform:translateZ(0);backface-visibility:hidden}
 .sh-pics img:first-child{opacity:1}
-.sh-cap{display:flex;align-items:baseline;gap:16px;min-height:64px}
-.sh-cap b{font:400 40px/1 "Instrument Serif",serif;color:#d6a756}
-.sh-cap strong{display:block;font:400 26px/1.1 "Instrument Serif",serif}
-.sh-cap span{display:block;font-size:14px;color:#a59c8d}
-.sh-cap>*{transition:opacity .35s ease}
-.sh-bar{display:flex;gap:6px}.sh-bar i{flex:1;height:2px;background:#ffffff1f;overflow:hidden}.sh-bar i b{display:block;height:100%;width:0;background:#d6a756}
-@media(max-width:900px){.sh-wrap{grid-template-columns:minmax(0,1fr);gap:0}.sh-copy{position:static;min-height:0}.sh-track{height:360vh}.sh-stage{gap:14px}.sh-cap b{font-size:30px}.sh-cap strong{font-size:22px}}
-@media (prefers-reduced-motion:reduce){.sh-track{height:auto}.sh-stage{position:static;height:auto;padding-block:24px}.sh-pics{aspect-ratio:auto;display:grid;gap:16px}.sh-pics img{position:static;opacity:1!important;transform:none!important;clip-path:none!important}.sh-cap,.sh-bar{display:none}}
+.sh-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b0a09e6 0%,#0b0a09a6 32%,#0b0a0900 62%),linear-gradient(0deg,#0b0a09f2 0%,#0b0a0900 38%),linear-gradient(180deg,#0b0a09b3 0%,#0b0a0900 22%)}
+.sh-copy{position:absolute;left:0;right:0;bottom:0;top:0;display:flex;align-items:center;z-index:2;pointer-events:none}
+.sh-copy .hero-content{max-width:none;margin:0;padding-block:96px 140px;pointer-events:auto}.sh-copy .hero-content>*{max-width:min(620px,50vw)}
+.sh-veil{position:absolute;inset:0;background:#0b0a09;pointer-events:none;opacity:.6}
+.hero.sh h1{font-size:clamp(40px,4.6vw,76px);max-width:14ch}
+.sh-steps{position:absolute;right:var(--pad);bottom:clamp(28px,6vh,64px);z-index:3;width:min(360px,30vw);display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.sh-steps button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;width:100%;text-align:left;padding:12px 14px 14px;border:0;border-left:2px solid #ffffff26;background:#0b0a0966;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#efe7da;font:inherit;cursor:pointer;transition:background .3s,border-color .3s,opacity .3s;opacity:.62;min-height:44px}
+.sh-steps button:hover{opacity:.9}
+.sh-steps button[aria-current=step]{opacity:1;border-left-color:#d6a756;background:#0b0a09b3}
+.sh-steps b{grid-row:span 2;font:400 30px/1 "Instrument Serif",serif;color:#d6a756}
+.sh-steps strong{font:400 22px/1.1 "Instrument Serif",serif}
+.sh-steps span{font-size:13px;line-height:1.45;color:#c9c0b2;max-height:0;overflow:hidden;transition:max-height .4s ease}
+.sh-steps button[aria-current=step] span{max-height:60px}
+.sh-steps i{position:absolute;left:-2px;top:0;width:2px;height:0;background:#d6a756}
+.sh-steps li{position:relative}
+.sh-hint{position:absolute;left:var(--pad);bottom:clamp(28px,6vh,64px);z-index:3;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c9c0b2;transition:opacity .3s}
+@media(max-width:900px){
+ .sh-track{height:460vh}
+ .sh-scrim{background:linear-gradient(0deg,#0b0a09f5 0%,#0b0a09cc 34%,#0b0a0900 64%),linear-gradient(180deg,#0b0a09d9 0%,#0b0a0900 26%)}
+ .sh-copy{align-items:flex-end}
+ .sh-copy .hero-content{padding-block:0 150px}.sh-copy .hero-content>*{max-width:none}
+ .hero.sh h1{font-size:clamp(32px,8.6vw,52px)}
+ .hero.sh .lead{font-size:15px;line-height:1.55}
+ .sh-steps{left:var(--pad);right:var(--pad);width:auto;bottom:18px;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .sh-steps button{display:block;padding:10px 8px;border-left:0;border-top:2px solid #ffffff26}
+ .sh-steps button[aria-current=step]{border-top-color:#d6a756}
+ .sh-steps b{display:block;font-size:20px}.sh-steps strong{display:block;font-size:14px;line-height:1.15}
+ .sh-steps span{display:none}
+ .sh-steps i{display:none}
+ .sh-desc{display:block!important}
+ .sh-hint{display:none}
+}
+.sh-desc{display:none;position:absolute;left:var(--pad);right:var(--pad);bottom:96px;z-index:3;font-size:14px;color:#c9c0b2;transition:opacity .3s}
+@media(max-height:620px) and (max-width:900px){.hero.sh .lead{display:none}}
+@media (prefers-reduced-motion:reduce){.sh-track{height:auto}.sh-stage{position:relative;height:100svh}.sh-pics img{transition:opacity .5s}}
 </style></head>
 <body class="cs-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -114,24 +138,29 @@ h1 span,.hero h1 span{color:#d6a756;font-style:italic}
 <div class="navlinks"><a href="#services">Services</a><a href="#concepts">Selected studies</a><a href="#how">Engagement</a></div>
 <button class="button secondary" type="button" data-inquiry="Private consultation">Private consultation</button>
 </nav>
-<div class="sh-wrap shell">
-<div class="sh-copy"><div class="hero-content">
+<div class="sh-track" id="sh-track"><div class="sh-stage">
+<div class="sh-pics">
+<img class="hero-image" src="/assets/hero/plan.webp" alt="2D architectural floor plan of the residence" width="1344" height="756" fetchpriority="high">
+<img src="/assets/hero/structure.webp" alt="White architectural model of the same residence with landscaping and pool" width="1344" height="756" decoding="async">
+<img src="/assets/hero/interiors.webp" alt="Roofless furnished cutaway of the residence at dusk" width="1344" height="756" decoding="async">
+<img src="/assets/hero/property.webp" alt="Photorealistic single-storey residence at dusk with stone walls, glazed living, lit steps and pool" width="1344" height="756" decoding="async">
+</div>
+<div class="sh-veil" id="sh-veil"></div><div class="sh-scrim"></div>
+<div class="sh-copy" id="sh-copy"><div class="hero-content shell">
 <p class="eyebrow">Melbourne · $5M–$25M+ residential projects</p>
 <h1>Pre-Construction Visualization &amp; <span>Interactive Finish Sign-Off</span> for Luxury Builders</h1>
 <p class="lead">Turn architectural plans into interactive finish environments and pre-construction walkthroughs in 5 days for a single priority zone—so clients lock in stone, joinery, and lighting earlier with fewer site variations.</p>
 <div class="actions"><button class="button" type="button" data-inquiry="Priority Pilot Allocation">Request a Priority Pilot Allocation <span aria-hidden="true">↗</span></button></div>
 </div></div>
-<div class="sh-track" id="sh-track"><div class="sh-stage">
-<div class="sh-pics">
-<img class="hero-image" src="/assets/hero/plan.webp" alt="2D architectural floor plan" width="1344" height="756" fetchpriority="high">
-<img src="/assets/hero/structure.webp" alt="White architectural model of the same residence with landscaping and pool" width="1344" height="756" loading="lazy" decoding="async">
-<img src="/assets/hero/interiors.webp" alt="Roofless furnished cutaway of the residence at dusk" width="1344" height="756" loading="lazy" decoding="async">
-<img src="/assets/hero/property.webp" alt="Photorealistic single-storey residence at dusk with stone walls, glazed living, lit steps and pool" width="1344" height="756" loading="lazy" decoding="async">
-</div>
-<div class="sh-cap" aria-live="polite"><b id="sh-n">01</b><div><strong id="sh-t">2D floor plan</strong><span id="sh-d">Your architectural drawings, as supplied.</span></div></div>
-<div class="sh-bar" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<p class="sh-hint" id="sh-hint">Scroll to build the residence ↓</p>
+<p class="sh-desc" id="sh-desc" aria-hidden="true"></p>
+<ol class="sh-steps" id="sh-steps" aria-label="From plan to property">
+<li><i></i><button type="button" aria-current="step"><b>01</b><strong>2D floor plan</strong><span>Your architectural drawings, exactly as supplied.</span></button></li>
+<li><i></i><button type="button"><b>02</b><strong>3D structure</strong><span>An accurate model built from your plan's dimensions.</span></button></li>
+<li><i></i><button type="button"><b>03</b><strong>Interior &amp; detail</strong><span>Layouts, stone, joinery, lighting and landscape resolved.</span></button></li>
+<li><i></i><button type="button"><b>04</b><strong>Photorealistic property</strong><span>The residence your client signs off on, before site.</span></button></li>
+</ol>
 </div></div>
-</div>
 <div class="hero-bottom shell"><p class="micro">Specification sign-off · Architectural intent · Variation prevention</p><p class="micro">Illustrative sequence / Plan to photorealistic property</p></div>
 </header>
 <main id="main">
@@ -225,24 +254,22 @@ tabs.forEach(function(t){t.addEventListener('click',function(){select(t)})});var
 })();
 </script>
 <script>
-(function(){var t=document.getElementById('sh-track');if(!t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var im=[].slice.call(t.querySelectorAll('.sh-pics img')),bars=[].slice.call(t.querySelectorAll('.sh-bar b')),n=document.getElementById('sh-n'),ti=document.getElementById('sh-t'),d=document.getElementById('sh-d'),cur=0,goal=0,now=0,run=false;
-var S=[['01','2D floor plan','Your architectural drawings, as supplied.'],['02','3D structure','An accurate model built from your dimensions.'],['03','Interior & detail','Layouts, materials, finishes and light.'],['04','Photorealistic property','The residence your client signs off on, before site.']];
+(function(){var t=document.getElementById('sh-track');if(!t)return;
+var im=[].slice.call(t.querySelectorAll('.sh-pics img')),btn=[].slice.call(t.querySelectorAll('.sh-steps button')),lines=[].slice.call(t.querySelectorAll('.sh-steps i')),copy=document.querySelector('#sh-copy .hero-content'),hint=document.getElementById('sh-hint'),veil=document.getElementById('sh-veil'),narrow=matchMedia('(max-width: 900px)'),desc=document.getElementById('sh-desc'),cur=-1,goal=0,now=0,run=false;
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function c(v){return v<0?0:v>1?1:v}function m(a,b,k){return a+(b-a)*k}function e(v){v=c(v);return v*v*(3-2*v)}
-function target(){var r=t.getBoundingClientRect(),len=t.offsetHeight-innerHeight;goal=len>0?c(-r.top/len)*4:0}
+function len(){return t.offsetHeight-innerHeight}
+function target(){var r=t.getBoundingClientRect(),L=len();goal=L>0?c(-r.top/L)*4:0}
 function draw(x){
- im.forEach(function(el,i){
-  var o=i===0?1:e((x-i+0.35)/0.6);if(i<3)o*=1-e((x-(i+1)+0.35)/0.6);
-  var tf;
-  if(i===0){var k=e((x-0.45)/0.8);tf='perspective(1600px) rotateX('+(k*38).toFixed(2)+'deg) rotateZ('+(-k*9).toFixed(2)+'deg) scale('+m(1,.9,k).toFixed(4)+')'}
-  else if(i===3)tf='scale('+m(1.0,.985,c((x-2.65)/1.35)).toFixed(4)+')';
-  else if(i===2)tf='scale('+m(1.03,1.0,c((x-1.65)/1.0)).toFixed(4)+')';else tf='scale('+m(1.03,.985,c((x-i+0.35)/1.35)).toFixed(4)+')';
-  el.style.opacity=o.toFixed(3);el.style.transform=tf+' translateZ(0)'});
- bars.forEach(function(b,i){b.style.width=(c(x-i)*100).toFixed(1)+'%'});
+ im.forEach(function(el,i){var o=i===0?1:e((x-i+0.35)/0.6);if(i<3)o*=1-e((x-(i+1)+0.35)/0.6);el.style.opacity=o.toFixed(3);
+  if(!reduce){var s=i===3?m(1.0,1.04,c((x-2.65)/1.35)):i===2?m(1.06,1.0,c((x-1.65)/1.0)):m(1.08,1.0,c((x-i+0.35)/1.35));el.style.transform='scale('+s.toFixed(4)+') translateZ(0)'}});
+ var fade=1-e((x-0.45)/0.5);copy.style.opacity=fade.toFixed(3);veil.style.opacity=(fade*(narrow.matches?.74:.6)).toFixed(3);copy.style.visibility=fade<0.02?'hidden':'visible';hint.style.opacity=(1-e(x/0.3)).toFixed(3);
+ lines.forEach(function(l,i){l.style.height=(c(x-i)*100).toFixed(1)+'%'});
  var j=Math.max(0,Math.min(3,Math.floor(x+0.05)));
- if(j!==cur){cur=j;[n,ti,d].forEach(function(el){el.style.opacity=0});setTimeout(function(){if(cur!==j)return;n.textContent=S[j][0];ti.textContent=S[j][1];d.textContent=S[j][2];[n,ti,d].forEach(function(el){el.style.opacity=1})},180)}}
-function tick(){var diff=goal-now;now+=diff*0.12;if(Math.abs(diff)<0.0008)now=goal;draw(now);if(now!==goal)requestAnimationFrame(tick);else run=false}
-function kick(){target();if(!run){run=true;requestAnimationFrame(tick)}}
+ if(j!==cur){cur=j;btn.forEach(function(b,i){if(i===j)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});desc.textContent=btn[j].querySelector('span').textContent}}
+function tick(){var d=goal-now;now+=d*0.12;if(Math.abs(d)<0.0008)now=goal;draw(now);if(now!==goal)requestAnimationFrame(tick);else run=false}
+function kick(){target();if(reduce){now=goal;draw(now);return}if(!run){run=true;requestAnimationFrame(tick)}}
+btn.forEach(function(b,i){b.addEventListener('click',function(){var top=t.getBoundingClientRect().top+scrollY,stop=i===0?0:(i+0.15)/4;scrollTo({top:top+len()*stop,behavior:reduce?'auto':'smooth'})})});
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);target();now=goal;draw(now)})();
 </script></body>
 </html>
