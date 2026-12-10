@@ -33,7 +33,7 @@ async function run(){
   await page.locator('h1').waitFor();await overflow();
   assert.match(await page.locator('h1').innerText(),/Pre-Construction Visualization & Interactive Finish Sign-Off for Luxury Builders/);
   assert(await page.locator('.hero-image').evaluate(i=>i.complete&&i.naturalWidth>0).catch(()=>false)||await page.locator('.hero-image').evaluate(i=>i.decode().then(()=>true)));
-  assert.equal(await page.locator('.hero-image').getAttribute('src'),'/assets/concepts/estate-limestone-1600.webp');
+  assert.equal(await page.locator('.hero-image').getAttribute('src'),'/assets/hero/plan.webp');
   assert.equal(await page.locator('main > section').first().getAttribute('id'),'explainer');
   assert.equal(await page.locator('#services .service-card').count(),8);
   assert.equal(await page.locator('#services .service-copy h3').count(),8);
