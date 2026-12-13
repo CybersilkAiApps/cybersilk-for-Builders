@@ -8,6 +8,12 @@ fs.mkdirSync(output,{recursive:true});
 const origin='https://cybersilk.online';
 const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.gif':'image/gif','.mp4':'video/mp4','.svg':'image/svg+xml'};
 const wait=async(fn,ms=8000)=>{const end=Date.now()+ms;while(Date.now()<end){if(await fn())return;await new Promise(r=>setTimeout(r,100));}throw Error('Timed out waiting for rendered state')};
+async function checkImage(image){
+ await image.scrollIntoViewIfNeeded();
+ await wait(()=>image.evaluate(i=>Boolean(i.currentSrc)&&i.complete));
+ await image.evaluate(i=>i.decode());
+ assert(await image.evaluate(i=>i.naturalWidth>0),'Image did not load');
+}
 async function run(){
  const browser=await chromium.launch({headless:true});
  try{
@@ -39,7 +45,7 @@ async function run(){
   assert.equal(await page.locator('#services .service-copy h3').count(),8);
   for(const card of await page.locator('#services .service-card').all()){
    await card.scrollIntoViewIfNeeded();
-   for(const img of await card.locator('img').all()){await img.evaluate(i=>i.decode());assert(await img.evaluate(i=>i.naturalWidth>0),'Service illustration did not load');}
+   for(const img of await card.locator('img').all())await checkImage(img);
    const boxes=await card.evaluate(c=>({image:c.querySelector('.service-visual').getBoundingClientRect().toJSON(),copy:c.querySelector('.service-copy').getBoundingClientRect().toJSON()}));
    assert(boxes.copy.left>=boxes.image.right-2,'Service brief must appear beside image');
   }
@@ -52,10 +58,10 @@ async function run(){
   assert.equal(await page.locator('#inquiry-source').inputValue(),'360° Virtual Tour scope');
   await page.locator('#close-inquiry').click();
   assert.equal(await page.locator('#concepts .concept-card img').count(),3);
-  for(const img of await page.locator('#concepts .concept-card img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(i=>i.decode());assert(await img.evaluate(i=>i.naturalWidth>0),'Concept image did not load');}
+  for(const img of await page.locator('#concepts .concept-card img').all())await checkImage(img);
   assert.equal(await page.locator('.material-pair img').count(),2);
   await page.locator('.material-pair').scrollIntoViewIfNeeded();
-  await page.locator('.material-pair img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
+  for(const img of await page.locator('.material-pair img').all())await checkImage(img);
   await overflow();
   await page.evaluate(()=>scrollTo(0,0));
   await snap('home');
@@ -87,6 +93,49 @@ async function run(){
   assert.equal(await f.locator('#interest').inputValue(),'Full-Residence Scope');
   assert.equal(await f.locator('#inquiry-source').inputValue(),'Signature Single-Build Scope');
   await page.locator('#close-inquiry').click();
+  // Verify the public developer path using only locally served pages and intercepted intake.
+  assert.equal(await page.locator('#developers a').getAttribute('href'),'/developers/');
+  await checkImage(page.locator('#developers img'));
+  await page.locator('.developer-nav').click();
+  await page.waitForURL(origin+'/developers/');
+  await overflow();
+  assert.equal(await page.locator('.directory details').count(),6);
+  for(const study of await page.locator('.miniatures button').all()){
+   await study.click();
+   await wait(()=>study.getAttribute('aria-pressed').then(x=>x==='true'));
+   assert.equal(await page.locator('#study-name').textContent(),await study.getAttribute('aria-label'));
+   await checkImage(page.locator('#hero-image'));
+  }
+  await page.locator('.miniatures button').first().click();
+  await page.locator('.intro a[href="#services"]').click();
+  for(const service of await page.locator('.directory details').all()){
+   if(!await service.evaluate(d=>d.open))await service.locator('summary').click();
+   assert(await service.locator('.description').isVisible());
+   assert.match(await service.locator('a[href*="?service="]').getAttribute('href'),/^\/\?service=[a-z]+#inquire$/);
+   await overflow();
+   await service.locator('summary').click();
+  }
+  for(const finish of ['warm','coastal','dark']){
+   await page.locator('#palette label:has([value="'+finish+'"])').click();
+   for(const light of ['pm','am']){
+    await page.locator('#lighting label:has([value="'+light+'"])').click();
+    const expected='/finishes/residence-a/img/'+finish+'-'+light+'.jpg';
+    await wait(()=>page.locator('#kitchen').evaluate((img,url)=>img.currentSrc===url,origin+expected));
+    await checkImage(page.locator('#kitchen'));
+   }
+  }
+  await page.locator('summary').first().click();
+  await snap('developers');
+  await page.locator('a[href="/?service=visualisation#inquire"]').click();
+  await page.locator('#inquiry').waitFor({state:'visible'});
+  assert.equal(await f.locator('#interest').inputValue(),'Full-Residence Scope');
+  assert.equal(await f.locator('#inquiry-source').inputValue(),'Developers / Architectural visualisation');
+  assert(await page.locator('#developer-context').isVisible());
+  await page.locator('#close-inquiry').click();
+  await page.locator('.nav [data-inquiry]').click();
+  assert.equal(await page.locator('#developer-context').isVisible(),false);
+  assert.equal(await f.locator('#inquiry-source').inputValue(),'Private consultation');
+  assert.equal(submissions.length,2);
   await page.goto(origin+'/tour/12-banksia-ave/',{waitUntil:'domcontentloaded'});
   await wait(()=>page.locator('#shot').evaluate(i=>i.complete&&i.naturalWidth>0));
   await overflow();await snap('walkthrough');
