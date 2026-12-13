@@ -148,7 +148,68 @@ async function run(){
   await page.locator('#ld').click();assert.equal(await page.locator('#ld').getAttribute('aria-pressed'),'true');
   await wait(()=>page.locator('#cap').textContent().then(x=>x.includes('Dusk')));
   await wait(()=>page.locator('#ca,#cb').evaluateAll(cs=>cs.some(c=>getComputedStyle(c).opacity==='1'&&c.getContext('2d').getImageData(750,498,1,1).data[3]>0)));
-  await page.locator('#roomNav button').nth(1).click();assert(await page.locator('#otherRoom').isVisible());
+  // Probe the surface itself, the two unrelated surfaces and a fixed point in
+  // the scene. A working label or whole-image tint must not pass this check.
+  const samplePoints=[
+    [[1390,330],[605,612],[454,431],[488,510]], // tiles, vanity, tap, basin
+    [[1260,865],[680,229],[233,363],[725,515]], // floor, wall, wardrobe, bed
+    [[221,838],[1320,355],[913,522],[432,566]], // floor, wall, joinery, sofa
+    [[1128,523],[380,822],[568,240],[616,694]], // deck, paving, trim, water
+    [[731,468],[998,468],[375,459],[801,205]]   // facade, timber, frame, sky
+  ];
+  const zoom=page.locator('#roomZoom');
+  const pixels=points=>page.locator('#roomCanvas').evaluate((canvas,points)=>{
+    const ctx=canvas.getContext('2d');
+    return points.map(([x,y])=>Array.from(ctx.getImageData(x-1,y-1,3,3).data));
+  },points);
+  const openRoom=async i=>{
+    await page.locator('#roomNav button').nth(i+1).click();
+    await wait(()=>zoom.isEnabled());
+    assert(await page.locator('#otherRoom').isVisible());
+    assert(await page.locator('#roomCanvas').isVisible());
+    assert.equal(await zoom.getAttribute('aria-pressed'),'false');
+    await overflow();
+  };
+  const defaults=[],chosen=[];
+  for(const [i,points] of samplePoints.entries()){
+    await openRoom(i);
+    let before=await pixels(points);
+    defaults.push(before);
+    for(let j=0;j<3;j++){
+      const group=page.locator('#roomCats .room-choice').nth(j);
+      const seen=new Set();
+      for(let k=0;k<3;k++){
+        const button=group.locator('button').nth(k);
+        await button.click({timeout:6000});
+        const finish=await button.textContent();
+        assert.equal(await button.getAttribute('aria-pressed'),'true');
+        assert.equal(await page.locator('#surfaceFinish').textContent(),finish);
+        assert.equal(await page.locator('#roomSummary tr').nth(3*i+j).locator('td').nth(1).textContent(),finish);
+        const after=await pixels(points);
+        seen.add(JSON.stringify(after[j]));
+        for(let p=0;p<points.length;p++)if(p!==j)assert.deepEqual(after[p],before[p],finish+' affected another surface');
+        before=after;
+      }
+      assert.equal(seen.size,3,'Each choice must change the preview for '+await group.getAttribute('aria-label'));
+    }
+    chosen.push(before);
+    await zoom.click();
+    assert.equal(await zoom.getAttribute('aria-pressed'),'true');
+    assert(await page.locator('#roomDetail').evaluate(c=>c.clientWidth>document.querySelector('#roomCanvas').clientWidth));
+    await overflow();
+  }
+  await page.reload({waitUntil:'domcontentloaded'});
+  for(const [i,points] of samplePoints.entries()){
+    await openRoom(i);
+    assert.deepEqual(await pixels(points),chosen[i],'Refresh should restore each space');
+  }
+  await page.locator('#reset').click();
+  await wait(()=>zoom.isEnabled());
+  assert.deepEqual(await pixels(samplePoints[4]),defaults[4],'Reset should also repaint the active room');
+  await openRoom(0);
+  assert.deepEqual(await pixels(samplePoints[0]),defaults[0]);
+  await page.locator('#roomNav button').first().click();
+  assert(await page.locator('#kitchenSection').isVisible());
   await page.goto(origin+'/explainer/',{waitUntil:'domcontentloaded'});assert.equal(await page.locator('video').count(),3);await overflow();await snap('explainer');
   await page.goto(origin+'/buyer-confidence-audit/',{waitUntil:'domcontentloaded'});
   await overflow();await snap('assessment');

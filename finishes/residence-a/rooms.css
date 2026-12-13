@@ -1,0 +1,77 @@
+[hidden]{display:none!important}
+.cs-finishes .room-nav{gap:8px;margin:14px 0 22px}
+.cs-finishes .room-nav .chip:first-child{grid-column:auto}
+.cs-finishes .room-nav .chip{padding:9px 15px}
+.cs-finishes .room-nav .chip:hover:not([aria-pressed=true]){border-color:var(--acc)}
+.room-layout{display:grid;align-items:start;gap:clamp(16px,3vw,40px);padding-bottom:32px}
+.room-stage{position:sticky;top:16px;z-index:2;align-self:start;background:var(--soft)}
+.room-views{
+  display:grid;width:100%;padding:0;align-items:stretch;
+  grid-template-columns:minmax(78px,30%) minmax(0,1fr);
+  grid-template-areas:"main main" "detail label";
+  background:var(--soft);border:1px solid var(--line);color:var(--ink);
+  text-align:left;font:inherit;cursor:zoom-in
+}
+.room-views[aria-pressed=true]{grid-template-areas:"detail detail" "main label";cursor:zoom-out}
+.room-views canvas{display:block;width:100%;height:auto;align-self:center;aspect-ratio:1592/900}
+#roomCanvas{grid-area:main}
+#roomDetail{grid-area:detail}
+.room-readout{grid-area:label;display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px clamp(10px,2vw,28px)}
+.room-readout small,.room-readout strong{display:block;line-height:1.3}
+.room-readout small{font-size:13px;color:var(--mute)}
+.room-readout strong{font-weight:500;font-size:clamp(16px,1.5vw,22px);margin-top:4px}
+.room-zoom-label{display:flex;align-items:center;gap:6px;color:var(--acc);font-size:14px;white-space:nowrap}
+.room-views:hover .room-zoom-label{text-decoration:underline;text-underline-offset:4px}
+.room-views[aria-pressed=true] .zoom-plus{display:none}
+.room-message{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:10px;background:var(--soft);color:var(--mute);text-align:center;font-size:14px;padding:16px}
+.room-panel h2{font-size:clamp(21px,2vw,27px);margin:0 0 18px}
+.room-panel .cat-head{align-items:baseline}
+.room-panel .cat-head span{color:var(--mute);font-size:14px}
+.room-choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.room-choice button{
+  display:flex;align-items:center;flex-direction:column;gap:9px;
+  background:none;padding:6px 0;border:0;color:var(--mute);cursor:pointer;
+  font:500 14px/1.3 "DM Sans",system-ui,sans-serif
+}
+.sample-dot{display:block;width:48px;height:48px;border:1px solid #ffffff40;border-radius:50%;outline:2px solid transparent;outline-offset:3px}
+.room-choice button:hover .sample-dot{outline-color:var(--mute)}
+.room-choice button[aria-pressed=true]{color:var(--ink)}
+.room-choice button[aria-pressed=true] .sample-dot{outline-color:var(--acc)}
+.room-panel .note{margin:0;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:900px){
+  .cs-finishes .stage{margin:0;height:auto;aspect-ratio:1500/996;border-radius:0}
+  .cs-finishes .room-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cs-finishes .room-nav .chip{padding:8px 5px;font-size:14px}
+  .room-stage,.cs-finishes .stage{position:sticky;top:0;z-index:2}
+  .room-choice button{scroll-margin-top:calc(74vw + 18px)}
+  .sw button,.presets button{scroll-margin-top:67vw}
+}
+@media(max-width:540px){
+  .cs-finishes .room-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .room-readout{padding:8px 12px;gap:4px}
+  .room-readout small{font-size:12px}
+  .room-readout strong{font-size:14px;margin-top:2px}
+  .room-zoom-label{font-size:12px;gap:3px}
+  .room-panel .cat-head span{font-size:13px}
+  .room-choice button{font-size:13px}
+  .sample-dot{width:42px;height:42px}
+}
+@media(max-width:365px){
+  .room-readout{padding-inline:9px}
+  .room-zoom-label span{display:none}
+  .cs-finishes .room-nav .chip{font-size:13px}
+}
+@media(min-width:744px) and (max-width:900px){
+  .cs-finishes .room-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cs-finishes .room-nav .chip{font-size:13px;padding-inline:3px}
+}
+@media(min-width:520px) and (max-width:900px) and (orientation:landscape){
+  .cs-finishes .main,.cs-finishes .room-layout{grid-template-columns:minmax(0,1fr) minmax(290px,1fr);gap:12px}
+  .cs-finishes .room-panel,.cs-finishes .panel{padding:12px}
+  .room-readout{padding:7px 9px}
+  .room-zoom-label span{display:none}
+  .room-choice button,.sw button,.presets button{scroll-margin-top:16px}
+}
+@media(max-height:460px) and (max-width:519px){
+  .cs-finishes .stage,.room-stage{position:relative}
+}

@@ -78,20 +78,20 @@ footer.band{padding-block:18px;font-size:13px;color:var(--mute);border-top:1px s
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.stage{top:0;z-index:3;border-radius:0 0 12px 12px;margin-inline:calc(-1*max(5vw,16px))}.lower .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.stage{aspect-ratio:auto;height:38svh}.two{grid-template-columns:minmax(0,1fr)}.dot{width:44px;height:44px}}
 
-.room-nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 22px}.room-nav .chip{min-height:46px}.room-stage{display:grid;gap:12px;min-width:0}.room-stage img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:var(--soft);border-radius:12px}.room-stage .detail{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.room-stage .detail img{aspect-ratio:4/3}.room-stage figure{margin:0}.room-stage figcaption{font-size:12px;color:var(--mute);margin-top:6px}.room-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding-bottom:32px}.room-choice{display:flex;flex-wrap:wrap;gap:8px}.room-choice button{display:flex;align-items:center;gap:8px;text-align:left;max-width:100%}.sample-dot{width:22px;height:22px;border:1px solid #777;border-radius:50%;flex-shrink:0}.room-panel h2{margin-top:0}.room-notice{padding:12px;border:1px solid var(--line);border-radius:8px;color:var(--mute);font-size:13px}.room-board{display:grid;gap:8px}.board-item{display:flex;gap:8px;align-items:center;font-size:14px}.room-panel .cat-head{align-items:flex-start}.room-panel .cat-head span{font-size:13px}[hidden]{display:none!important}@media(max-width:900px){.room-layout{grid-template-columns:minmax(0,1fr)}.room-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.room-nav button{padding:8px}.room-nav button:first-child{grid-column:1/-1}.stage{margin-inline:0;position:relative;top:auto;z-index:auto;aspect-ratio:1500/996;height:auto;border-radius:12px}.stage canvas{object-fit:contain}}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="/assets/architectural-ui.css" rel="stylesheet"><style>header.band{background:#101216;border-bottom:1px solid var(--line)}header small{color:var(--mute)}.intro{padding-block:clamp(30px,5vw,65px) 24px}.intro h1{font-size:clamp(35px,5.5vw,74px);font-weight:500}.stage,.light,.light button,.cap span,.chip,.btn,input,select,.ok,.room-stage img,.room-board>*,.dot{border-radius:0}.stage{background:#121417;border:1px solid var(--line)}.light button[aria-pressed=true],.chip[aria-pressed=true]{background:#c6e2e6;color:#101517;border-color:#c6e2e6}.dot{border-color:#ffffff42;box-shadow:none}.panel,.room-panel{padding:clamp(16px,2vw,28px);border:1px solid var(--line);background:linear-gradient(145deg,#181e23,#111316)}.lower{border-top:1px solid var(--line)}.btn{background:#c6e2e6;color:#101517;border-color:#c6e2e6}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.total{border-top:1px solid var(--line)}.total strong{font-size:clamp(20px,2vw,28px);white-space:normal}.lower .cs-inquiry{margin-top:18px}.room-notice{color:var(--mute)}.cs-footer{padding-block:16px}@media(max-width:900px){.stage{border-radius:0}}@media(max-width:400px){.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><link rel="stylesheet" href="/assets/mobile-first.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="/assets/architectural-ui.css" rel="stylesheet"><style>header.band{background:#101216;border-bottom:1px solid var(--line)}header small{color:var(--mute)}.intro{padding-block:clamp(30px,5vw,65px) 24px}.intro h1{font-size:clamp(35px,5.5vw,74px);font-weight:500}.stage,.light,.light button,.cap span,.chip,.btn,input,select,.ok,.dot{border-radius:0}.stage{background:#121417;border:1px solid var(--line)}.light button[aria-pressed=true],.chip[aria-pressed=true]{background:#c6e2e6;color:#101517;border-color:#c6e2e6}.dot{border-color:#ffffff42;box-shadow:none}.panel,.room-panel{padding:clamp(16px,2vw,28px);border:1px solid var(--line);background:linear-gradient(145deg,#181e23,#111316)}.lower{border-top:1px solid var(--line)}.btn{background:#c6e2e6;color:#101517;border-color:#c6e2e6}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.total{border-top:1px solid var(--line)}.total strong{font-size:clamp(20px,2vw,28px);white-space:normal}.lower .cs-inquiry{margin-top:18px}.cs-footer{padding-block:16px}@media(max-width:900px){.stage{border-radius:0}}@media(max-width:400px){.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><link rel="stylesheet" href="/assets/mobile-first.css">
+<link rel="stylesheet" href="rooms.css">
 </head>
 <body class="cs-finishes">
 <header class="band"><div class="wrap"><a class="cs-brand" href="/">CYBERSILK SPACES<span>Pre-construction partner</span></a><small>Material study · Residence A</small><a class="cs-inquiry" href="/#inquire">Request a Project Brief ↗</a></div></header>
 
 <section class="band intro"><div class="wrap">
 <p class="cs-caption">Selected study / Bespoke specifications</p><h1>Specification sign-off, in context.</h1>
-<p>Review stone, joinery and finishes within the architectural context before committing to the specification. Compare interactive kitchen previews, then assemble a reference selection schedule for the remaining spaces.</p>
+<p>Choose a space and select a finish to see it in place. Compare materials across all six spaces, then copy your selections for review.</p>
 </div></section>
 
 <section class="band"><div class="wrap"><h2 style="font-size:20px;margin:0">Choose a space</h2><div class="room-nav" id="roomNav" role="group" aria-label="Choose a room"></div></div></section><section class="band" id="kitchenSection"><div class="wrap main">
-<div class="stage" id="stage" role="img" aria-label="Photo of the Residence A kitchen in your chosen scheme">
+<div class="stage" id="stage" role="group" aria-label="Photo of the Residence A kitchen in your chosen scheme">
 <canvas id="ca" width="1500" height="996"></canvas>
 <canvas id="cb" width="1500" height="996" style="opacity:0"></canvas>
 <div class="light" role="group" aria-label="Lighting"><button id="lm" aria-pressed="true">Morning</button><button id="ld" aria-pressed="false">Dusk</button></div>
@@ -106,7 +106,37 @@ footer.band{padding-block:18px;font-size:13px;color:var(--mute);border-top:1px s
 </div>
 </div></section>
 
-<section class="band" id="otherRoom" hidden><div class="wrap room-layout"><div class="room-stage"><figure><img id="roomImage" alt="" width="800" height="500"><figcaption>Illustrative room reference from the CyberSilk Spaces Banksia Ave sample project, not a live render of selected finishes.</figcaption></figure><div class="detail"><figure><img id="roomDetail" alt="" width="400" height="300"><figcaption>Additional reference view</figcaption></figure><div><strong>Your selected palette</strong><div class="room-board" id="roomBoard"></div></div></div></div><div class="room-panel"><h2 id="roomTitle"></h2><p class="room-notice">Room selection demo: choose finishes to build a specification. The reference images stay unchanged. Project-specific visual previews require additional rendered variants.</p><div id="roomCats"></div></div></div></section><section class="lower band"><div class="wrap">
+<section class="band" id="otherRoom" aria-labelledby="roomTitle" hidden>
+  <div class="wrap room-layout">
+    <div class="room-stage" id="roomStage">
+      <button class="room-views" type="button" id="roomZoom" aria-pressed="false" disabled>
+        <canvas id="roomCanvas" width="1592" height="900" aria-hidden="true"></canvas>
+        <canvas id="roomDetail" width="796" height="450" aria-hidden="true"></canvas>
+        <span class="room-readout">
+          <span aria-live="polite" aria-atomic="true">
+            <small id="surfaceName"></small>
+            <strong id="surfaceFinish"></strong>
+          </span>
+          <span class="room-zoom-label">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16L22 22M7 10.5H14"/><path class="zoom-plus" d="M10.5 7V14"/>
+            </svg>
+            <span id="zoomLabel">Detail</span>
+          </span>
+        </span>
+      </button>
+      <div id="roomMessage" class="room-message" role="status" hidden>
+        <span id="roomStatus"></span><button type="button" class="chip" id="roomRetry" hidden>Retry preview</button>
+      </div>
+    </div>
+    <div class="room-panel">
+      <h2 id="roomTitle"></h2>
+      <div id="roomCats"></div>
+      <p class="note">Select a finish to see it in the room. Tap the image to switch between the full view and a close-up. Colours and textures are illustrative.</p>
+    </div>
+  </div>
+</section>
+<section class="lower band"><div class="wrap">
 <div>
 <h2 style="font-size:24px;margin:0 0 8px">Your selection</h2>
 <table><thead><tr><th>Item</th><th>Finish</th><th class="n">Status</th></tr></thead><tbody id="sum"></tbody><tbody id="roomSummary"></tbody><tfoot><tr><td colspan="2">Kitchen specification</td><td class="n" id="sumt"></td></tr></tfoot></table>
@@ -129,16 +159,159 @@ footer.band{padding-block:18px;font-size:13px;color:var(--mute);border-top:1px s
 
 <footer class="band"><div class="wrap">Interactive finishes selector · Demo by <a href="/" style="color:inherit">CyberSilk Spaces</a></div><span>CyberSilk | <a href="https://abr.business.gov.au/ABN/View?abn=96579521717">ABN 96 579 521 717</a> · Melbourne, VIC</span><a href="mailto:hello@cybersilk.online">hello@cybersilk.online</a></footer>
 
+<script src="room-materials.js"></script>
+<script src="room-preview.js"></script>
 <script>
 {
 const BASE=1185000;
-const rooms=[["Bathroom","bathroom.jpg","vanity.jpg",[["Wall tiles",["Warm limestone","White porcelain","Charcoal stone"]],["Vanity",["Natural oak","Chalk white","Walnut"]],["Tapware",["Brushed brass","Brushed nickel","Matte black"]]]],["Bedroom","bedroom.jpg","bed_detail.jpg",[["Flooring",["Light oak","Smoked oak","Wool carpet"]],["Wall finish",["Warm white","Soft sage","Stone grey"]],["Wardrobe joinery",["Natural oak","Chalk white","Walnut"]]]],["Living & dining","living.jpg","dining.jpg",[["Flooring",["Light oak","Smoked oak","Polished concrete"]],["Wall finish",["Warm white","Soft sage","Stone grey"]],["Joinery",["Natural oak","Chalk white","Walnut"]]]],["Outdoor living","deck.jpg","pool.jpg",[["Decking",["Spotted gum","Natural timber","Composite charcoal"]],["Paving",["Warm limestone","Grey concrete","Sandstone"]],["External accents",["Natural timber","Charcoal","Warm white"]]]],["Exterior","exterior_front.jpg","aerial_rear.jpg",[["Facade",["Warm white","Stone grey","Charcoal"]],["Cladding",["Natural timber","Spotted gum","Chalk white"]],["Window frames",["Matte black","Charcoal","Brushed nickel"]]]]];
 const colours={'Warm limestone':'#c5b49a','White porcelain':'#eeeae2','Charcoal stone':'#3e3c39','Natural oak':'#b88b59','Chalk white':'#e8e4db','Walnut':'#62412d','Brushed brass':'#b89a5b','Brushed nickel':'#bcbfbe','Matte black':'#292929','Light oak':'#d4bb91','Smoked oak':'#80634d','Wool carpet':'#b3a99d','Warm white':'#f3eee1','Soft sage':'#9da892','Stone grey':'#98958f','Polished concrete':'#9b9992','Spotted gum':'#986a45','Natural timber':'#a98253','Composite charcoal':'#454644','Grey concrete':'#999a98','Sandstone':'#c7ae85','Charcoal':'#414141'};
-let activeRoom=-1,roomSelections=rooms.map(r=>r[3].map(()=>0));
-try{const saved=JSON.parse(localStorage.getItem('al-room-selections-v1')||'null');if(Array.isArray(saved)&&saved.length===rooms.length&&rooms.every((r,i)=>Array.isArray(saved[i])&&saved[i].length===r[3].length&&r[3].every((c,j)=>Number.isInteger(saved[i][j])&&c[1][saved[i][j]])))roomSelections=saved}catch(e){}
-function roomSummary(){const body=$('roomSummary');body.replaceChildren();rooms.forEach((r,i)=>r[3].forEach((c,j)=>{const tr=document.createElement('tr');[r[0]+' · '+c[0],c[1][roomSelections[i][j]],'Quote'].forEach((v,k)=>{const td=document.createElement('td');td.textContent=v;if(k===2)td.className='n';tr.append(td)});body.append(tr)}));try{localStorage.setItem('al-room-selections-v1',JSON.stringify(roomSelections))}catch(e){}}
-function renderRoom(){const nav=$('roomNav');nav.replaceChildren();['Kitchen',...rooms.map(r=>r[0])].forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=name;b.setAttribute('aria-pressed',String(activeRoom===i-1));b.onclick=()=>{activeRoom=i-1;renderRoom();nav.children[i].focus()};nav.append(b)});$('kitchenSection').hidden=activeRoom!==-1;$('otherRoom').hidden=activeRoom===-1;if(activeRoom===-1){roomSummary();return}const r=rooms[activeRoom],base='/tour/12-banksia-ave/img/';$('roomTitle').textContent=r[0]+' finishes';$('roomImage').src=base+r[1];$('roomImage').alt=r[0]+' sample visualisation';$('roomDetail').src=base+r[2];$('roomDetail').alt=r[0]+' additional sample view';const cats=$('roomCats'),board=$('roomBoard');cats.replaceChildren();board.replaceChildren();r[3].forEach((c,j)=>{const selected=roomSelections[activeRoom][j],section=document.createElement('section');section.className='cat';const h=document.createElement('div');h.className='cat-head';const b=document.createElement('b');b.textContent=c[0];const s=document.createElement('span');s.textContent=c[1][selected];h.append(b,s);const choices=document.createElement('div');choices.className='room-choice';choices.setAttribute('role','group');choices.setAttribute('aria-label',c[0]);c[1].forEach((v,k)=>{const button=document.createElement('button');button.type='button';button.className='chip';button.setAttribute('aria-pressed',String(k===selected));const dot=document.createElement('span');dot.className='sample-dot';dot.style.backgroundColor=colours[v]||'#aaa';button.append(dot,document.createTextNode(v));button.onclick=()=>{roomSelections[activeRoom][j]=k;renderRoom();$('roomCats').children[j].querySelectorAll('button')[k].focus()};choices.append(button)});section.append(h,choices);cats.append(section);const item=document.createElement('div');item.className='board-item';const dot=document.createElement('span');dot.className='sample-dot';dot.style.backgroundColor=colours[c[1][selected]]||'#aaa';item.append(dot,document.createTextNode(c[0]+': '+c[1][selected]));board.append(item)});roomSummary()}
-function extraCopy(){return rooms.map((r,i)=>r[0]+': '+r[3].map((c,j)=>c[0]+' — '+c[1][roomSelections[i][j]]).join(', ')).join('\n')}
+const rooms = residenceRooms;
+const standardRooms = () => rooms.map(room => room.surfaces.map(() => 0));
+const roomKey = 'al-room-selections-v1';
+let activeRoom = -1, focusSurface = 0, roomSelections = standardRooms();
+let drawRoom = null, roomRequest = 0;
+try {
+  const saved = JSON.parse(localStorage.getItem(roomKey));
+  if (Array.isArray(saved) && saved.length === rooms.length && rooms.every((room, i) =>
+    Array.isArray(saved[i]) && saved[i].length === room.surfaces.length &&
+    room.surfaces.every((surface, j) => Number.isInteger(saved[i][j]) && surface.options[saved[i][j]])
+  )) roomSelections = saved;
+} catch {}
+
+function selection(i, j) {
+  return rooms[i].surfaces[j].options[roomSelections[i][j]];
+}
+function roomSummary() {
+  const body = $('roomSummary');
+  body.replaceChildren();
+  rooms.forEach((room, i) => room.surfaces.forEach((surface, j) => {
+    const row = body.insertRow();
+    row.insertCell().textContent = room.name + ' · ' + surface.name;
+    row.insertCell().textContent = selection(i, j);
+    const status = row.insertCell();
+    status.className = 'n';
+    status.textContent = 'Quote';
+  }));
+  try { localStorage.setItem(roomKey, JSON.stringify(roomSelections)); } catch {}
+}
+function extraCopy() {
+  return rooms.map((room, i) => room.name + ': ' + room.surfaces.map((surface, j) =>
+    surface.name + ' — ' + selection(i, j)).join(', ')).join('\n');
+}
+function updateView() {
+  const room = rooms[activeRoom];
+  const label = room.surfaces[focusSurface].name;
+  const finish = selection(activeRoom, focusSurface);
+  const zoomed = $('roomZoom').getAttribute('aria-pressed') === 'true';
+  $('surfaceName').textContent = label;
+  $('surfaceFinish').textContent = finish;
+  $('zoomLabel').textContent = zoomed ? 'Full view' : 'Detail';
+  $('roomZoom').setAttribute('aria-label', room.name + ' · ' + label + ' · ' + finish +
+    (zoomed ? '. Show full view' : '. Show close-up'));
+  if (drawRoom) drawRoom(roomSelections[activeRoom], focusSurface);
+}
+async function loadRoom() {
+  const request = ++roomRequest;
+  const room = rooms[activeRoom];
+  drawRoom = null;
+  $('roomMessage').hidden = false;
+  $('roomStatus').textContent = 'Loading ' + room.name.toLowerCase() + '…';
+  $('roomZoom').disabled = true;
+  $('roomRetry').hidden = true;
+  try {
+    const image = new Image();
+    image.src = '/tour/12-banksia-ave/img/' + room.image + '.jpg';
+    await image.decode();
+    if (request !== roomRequest) return;
+    drawRoom = createRoomPreview(image, room, $('roomCanvas'), $('roomDetail'));
+    updateView();
+    $('roomMessage').hidden = true;
+    $('roomZoom').disabled = false;
+  } catch (error) {
+    if (request !== roomRequest) return;
+    $('roomStatus').textContent = 'The preview could not load. Your choices are still in the schedule.';
+    $('roomRetry').hidden = false;
+  }
+}
+function renderRoom() {
+  const kitchen = activeRoom === -1;
+  Array.from($('roomNav').children).forEach((button, i) =>
+    button.setAttribute('aria-pressed', i-1 === activeRoom));
+  $('kitchenSection').hidden = !kitchen;
+  $('otherRoom').hidden = kitchen;
+  roomSummary();
+  if (kitchen) {
+    roomRequest++;
+    drawRoom = null;
+    return;
+  }
+  const room = rooms[activeRoom];
+  $('roomTitle').textContent = room.name + ' finishes';
+  $('roomCats').replaceChildren();
+  room.surfaces.forEach((surface, j) => {
+    const section = document.createElement('section');
+    section.className = 'cat';
+    const heading = document.createElement('div');
+    heading.className = 'cat-head';
+    const title = document.createElement('b');
+    title.textContent = surface.name;
+    const selected = document.createElement('span');
+    selected.textContent = selection(activeRoom, j);
+    heading.append(title, selected);
+    const choices = document.createElement('div');
+    choices.className = 'room-choice';
+    choices.setAttribute('role', 'group');
+    choices.setAttribute('aria-label', surface.name);
+    surface.options.forEach((name, k) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-pressed', k === roomSelections[activeRoom][j]);
+      const dot = document.createElement('span');
+      dot.className = 'sample-dot';
+      dot.style.backgroundColor = colours[name];
+      button.append(dot, document.createTextNode(name));
+      button.onclick = () => {
+        focusSurface = j;
+        roomSelections[activeRoom][j] = k;
+        selected.textContent = name;
+        for (const option of choices.children) option.setAttribute('aria-pressed', option === button);
+        updateView();
+        roomSummary();
+      };
+      choices.append(button);
+    });
+    section.append(heading, choices);
+    $('roomCats').append(section);
+  });
+  focusSurface = 0;
+  $('roomZoom').setAttribute('aria-pressed', 'false');
+  loadRoom();
+}
+function initRooms() {
+  ['Kitchen', ...rooms.map(room => room.name)].forEach((name, i) => {
+    const button = document.createElement('button');
+    button.className = 'chip';
+    button.type = 'button';
+    button.textContent = name;
+    button.onclick = () => {
+      if (activeRoom === i-1) return;
+      activeRoom = i-1;
+      renderRoom();
+      const view = activeRoom === -1 ? $('stage') : $('roomStage');
+      if (view.getBoundingClientRect().bottom > innerHeight) {
+        $('roomNav').scrollIntoView({block:'start'});
+      }
+    };
+    $('roomNav').append(button);
+  });
+  $('roomZoom').onclick = () => {
+    const button = $('roomZoom');
+    button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true');
+    updateView();
+  };
+  $('roomRetry').onclick = loadRoom;
+  renderRoom();
+}
 
 const cats=[
 {id:'bench',name:'Benchtop & splashback',pt:'62% 30%',o:[
@@ -211,10 +384,10 @@ document.addEventListener('click',e=>{
  const p=e.target.closest('[data-p]');if(p){sel=Object.assign({},presets[+p.dataset.p].s);render()}
 });
 $('lm').onclick=()=>{dusk=false;render()};$('ld').onclick=()=>{dusk=true;render()};
-$('reset').onclick=()=>{sel=Object.assign({},std);roomSelections=rooms.map(r=>r[3].map(()=>0));render();renderRoom()};
-$('copy').onclick=async()=>{const u=cats.reduce((a,c)=>a+c.o[sel[c.id]].p,0);const txt='Ardent Lane Residence A, my finishes\n'+cats.map(c=>{const o=c.o[sel[c.id]];return `${c.name}: ${o.d} (${plus(o.p).toLowerCase()})`}).join('\n')+`\nSpecification subject to project-specific review.`;try{await navigator.clipboard.writeText(txt+'\n\nOther room specifications (quote required)\n'+extraCopy());$('copied').textContent='Selection copied.'}catch(err){$('copied').textContent='Copy isn’t available here.'}};
+$('reset').onclick=()=>{sel=Object.assign({},std);roomSelections=standardRooms();render();renderRoom()};
+$('copy').onclick=async()=>{const u=cats.reduce((a,c)=>a+c.o[sel[c.id]].p,0);const txt='CyberSilk Spaces · Residence A, my finishes\n'+cats.map(c=>{const o=c.o[sel[c.id]];return `${c.name}: ${o.d} (${plus(o.p).toLowerCase()})`}).join('\n')+`\nSpecification subject to project-specific review.`;try{await navigator.clipboard.writeText(txt+'\n\nOther room specifications (quote required)\n'+extraCopy());$('copied').textContent='Selection copied.'}catch(err){$('copied').textContent='Copy isn’t available here.'}};
 $('f').addEventListener('submit',e=>{e.preventDefault();const n=$('fn').value.trim().split(' ')[0]||'there';const ok=$('ok');ok.style.display='block';ok.textContent=`Selection handover preview for ${n}. Nothing was submitted or emailed. Use the project inquiry to arrange a private consultation.`;e.target.style.display='none'});
-render();renderRoom();
+render();initRooms();
 setTimeout(()=>['coastal','warm','dark','garden','concrete'].forEach(k=>load(`img/${k}-am.jpg`)),400);
 }
 </script>
