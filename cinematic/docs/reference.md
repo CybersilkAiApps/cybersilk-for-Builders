@@ -24,4 +24,3 @@ The moving pointer and changing stops suggest interaction. The footage cannot ve
 ### Review standard
 
 Compare the same transition at normal speed and step through the first and last six frames on each device. Hold the view level, watch mullions, furniture legs and door clearances. Reject deformation, exposure steps, mismatched camera centres or a visible freeze. Compare clean 16:9 exports against the display region, not the phone frame. Recheck portrait crops, target centroids and legibility after the final imagery arrives. Timing and spatial continuity of the final footage are unverified.
-

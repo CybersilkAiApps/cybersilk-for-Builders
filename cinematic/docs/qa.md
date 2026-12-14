@@ -30,3 +30,7 @@ The video tests use an isolated one-second, muted H.264 calibration pattern and 
 | Distribution | Validate real footage and device behaviour first. Then create an anonymous dedicated preview URL and record the final demonstration. The current link requires owner access. |
 
 No production deployment, changes to the root website, paid media generation, buyer data collection or external outreach were performed. The separate recording is an interaction review. Do not present it as client footage.
+
+## Review evidence
+
+The [private review deployment](https://cybersilk-aster-residence.luchcha.chatgpt.site) returned a successful deployment and showed the expected ChatGPT access gate to a signed-out browser. Its distribution matched the tested build. No authenticated live playback test was performed. The production website and the prototype branch retained their previous commits. The 25-second interaction recording shows the review build before final responsive target adjustments.
