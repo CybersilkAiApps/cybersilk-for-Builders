@@ -1,0 +1,286 @@
+{
+  "id": "aster-1801",
+  "brand": "Aster",
+  "collection": "Residences",
+  "location": "Port Melbourne, Victoria",
+  "level": "18",
+  "number": "18.01",
+  "mapSize": [
+    1000,
+    667
+  ],
+  "scenes": {
+    "exterior": {
+      "name": "Aster Residences",
+      "title": "Above",
+      "emphasis": "the bay.",
+      "description": "A private penthouse above Port Phillip Bay.",
+      "specs": {
+        "Bedrooms": "3",
+        "Bathrooms": "2",
+        "Total area": "214 m²"
+      },
+      "links": [
+        "model"
+      ],
+      "camera": {
+        "view": "Dusk offshore looking north across the bay to the tower, hero offset right.",
+        "lens": 40,
+        "focus": 63
+      },
+      "hotspot": [
+        75,
+        52
+      ]
+    },
+    "model": {
+      "name": "Residence 18.01",
+      "title": "Explore the residence",
+      "description": "Choose a room to step inside.",
+      "specs": {
+        "Level": "18",
+        "Interior": "180 m²",
+        "Balcony": "34 m²"
+      },
+      "links": [
+        "living",
+        "dining",
+        "kitchen",
+        "hall",
+        "bedroom",
+        "bathroom",
+        "balcony",
+        "exterior"
+      ],
+      "camera": {
+        "view": "Roof off, facing north from the south-east, 46° depression. No lens distortion.",
+        "lens": 55,
+        "focus": 50
+      }
+    },
+    "living": {
+      "name": "Living room",
+      "title": "The harbour lounge",
+      "description": "Low seating faces the fireplace, with the bay framed by full-height glass.",
+      "specs": {
+        "Area": "38 m²",
+        "Ceiling": "3.1 m",
+        "Floor": "Oak"
+      },
+      "links": [
+        "dining",
+        "balcony",
+        "model"
+      ],
+      "region": {
+        "point": [
+          642,
+          310
+        ],
+        "polygon": "550,275 682,219 797,319 617,410 536,358"
+      },
+      "hotspot": [
+        67,
+        47
+      ],
+      "camera": {
+        "view": "From the glass corner facing northeast to the fireplace, dining on the left.",
+        "lens": 24,
+        "eye": 1.53,
+        "focus": 50
+      }
+    },
+    "dining": {
+      "name": "Dining room",
+      "title": "Dinner by the water",
+      "description": "A single walnut table sits between the open kitchen and the terrace.",
+      "specs": {
+        "Area": "19 m²",
+        "Seats": "8",
+        "Table": "Walnut"
+      },
+      "links": [
+        "kitchen",
+        "living",
+        "model"
+      ],
+      "region": {
+        "point": [
+          452,
+          413
+        ],
+        "polygon": "364,376 458,338 537,369 585,421 472,487"
+      },
+      "hotspot": [
+        57,
+        45
+      ],
+      "camera": {
+        "view": "From the lounge looking west across the oval table to the island.",
+        "lens": 24,
+        "eye": 1.53,
+        "focus": 56
+      }
+    },
+    "kitchen": {
+      "name": "Kitchen",
+      "title": "A stone centrepiece",
+      "description": "Veined stone wraps the island. Full-height walnut joinery conceals the pantry.",
+      "specs": {
+        "Area": "18 m²",
+        "Island": "3.2 m",
+        "Finish": "Stone"
+      },
+      "links": [
+        "hall",
+        "dining",
+        "model"
+      ],
+      "region": {
+        "point": [
+          458,
+          292
+        ],
+        "polygon": "346,247 525,175 556,277 422,368 357,334"
+      },
+      "hotspot": [
+        65,
+        44
+      ],
+      "camera": {
+        "view": "From the table facing north toward island stools, full cabinetry and passage on right.",
+        "lens": 24,
+        "eye": 1.53,
+        "focus": 50
+      }
+    },
+    "hall": {
+      "name": "Hallway",
+      "title": "The private gallery",
+      "description": "A quiet passage connects the open living spaces to the main suite.",
+      "specs": {
+        "Width": "1.5 m",
+        "Ceiling": "2.8 m",
+        "Finish": "Oak"
+      },
+      "links": [
+        "bedroom",
+        "kitchen",
+        "model"
+      ],
+      "region": {
+        "point": [
+          594,
+          225
+        ],
+        "polygon": "558,195 609,167 673,213 563,270"
+      },
+      "hotspot": [
+        48,
+        45
+      ],
+      "camera": {
+        "view": "At the end of the kitchen looking west down the oak passage to the suite door.",
+        "lens": 24,
+        "eye": 1.53,
+        "focus": 43
+      }
+    },
+    "bedroom": {
+      "name": "Main bedroom",
+      "title": "A room at the water’s edge",
+      "description": "Full-height curtains open onto the terrace. The en suite sits behind the dressing area.",
+      "specs": {
+        "Area": "26 m²",
+        "Bed": "King",
+        "Aspect": "South"
+      },
+      "links": [
+        "bathroom",
+        "hall",
+        "balcony",
+        "model"
+      ],
+      "region": {
+        "point": [
+          321,
+          479
+        ],
+        "polygon": "192,460 330,389 441,474 295,560"
+      },
+      "hotspot": [
+        70,
+        47
+      ],
+      "camera": {
+        "view": "Inside the suite facing west toward bed, terrace left and en suite right.",
+        "lens": 24,
+        "eye": 1.53,
+        "focus": 48
+      }
+    },
+    "bathroom": {
+      "name": "En suite",
+      "title": "Stone and soft light",
+      "description": "A freestanding bath and a long vanity share a palette of pale travertine.",
+      "specs": {
+        "Area": "12 m²",
+        "Vanity": "Double",
+        "Walls": "Stone"
+      },
+      "links": [
+        "bedroom",
+        "model"
+      ],
+      "region": {
+        "point": [
+          136,
+          324
+        ],
+        "polygon": "32,284 143,242 224,336 106,400"
+      },
+      "hotspot": [
+        69,
+        44
+      ],
+      "camera": {
+        "view": "From the dressing threshold toward bath and stone vanity, courtyard light on left.",
+        "lens": 24,
+        "eye": 1.53,
+        "focus": 52
+      }
+    },
+    "balcony": {
+      "name": "Balcony",
+      "title": "The bay terrace",
+      "description": "Sheltered outdoor dining extends the living room towards Port Phillip Bay.",
+      "specs": {
+        "Area": "34 m²",
+        "Aspect": "South",
+        "Floor": "Stone"
+      },
+      "links": [
+        "living",
+        "bedroom",
+        "model"
+      ],
+      "region": {
+        "point": [
+          709,
+          465
+        ],
+        "polygon": "478,523 837,339 910,427 668,576 613,514 530,583"
+      },
+      "hotspot": [
+        46,
+        46
+      ],
+      "camera": {
+        "view": "From the suite opening facing east along planters and balustrade, living doors left.",
+        "lens": 24,
+        "eye": 1.53,
+        "focus": 47
+      }
+    }
+  }
+}
