@@ -70,7 +70,7 @@ const $=id=>document.getElementById(id);
 const byId=id=>R.findIndex(r=>r.id===id);
 const K=40,X=x=>(x+.5)*K,Y=y=>(14.1-y)*K;
 const plan=$("plan"),shot=$("shot"),video=$("transition");
-let current=byId("living"),model=false,details=true,sequence=0,activePin=-1,timer=null;
+let current=byId("living"),model=false,shownModel=false,details=true,sequence=0,activePin=-1,timer=null;
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 function asset(r,asModel=false){return ROOT+(asModel&&!r.no3d?"img3d/":"img/")+r.img+".jpg"}
 function status(s){$("status").textContent=s}
@@ -95,10 +95,10 @@ function loadView(i,updateHash=true,allowClip=true){
  if(!Number.isInteger(i)||i<0||i>=R.length)return;
  const before=R[current],r=R[i],token=++sequence;
  stopClip();$("imageError").hidden=true;$("pins").hidden=true;hidePin();shot.classList.add("fade");status("Loading "+r.name+"…");
- const url=asset(r,model),im=new Image();
- const commit=()=>{if(token!==sequence)return;current=i;shot.src=url;shot.alt=r.name+(model&&!r.no3d?" static model render":" concept visualisation");shot.classList.remove("fade");ui();if(updateHash)history.replaceState(null,"","#room-"+r.id);status(r.name+" selected. Select another room to continue.");};
+ const requestedModel=model,url=asset(r,requestedModel),im=new Image();
+ const commit=()=>{if(token!==sequence)return;current=i;model=requestedModel;shownModel=requestedModel;shot.src=url;shot.alt=r.name+(model&&!r.no3d?" static model render":" concept visualisation");shot.classList.remove("fade");ui();if(updateHash)history.replaceState(null,"","#room-"+r.id);status(r.name+" selected. Select another room to continue.");};
  im.onload=()=>{if(token!==sequence)return;const clip=allowClip&&!model&&!reduced.matches&&clips[before.id+":"+r.id];if(!clip){commit();return;}video.src=clip;video.hidden=false;let finished=false;const finish=()=>{if(finished||token!==sequence)return;finished=true;stopClip();commit()};video.onended=video.onerror=finish;timer=setTimeout(finish,15000);video.play().catch(finish);};
- im.onerror=()=>{if(token!==sequence)return;shot.classList.remove("fade");$("imageError").hidden=false;ui();$("retry").onclick=()=>loadView(i,updateHash,allowClip);status("Could not load "+r.name+". The previous view is retained.")};
+ im.onerror=()=>{if(token!==sequence)return;model=shownModel;shot.classList.remove("fade");$("imageError").hidden=false;ui();$("retry").onclick=()=>{model=requestedModel;loadView(i,updateHash,allowClip)};status("Could not load "+r.name+". The previous view is retained.")};
  im.src=url;
 }
 function select(i){if(i===current&&shot.src.endsWith(asset(R[current],model))&&$("imageError").hidden&&!shot.classList.contains("fade"))return;loadView(i,true,true)}
@@ -113,5 +113,5 @@ $("share").onclick=async()=>{const url=new URL(location.href);url.hash="room-"+R
 $("filmVideo").addEventListener("error",()=>{$("filmStatus").textContent="The film could not load. Try opening it separately."},true);
 let touch=null;$("stage").addEventListener("touchstart",e=>{if(e.target.closest("button"))return;touch=[e.changedTouches[0].clientX,e.changedTouches[0].clientY]},{passive:true});$("stage").addEventListener("touchend",e=>{if(!touch)return;const x=e.changedTouches[0].clientX-touch[0],y=e.changedTouches[0].clientY-touch[1];touch=null;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.5)select((current+(x<0?1:R.length-1))%R.length)},{passive:true});
 function route(){const id=location.hash.slice(1);if(id.startsWith("room-")){const i=byId(id.slice(5));if(i>=0){loadView(i,false,false);$("experience").scrollIntoView({block:"start",behavior:"auto"})}}}
-ui();route();window.addEventListener("hashchange",route);
+ui();if(location.hash.startsWith("#room-")&&byId(location.hash.slice(6))>=0)route();else loadView(current,false,false);window.addEventListener("hashchange",route);
 </script></body></html>
