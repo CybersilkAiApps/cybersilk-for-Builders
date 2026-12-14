@@ -10,8 +10,14 @@ import bedroom from '../../tour/12-banksia-ave/img/bedroom.jpg'
 import bathroom from '../../tour/12-banksia-ave/img/vanity.jpg'
 import balcony from '../../tour/12-banksia-ave/img/deck.jpg'
 
-export const review: Record<string, {src:string, mobile?:string}> = {
-  exterior: {src: exterior, mobile: small}, model: {src:model}, living:{src:living},
-  dining:{src:dining}, kitchen:{src:kitchen}, hall:{src:hall}, bedroom:{src:bedroom},
-  bathroom:{src:bathroom}, balcony:{src:balcony}
+export const review: Record<string, { src: string; mobile?: string }> = {
+  exterior: { src: exterior, mobile: small },
+  model: { src: model },
+  living: { src: living },
+  dining: { src: dining },
+  kitchen: { src: kitchen },
+  hall: { src: hall },
+  bedroom: { src: bedroom },
+  bathroom: { src: bathroom },
+  balcony: { src: balcony },
 }

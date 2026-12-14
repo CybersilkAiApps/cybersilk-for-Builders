@@ -1,0 +1,600 @@
+{
+  "project": "aster-1801",
+  "stage": "Preproduction only",
+  "quoteDate": "2026-12-15 Australia/Melbourne",
+  "still": {
+    "model": "gpt_image_2_6",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "quality": "high",
+    "count": 1
+  },
+  "video": {
+    "model": "seedance_2_5",
+    "mode": "omni_reference",
+    "aspect_ratio": "16:9",
+    "duration": 4,
+    "generate_audio": false,
+    "count": 1,
+    "resolution": "720p"
+  },
+  "estimatedCredits": {
+    "still2k": 2,
+    "film480": 12,
+    "film720": 28,
+    "film1080": 64
+  },
+  "frames": [
+    {
+      "id": "model",
+      "role": "stop",
+      "references": [],
+      "output": "model.webp",
+      "prompt": "Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Entire roofless furnished apartment seen as a crafted architectural maquette suspended on a seamless pale warm-grey studio field, high oblique view, parallel walls, soft contact shadow, no vignette. Leave 6% clear all around. Show cream L sofa facing a bookmatched stone fireplace, two armchairs, oval walnut table and eight chairs, four stools at a 3.2 m waterfall island, linen king bed, double vanity, freestanding bath, olive and recessed terrace dining. Reveal every doorway and all seven navigation targets. No labels or compass. Roof off, facing north from the south-east, 46° depression. No lens distortion. 55 mm equivalent.  Treat every supplied approved reference as a geometry and material constraint. Never mirror the layout."
+    },
+    {
+      "id": "living",
+      "role": "stop",
+      "references": [
+        "model"
+      ],
+      "output": "living.webp",
+      "prompt": "Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Frame the ivory L sofa in the lower third, stone hearth at right, paired saddle chairs on an oatmeal rug and a low square travertine table. Keep the walnut dining table visible to the left. South glazing reveals the olive and water. Preserve the breathing space above the card area at lower left. From the glass corner facing northeast to the fireplace, dining on the left. 24 mm equivalent. Eye 1.53 m. Treat every supplied approved reference as a geometry and material constraint. Never mirror the layout."
+    },
+    {
+      "id": "dining",
+      "role": "stop",
+      "references": [
+        "model",
+        "living"
+      ],
+      "output": "dining.webp",
+      "prompt": "Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Hero the exact eight-seat oval walnut table under a suspended bronze line pendant. One matte ivory vase with olive stems. Keep the glazing and olive to the south, island and four tan counter stools to the north. Show the same cabinetry reveal as the living-room view. From the lounge looking west across the oval table to the island. 24 mm equivalent. Eye 1.53 m. Treat every supplied approved reference as a geometry and material constraint. Never mirror the layout."
+    },
+    {
+      "id": "kitchen",
+      "role": "stop",
+      "references": [
+        "model",
+        "dining"
+      ],
+      "output": "kitchen.webp",
+      "prompt": "Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. A 3.2 m honed cream waterfall island with four cognac stools, dark bronze tap, concealed flush walnut pantry wall, uninterrupted planks, gap into hall on camera right. Keep the table edge in the foreground. Do not introduce a second kitchen or island. From the table facing north toward island stools, full cabinetry and passage on right. 24 mm equivalent. Eye 1.53 m. Treat every supplied approved reference as a geometry and material constraint. Never mirror the layout."
+    },
+    {
+      "id": "hall",
+      "role": "stop",
+      "references": [
+        "model",
+        "kitchen"
+      ],
+      "output": "hall.webp",
+      "prompt": "Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Axial view along the 1.5 m wide corridor. Low walnut console and single rust-coloured abstract work on the right, soft recessed wall wash. A flush open portal to the main bedroom at the far end, glimpse of linen headboard beyond. Avoid a mirror at the end. At the end of the kitchen looking west down the oak passage to the suite door. 24 mm equivalent. Eye 1.53 m. Treat every supplied approved reference as a geometry and material constraint. Never mirror the layout."
+    },
+    {
+      "id": "bedroom",
+      "role": "stop",
+      "references": [
+        "model",
+        "hall"
+      ],
+      "output": "bedroom.webp",
+      "prompt": "Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Low king bed with oatmeal upholstered headboard, two walnut shelves and two frosted globe lamps. Matte ivory linen, one rust throw. Full-height bay-side curtains and open bronze terrace slider on left. Dressing passage on right leads only to the en suite. Inside the suite facing west toward bed, terrace left and en suite right. 24 mm equivalent. Eye 1.53 m. Treat every supplied approved reference as a geometry and material constraint. Never mirror the layout."
+    },
+    {
+      "id": "bathroom",
+      "role": "stop",
+      "references": [
+        "model",
+        "bedroom"
+      ],
+      "output": "bathroom.webp",
+      "prompt": "Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Warm vein-cut travertine floor and walls, double basin oak vanity with a single backlit rectangular mirror, one oval freestanding bath to the left, satin bronze spout. No ocean-facing door here. Keep an unobstructed entrance through the dressing portal. From the dressing threshold toward bath and stone vanity, courtyard light on left. 24 mm equivalent. Eye 1.53 m. Treat every supplied approved reference as a geometry and material constraint. Never mirror the layout."
+    },
+    {
+      "id": "balcony",
+      "role": "stop",
+      "references": [
+        "model",
+        "living",
+        "bedroom"
+      ],
+      "output": "balcony.webp",
+      "prompt": "Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. A protected stone terrace outside the two open sliders. One potted olive at the curved southeast parapet, low ivory chairs and the same walnut outdoor dining set. Look along the bronze frames and uninterrupted clear glass balustrade to the bay. Never show a garden at ground level. From the suite opening facing east along planters and balustrade, living doors left. 24 mm equivalent. Eye 1.53 m. Treat every supplied approved reference as a geometry and material constraint. Never mirror the layout."
+    },
+    {
+      "id": "exterior",
+      "role": "stop",
+      "references": [
+        "model",
+        "balcony"
+      ],
+      "output": "exterior.webp",
+      "prompt": "Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Entire slender 18-storey residential tower, roof visible, signature rounded southeast edge and warm recessed top-floor living bay. Compose at 64% of frame width with a readable silhouette, quiet dark water and sky on left third for live type. Level 18 is the penthouse. No number painted on the glass. Dusk offshore looking north across the bay to the tower, hero offset right. 40 mm equivalent.  Treat every supplied approved reference as a geometry and material constraint. Never mirror the layout."
+    },
+    {
+      "id": "approach",
+      "role": "splice",
+      "references": [
+        "exterior",
+        "living",
+        "balcony"
+      ],
+      "output": "approach.webp",
+      "prompt": "Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Close view from three metres off the level 18 terrace, glass guard bottom third, open living slider and ivory L sofa precisely centred. Match the final tower bay and interior reference, olive on camera right. Leave the camera path through the opening clear. Straight-on, 32 mm lens.  Treat every supplied approved reference as a geometry and material constraint. Never mirror the layout."
+    },
+    {
+      "id": "exterior-day",
+      "role": "optional",
+      "references": [
+        "exterior",
+        "model",
+        "balcony"
+      ],
+      "output": "exterior-day.webp",
+      "prompt": "Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots. Alternative only. Soft midday with light cloud and neutral daylight. Preserve all object placements, lens and framing of the approved evening original. Entire slender 18-storey residential tower, roof visible, signature rounded southeast edge and warm recessed top-floor living bay. Compose at 64% of frame width with a readable silhouette, quiet dark water and sky on left third for live type. Level 18 is the penthouse. No number painted on the glass. Dusk offshore looking north across the bay to the tower, hero offset right. 40 mm equivalent.  Treat every supplied approved reference as a geometry and material constraint. Never mirror the layout."
+    },
+    {
+      "id": "living-day",
+      "role": "optional",
+      "references": [
+        "living",
+        "model"
+      ],
+      "output": "living-day.webp",
+      "prompt": "Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots. Alternative only. Soft midday with light cloud and neutral daylight. Preserve all object placements, lens and framing of the approved evening original. Frame the ivory L sofa in the lower third, stone hearth at right, paired saddle chairs on an oatmeal rug and a low square travertine table. Keep the walnut dining table visible to the left. South glazing reveals the olive and water. Preserve the breathing space above the card area at lower left. From the glass corner facing northeast to the fireplace, dining on the left. 24 mm equivalent. Eye 1.53 m. Treat every supplied approved reference as a geometry and material constraint. Never mirror the layout."
+    },
+    {
+      "id": "balcony-day",
+      "role": "optional",
+      "references": [
+        "balcony",
+        "model",
+        "living",
+        "bedroom"
+      ],
+      "output": "balcony-day.webp",
+      "prompt": "Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots. Alternative only. Soft midday with light cloud and neutral daylight. Preserve all object placements, lens and framing of the approved evening original. A protected stone terrace outside the two open sliders. One potted olive at the curved southeast parapet, low ivory chairs and the same walnut outdoor dining set. Look along the bronze frames and uninterrupted clear glass balustrade to the bay. Never show a garden at ground level. From the suite opening facing east along planters and balustrade, living doors left. 24 mm equivalent. Eye 1.53 m. Treat every supplied approved reference as a geometry and material constraint. Never mirror the layout."
+    }
+  ],
+  "shots": [
+    {
+      "id": "exterior-loop",
+      "key": "generate",
+      "start": "exterior",
+      "end": "exterior",
+      "references": [
+        "model",
+        "balcony"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 4,
+      "output": "exterior-loop.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied exterior.webp and finish exactly at exterior.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Hold the level-18 penthouse steady within its centre-right framing. A nearly imperceptible lateral camera drift eases home. Reflected lights ripple gently in the bay. Perfect loop with no directional jump. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "exterior--approach",
+      "key": "generate",
+      "start": "exterior",
+      "end": "approach",
+      "references": [
+        "model",
+        "balcony"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 1.4,
+      "output": "exterior--approach.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied exterior.webp and finish exactly at approach.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Drive offshore toward the warm level-18 opening, a restrained rise following the bronze fins, then settle parallel to the glass beyond the guard. Keep the same tower silhouette and do not enter a different floor. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "approach--exterior",
+      "key": "reverse-first",
+      "start": "approach",
+      "end": "exterior",
+      "references": [
+        "model",
+        "balcony"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 1.6,
+      "output": "approach--exterior.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied approach.webp and finish exactly at exterior.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Ease back out over the water from the open penthouse terrace, restoring the precise 18-storey silhouette and quiet left sky of the title frame. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "approach--model",
+      "key": "generate",
+      "start": "approach",
+      "end": "model",
+      "references": [
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 1.45,
+      "output": "approach--model.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied approach.webp and finish exactly at model.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Cross the open living slider, pass the olive without clipping it, then crane up and out as the roof and near façade separate cleanly to reveal the furnished model on the studio field. Preserve the bed and island positions. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "model--approach",
+      "key": "reverse-first",
+      "start": "model",
+      "end": "approach",
+      "references": [
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 1.45,
+      "output": "model--approach.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied model.webp and finish exactly at approach.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Descend from the model to the south living edge as the roof, window frame and harbour context return. Ease backwards through the open slider to the balcony approach frame. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "model--living",
+      "key": "generate",
+      "start": "model",
+      "end": "living",
+      "references": [],
+      "generateSeconds": 4,
+      "targetSeconds": 2.05,
+      "output": "model--living.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied model.webp and finish exactly at living.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Select the lounge rug between the two chairs and the L sofa. Rotate no more than a quarter turn in plan as the lens descends into that exact space. Reintroduce ceiling and context outside the camera path, level at 1.53 m and settle on the limestone hearth on the right and the dining table on the left. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "living--model",
+      "key": "reverse-first",
+      "start": "living",
+      "end": "model",
+      "references": [],
+      "generateSeconds": 4,
+      "targetSeconds": 2.2,
+      "output": "living--model.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied living.webp and finish exactly at model.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Begin with the limestone hearth on the right and the dining table on the left. Move backwards to the lounge rug between the two chairs and the L sofa. Lift smoothly as the roof retracts, keep near furniture fixed, then orbit out to the exact furnished overview. Do not fly through an adjoining wall. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "model--dining",
+      "key": "generate",
+      "start": "model",
+      "end": "dining",
+      "references": [
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 2.05,
+      "output": "model--dining.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied model.webp and finish exactly at dining.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Select the free side of the oval table, clear of the pendant. Rotate no more than a quarter turn in plan as the lens descends into that exact space. Reintroduce ceiling and context outside the camera path, level at 1.53 m and settle on the vase and eight chairs, with the island visible beyond. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "dining--model",
+      "key": "reverse-first",
+      "start": "dining",
+      "end": "model",
+      "references": [
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 2.2,
+      "output": "dining--model.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied dining.webp and finish exactly at model.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Begin with the vase and eight chairs, with the island visible beyond. Move backwards to the free side of the oval table, clear of the pendant. Lift smoothly as the roof retracts, keep near furniture fixed, then orbit out to the exact furnished overview. Do not fly through an adjoining wall. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "model--kitchen",
+      "key": "generate",
+      "start": "model",
+      "end": "kitchen",
+      "references": [
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 2.05,
+      "output": "model--kitchen.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied model.webp and finish exactly at kitchen.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Select the passage in front of the island, on the stool side. Rotate no more than a quarter turn in plan as the lens descends into that exact space. Reintroduce ceiling and context outside the camera path, level at 1.53 m and settle on the stone waterfall edge, four stools and hall opening to the right. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "kitchen--model",
+      "key": "reverse-first",
+      "start": "kitchen",
+      "end": "model",
+      "references": [
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 2.2,
+      "output": "kitchen--model.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied kitchen.webp and finish exactly at model.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Begin with the stone waterfall edge, four stools and hall opening to the right. Move backwards to the passage in front of the island, on the stool side. Lift smoothly as the roof retracts, keep near furniture fixed, then orbit out to the exact furnished overview. Do not fly through an adjoining wall. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "model--hall",
+      "key": "generate",
+      "start": "model",
+      "end": "hall",
+      "references": [
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 2.05,
+      "output": "model--hall.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied model.webp and finish exactly at hall.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Select the clear end of the gallery nearest the kitchen. Rotate no more than a quarter turn in plan as the lens descends into that exact space. Reintroduce ceiling and context outside the camera path, level at 1.53 m and settle on the lit abstract work and open bedroom door. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "hall--model",
+      "key": "reverse-first",
+      "start": "hall",
+      "end": "model",
+      "references": [
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 2.2,
+      "output": "hall--model.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied hall.webp and finish exactly at model.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Begin with the lit abstract work and open bedroom door. Move backwards to the clear end of the gallery nearest the kitchen. Lift smoothly as the roof retracts, keep near furniture fixed, then orbit out to the exact furnished overview. Do not fly through an adjoining wall. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "model--bedroom",
+      "key": "generate",
+      "start": "model",
+      "end": "bedroom",
+      "references": [
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 2.05,
+      "output": "model--bedroom.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied model.webp and finish exactly at bedroom.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Select the foot of the main bed, clear of both bedside lights. Rotate no more than a quarter turn in plan as the lens descends into that exact space. Reintroduce ceiling and context outside the camera path, level at 1.53 m and settle on the headboard between two globe lamps, south balcony left. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "bedroom--model",
+      "key": "reverse-first",
+      "start": "bedroom",
+      "end": "model",
+      "references": [
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 2.2,
+      "output": "bedroom--model.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied bedroom.webp and finish exactly at model.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Begin with the headboard between two globe lamps, south balcony left. Move backwards to the foot of the main bed, clear of both bedside lights. Lift smoothly as the roof retracts, keep near furniture fixed, then orbit out to the exact furnished overview. Do not fly through an adjoining wall. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "model--bathroom",
+      "key": "generate",
+      "start": "model",
+      "end": "bathroom",
+      "references": [
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 2.05,
+      "output": "model--bathroom.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied model.webp and finish exactly at bathroom.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Select the dressing threshold just inside the en suite. Rotate no more than a quarter turn in plan as the lens descends into that exact space. Reintroduce ceiling and context outside the camera path, level at 1.53 m and settle on the backlit double vanity and tub on the left. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "bathroom--model",
+      "key": "reverse-first",
+      "start": "bathroom",
+      "end": "model",
+      "references": [
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 2.2,
+      "output": "bathroom--model.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied bathroom.webp and finish exactly at model.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Begin with the backlit double vanity and tub on the left. Move backwards to the dressing threshold just inside the en suite. Lift smoothly as the roof retracts, keep near furniture fixed, then orbit out to the exact furnished overview. Do not fly through an adjoining wall. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "model--balcony",
+      "key": "generate",
+      "start": "model",
+      "end": "balcony",
+      "references": [
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 2.05,
+      "output": "model--balcony.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied model.webp and finish exactly at balcony.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Select the clear strip of stone outside the bedroom slider. Rotate no more than a quarter turn in plan as the lens descends into that exact space. Reintroduce ceiling and context outside the camera path, level at 1.53 m and settle on the olive, dining set and south guard, maintaining the horizon. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "balcony--model",
+      "key": "reverse-first",
+      "start": "balcony",
+      "end": "model",
+      "references": [
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 2.2,
+      "output": "balcony--model.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied balcony.webp and finish exactly at model.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Begin with the olive, dining set and south guard, maintaining the horizon. Move backwards to the clear strip of stone outside the bedroom slider. Lift smoothly as the roof retracts, keep near furniture fixed, then orbit out to the exact furnished overview. Do not fly through an adjoining wall. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "living--dining",
+      "key": "generate",
+      "start": "living",
+      "end": "dining",
+      "references": [
+        "model"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 1.55,
+      "output": "living--dining.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied living.webp and finish exactly at dining.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Truck west across the seating edge, panning with the window mullions. Let the oval table enter from the left and finish beside the vase. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "dining--living",
+      "key": "reverse-first",
+      "start": "dining",
+      "end": "living",
+      "references": [
+        "model"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 1.55,
+      "output": "dining--living.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied dining.webp and finish exactly at living.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Arc from the vase along the glass, east toward the cream sectional, keeping the hearth stationary on the far wall. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "dining--kitchen",
+      "key": "generate",
+      "start": "dining",
+      "end": "kitchen",
+      "references": [
+        "model",
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 1.25,
+      "output": "dining--kitchen.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied dining.webp and finish exactly at kitchen.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Pivot north past the end chair and push to the island. Keep the pendant above the sight line. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "kitchen--dining",
+      "key": "reverse-first",
+      "start": "kitchen",
+      "end": "dining",
+      "references": [
+        "model",
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 1.25,
+      "output": "kitchen--dining.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied kitchen.webp and finish exactly at dining.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Back away from the island, turn west at the table edge. Land with the vase just off centre and all chairs unchanged. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "kitchen--hall",
+      "key": "generate",
+      "start": "kitchen",
+      "end": "hall",
+      "references": [
+        "model",
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 1.9,
+      "output": "kitchen--hall.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied kitchen.webp and finish exactly at hall.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Glide right around the island corner and pass the pantry reveal. Let the walnut jamb briefly occlude the side, turning west to the lit gallery. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "hall--kitchen",
+      "key": "reverse-first",
+      "start": "hall",
+      "end": "kitchen",
+      "references": [
+        "model",
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 1.9,
+      "output": "hall--kitchen.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied hall.webp and finish exactly at kitchen.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Return along the corridor, pivot around the pantry jamb into the kitchen and coast back to face the four stools. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "hall--bedroom",
+      "key": "generate",
+      "start": "hall",
+      "end": "bedroom",
+      "references": [
+        "model",
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 2.15,
+      "output": "hall--bedroom.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied hall.webp and finish exactly at bedroom.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Follow the console to the open suite doorway, pass the timber jamb and drift to the foot of the bed, balcony on the left. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "bedroom--hall",
+      "key": "reverse-first",
+      "start": "bedroom",
+      "end": "hall",
+      "references": [
+        "model",
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 2.15,
+      "output": "bedroom--hall.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied bedroom.webp and finish exactly at hall.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Back through the actual suite doorway, track along the gallery and restore the axial view of the console and bedroom door. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "bedroom--bathroom",
+      "key": "generate",
+      "start": "bedroom",
+      "end": "bathroom",
+      "references": [
+        "model",
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 1.8,
+      "output": "bedroom--bathroom.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied bedroom.webp and finish exactly at bathroom.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Turn right along the foot of the bed, track through the dressing portal, reveal the tub and settle facing the illuminated vanity. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "bathroom--bedroom",
+      "key": "reverse-first",
+      "start": "bathroom",
+      "end": "bedroom",
+      "references": [
+        "model",
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 1.8,
+      "output": "bathroom--bedroom.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied bathroom.webp and finish exactly at bedroom.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Retreat from the vanity through the dressing opening, turn at the bedside lamp, then settle at the foot of the bed. No wall crossing. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "bedroom--balcony",
+      "key": "generate",
+      "start": "bedroom",
+      "end": "balcony",
+      "references": [
+        "model",
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 1.95,
+      "output": "bedroom--balcony.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied bedroom.webp and finish exactly at balcony.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Pivot left and move through the open south slider to the stone terrace. Turn east along the glass guard, with water at the right. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "balcony--bedroom",
+      "key": "reverse-first",
+      "start": "balcony",
+      "end": "bedroom",
+      "references": [
+        "model",
+        "living"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 1.95,
+      "output": "balcony--bedroom.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied balcony.webp and finish exactly at bedroom.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Travel west along the terrace to the open bedroom slider. Turn inside past the sheer curtain and settle on the headboard. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "balcony--living",
+      "key": "generate",
+      "start": "balcony",
+      "end": "living",
+      "references": [
+        "model"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 2.1,
+      "output": "balcony--living.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied balcony.webp and finish exactly at living.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Follow the stone terrace east past the dining chairs, turn left through the open living slider and stabilise above the rug facing the fireplace. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    },
+    {
+      "id": "living--balcony",
+      "key": "reverse-first",
+      "start": "living",
+      "end": "balcony",
+      "references": [
+        "model"
+      ],
+      "generateSeconds": 4,
+      "targetSeconds": 2.1,
+      "output": "living--balcony.mp4",
+      "prompt": "One continuous stabilised architectural camera take. Start exactly at supplied living.webp and finish exactly at balcony.webp. Keep endpoints steady and use smooth acceleration and braking, no editorial cuts, dissolve, lens pumping, wall collisions, furniture interpolation, texture crawling or exposure steps. Keep openings fixed. Only the specified cutaway reveal may remove roof or façade. No people, text, logos, sound or graphics. Back away through the living slider without crossing the guard, retreat to the bedroom opening and turn east to frame the olive and bay. Late blue hour. Soft apricot afterglow in the west, muted slate-blue bay, warm 2700 K lamps. Lock white balance, sun direction and the outside view. Aster 18.01, fictional coastal penthouse at Port Melbourne, Australia. Original architectural photography, full-bleed 16:9, natural highlight roll-off, clean level verticals, fine believable material grain, restrained contrast. No people, lettering, graphics, interface, watermarks or logos. Lock the southern bay elevation, champagne-bronze mullions on 1.5 m centres, deep curved travertine slab, slender bronze fins, one potted olive and glass balustrade. Low distant shore on a level horizon, open bay south, no invented nearby towers. One 180 m² interior plus a 34 m² southern terrace. Living southeast, dining immediately west, kitchen north of table with a passage on its east. Passage turns west to southwest primary bedroom. Its dressing area leads north to the en suite. Living and suite have separate terrace sliders. Two secondary bedrooms and a shared bathroom stay on the north side. Keep 3.1 m ceilings, 2.8 m hall soffit, smoked white oak plank in dry rooms, cream plaster, dark walnut joinery, pale vein-cut stone, honed stone wet areas, blackened bronze hardware, no changes of finish across shots."
+    }
+  ]
+}
