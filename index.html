@@ -202,8 +202,8 @@ h1 span,.hero h1 span{color:#d6a756;font-style:italic}
 <div class="shell"><small>Interactive property demo · Concept</small>
 <h2 id="aurel-title">Aurel<br><em>Ocean Residences</em></h2>
 <p>Choose a level, explore a furnished apartment and step inside each room in 360°.</p>
-<div class="cta-row"><a class="button" href="/aurel/">Explore Aurel <span aria-hidden="true">↗</span></a>
-<a class="button down" href="#sh-track">See how a plan becomes a home <span aria-hidden="true">↓</span></a></div>
+<div class="cta-row"><a class="button" href="/aurel/">Explore demo <span aria-hidden="true">↗</span></a>
+<a class="button down" href="#sh-track" data-film>See how a plan becomes a home <span aria-hidden="true">▶</span></a></div>
 <p class="pitch">We turn your floor plans into interactive buyer experiences like this, before you build.</p></div>
 </section>
 <div class="sh-track" id="sh-track"><div class="sh-stage" id="sh-stage">
@@ -446,5 +446,28 @@ btns.forEach((b,i)=>b.addEventListener('click',()=>{const top=track.getBoundingC
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',size);
 IMG.forEach(i=>i.addEventListener('load',kick));size();kick();
 })();
-</script></body>
+</script><dialog id="plan-film" aria-label="From floor plan to finished home">
+<button type="button" class="film-close" aria-label="Close video">×</button>
+<video playsinline muted controls preload="none" poster="/assets/hero/plan.webp" src="/assets/hero/plan-to-home.mp4"></video>
+</dialog>
+<style>
+#plan-film{width:min(1200px,94vw);max-width:none;height:fit-content;min-height:0;max-height:none;margin:auto;inset:0;padding:0;display:none;border:0;background:#000;border-radius:14px;overflow:hidden}
+#plan-film[open]{display:block}
+#plan-film::backdrop{background:#080705e6}
+#plan-film video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+#plan-film .film-close{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:24px;cursor:pointer}
+</style>
+<script>
+(function(){
+ var d=document.getElementById('plan-film'),v=d.querySelector('video')
+ document.querySelectorAll('[data-film]').forEach(function(a){a.addEventListener('click',function(e){
+  if(typeof d.showModal!=='function')return
+  e.preventDefault();d.showModal();v.currentTime=0;v.play().catch(function(){})
+ })})
+ d.querySelector('.film-close').onclick=function(){d.close()}
+ d.addEventListener('click',function(e){if(e.target===d)d.close()})
+ d.addEventListener('close',function(){v.pause()})
+})()
+</script>
+</body>
 </html>
