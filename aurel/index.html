@@ -10,6 +10,9 @@ button:hover,button.sel,.cta{background:var(--gold);color:#211910;border-color:v
 :focus-visible{outline:3px solid white;outline-offset:2px}
 .brand{font:25px Georgia;letter-spacing:.26em;text-align:left;background:none;border:0;padding:0;border-radius:0}
 .brand:hover{background:none;color:var(--gold)}
+.hgroup{display:flex;align-items:center;gap:7px}.exit{display:inline-block;line-height:36px;min-height:38px;padding:0 15px;border:1px solid var(--border);border-radius:32px;background:#17140f9c;color:inherit;text-decoration:none;white-space:nowrap}.exit:hover{background:var(--gold);color:#211910;border-color:var(--gold)}
+header .exit span,#pano header .exit span{margin:0;font-size:inherit}header .brand{flex-shrink:0}
+@media(max-width:600px){.exit .long{display:none}.exit{padding:0 12px;min-height:36px;line-height:34px;font-size:13px}#pano header{gap:6px}#pano header .brand{font-size:17px;letter-spacing:.18em}#pano header .brand small{display:none}#pano header button,#pano header .ask{white-space:nowrap;padding:0 11px;min-height:36px;font-size:13px}}
 small,label,.note,.pin{font:10px Arial;letter-spacing:.16em;text-transform:uppercase}
 small{display:block;font-size:8px;letter-spacing:.32em;color:var(--gold);margin-top:4px}
 label{display:block;color:var(--gold);margin-bottom:14px}
@@ -4164,7 +4167,7 @@ function closeAround(){
 function around(){
  if(active||!viewer.hidden)return
  viewer.hidden=false;main.inert=true
- viewer.innerHTML='<div id="horizon" data-hover="on"></div><header><b class="brand">AUREL<small>Ocean residences</small></b><a class="demo" href="../?service=sales#inquire" target="_top">Book a <span class="desktop">private </span>demo ↗</a><button id="leave">Back to building</button></header><footer><p role="status"></p><nav><button data-c="orbit">Orbit</button><button data-c="photo">Overhead</button><button data-c="hover">Auto</button><button data-c="front">Front</button><button data-c="roof">Rear</button><button data-c="sea">Coast</button><button data-c="minus" aria-label="Zoom out">−</button><button data-c="plus" aria-label="Zoom in">+</button></nav></footer>'
+ viewer.innerHTML='<div id="horizon" data-hover="on"></div><header><b class="brand">AUREL<small>Ocean residences</small></b><a class="demo" href="../?service=sales#inquire" target="_top">Book a <span class="desktop">private </span>demo ↗</a><button id="leave">Back to building</button><a class="exit" href="../" target="_top">Exit<span class="long"> demo</span></a></header><footer><p role="status"></p><nav><button data-c="orbit">Orbit</button><button data-c="photo">Overhead</button><button data-c="hover">Auto</button><button data-c="front">Front</button><button data-c="roof">Rear</button><button data-c="sea">Coast</button><button data-c="minus" aria-label="Zoom out">−</button><button data-c="plus" aria-label="Zoom in">+</button></nav></footer>'
  const host=viewer.querySelector('#horizon'),status=viewer.querySelector('p'),leave=viewer.querySelector('#leave')
  leave.onclick=closeAround;leave.focus()
  const touch=matchMedia('(pointer: coarse)').matches
@@ -4293,7 +4296,7 @@ function cutaway(){
  return '<svg viewBox="'+box+'" overflow="hidden">'+img+'<g transform="'+(mirrored?mirror:'')+'">'+points+'</g></svg>'+sections.map(([,p,s],i)=>'<span class="pin" data-pin="'+i+'" style="left:'+(mirrored?100-p[0]:p[0])+'%;top:'+p[1]+'%">'+s+'</span>').join('')
 }
 
-const head=id=>'<header>'+btn('exterior','AUREL<small>Ocean Residences</small>','brand')+'<nav class="desktop">'+btn('exterior','Building')+btn('floor','Level '+num(level))+(id==='exterior'||id==='floor'?'':btn('residence','Residence '+apartment()))+'</nav><button id="about">For developers</button></header><div class="note">CyberSilk · Fictional development</div>'+(id==='exterior'?'':'<div class="path">'+btn('exterior','Building')+btn('floor','L'+level,id==='floor'?'sel':'')+(id==='floor'?'':btn('residence',apartment(),id==='residence'?'sel':'')+(ids.includes(id)?'<button class="sel" disabled>'+rooms[selected][1]+'</button>':''))+'</div>')
+const head=id=>'<header>'+btn('exterior','AUREL<small>Ocean Residences</small>','brand')+'<nav class="desktop">'+btn('exterior','Building')+btn('floor','Level '+num(level))+(id==='exterior'||id==='floor'?'':btn('residence','Residence '+apartment()))+'</nav><span class="hgroup"><button id="about">For developers</button><a class="exit" href="../" target="_top">Exit<span class="long"> demo</span></a></span></header><div class="note">CyberSilk · Fictional development</div>'+(id==='exterior'?'':'<div class="path">'+btn('exterior','Building')+btn('floor','L'+level,id==='floor'?'sel':'')+(id==='floor'?'':btn('residence',apartment(),id==='residence'?'sel':'')+(ids.includes(id)?'<button class="sel" disabled>'+rooms[selected][1]+'</button>':''))+'</div>')
 function poly(points,i,name){return '<polygon role="button" tabindex="0" aria-label="'+name+'" data-n="'+i+'" points="'+points+'"/>'}
 function bind(show,open){
  for(const el of main.querySelectorAll('polygon[data-n]')){
@@ -4529,7 +4532,7 @@ function createTour(){
  root.innerHTML=`<canvas tabindex="0" aria-label="Drag to look around. Arrow keys rotate. Plus and minus zoom. Home resets the view. Escape returns to the finished room."></canvas>
  <div class="shade"></div>
  <header><button class="brand" data-act="building">AUREL<small>Ocean Residences</small></button>
- <button data-act="ask" class="ask">Enquire</button><button data-act="still">Room still <span aria-hidden="true">×</span></button></header>
+ <button data-act="ask" class="ask">Enquire</button><button data-act="still">Room still <span aria-hidden="true">×</span></button><a class="exit" href="../" target="_top">Exit<span class="long"> demo</span></a></header>
  <div class="caption"><label></label><h1></h1><span></span><button data-act="finish"></button></div>
  <div class="lens"><button data-act="plus" aria-label="Zoom in">+</button><button data-act="centre" aria-label="Reset direction and zoom" title="Re-centre"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-opacity=".45"/><path fill="currentColor" d="M14 4L18 20L14 17L10 20Z"/></svg></button><button data-act="minus" aria-label="Zoom out">−</button></div>
  <div class="tourMessage" role="status"></div>
@@ -4562,7 +4565,7 @@ function createTour(){
  }
  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n))
  const clearHint=()=>{if(ready){clearTimeout(hint);status.textContent=''}}
- const extent=()=>Math.tan(Math.min(1.02,.664*Math.sqrt(Math.min(1.95,1.72*canvas.height/canvas.width))))/zoom
+ const extent=()=>Math.min(canvas.height/canvas.width,.9)/zoom
  function draw(){
   frame=0
   if(!ready||disposed)return
@@ -4651,7 +4654,7 @@ function createTour(){
    lens??=sphericalProjection(canvas)
    const small=quality==='lite'||lens.max<4096||quality==='hd'&&mobile
    const img=new Image()
-   img.src=source('pano/'+id+(realistic?(small?'-photo':quality==='4k'&&lens.max>=8192?'-photo-8k':'-photo-4k'):small?'-sm':'')+'.webp')
+   img.src=source('pano/'+id+(realistic?(small?'-photo':(quality==='4k'||!mobile&&quality!=='lite')&&lens.max>=8192?'-photo-8k':'-photo-4k'):small?'-sm':'')+'.webp')
    await img.decode()
    if(disposed||ticket!==seq)return
    if(img.width!==img.height*2)throw Error('Expected 2:1 sphere')
