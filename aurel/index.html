@@ -47,7 +47,7 @@ select,.wide{width:100%;margin:5px 0;background-color:#211d17}
 .bar{position:absolute;bottom:6vh;left:50%;transform:translateX(-50%);background:#100d0adc;border-radius:40px;padding:8px;max-width:95%;white-space:nowrap;border:1px solid var(--border)}
 .bar button,.bar select{font-size:12px;padding:0 13px;width:auto;margin:0}
 .inside aside{bottom:auto;pointer-events:none}
-#stage{z-index:9;background:#0b1c2d}video{width:100%;height:100%;object-fit:contain}#stage header{height:60px}#stage label{margin:0}
+#stage{z-index:9;background:#1a1917}video{width:100%;height:100%;object-fit:contain}#stage header{height:60px}#stage label{margin:0}
 #error:not(:empty){position:fixed;bottom:15%;left:5%;padding:12px;background:#231b10;z-index:12}
 .compare{position:absolute;inset:0;background:var(--image) center/cover no-repeat;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
 .compare img{width:100%;height:100%;object-fit:cover}
@@ -75,7 +75,7 @@ video[hidden]{display:none}
 .floorpic{background-size:contain}
 @media(max-height:550px) and (orientation:landscape){.bar .desktop,aside p,.tower aside h1,.path,.tower label{display:none}.tower .levels,.floor .levels{display:none}.compact{display:flex;align-items:center}.compact select{width:42%}.mapbox{top:50px}.map aside{padding-top:22px}.tower aside{top:auto;bottom:4px;width:340px}.model{width:calc(100dvh - 55px)}}
 @media(max-aspect-ratio:11/10){.floor aside,.map aside{padding-top:16px}.bar{gap:4px}.bar select{max-width:31vw}.map aside .row{padding:1px 0}.flag{display:none}.inside aside{pointer-events:none}.floorpic button{padding:0 7px}.inside .bar{max-width:99vw}}
-.map{background:radial-gradient(ellipse at 36% 46%,#10273c,#0b1c2d 57%,#081827)}
+.map{background:radial-gradient(ellipse at 36% 46%,#262420,#1a1917 57%,#121110)}
 .model image{mask-image:linear-gradient(90deg,transparent,#000 7% 93%,transparent),linear-gradient(transparent,#000 6% 94%,transparent);mask-composite:intersect}
 .floorpic{mask-image:linear-gradient(90deg,transparent,#000 4% 96%,transparent),linear-gradient(transparent,#000 4% 96%,transparent);mask-composite:intersect}
 header .desktop button{background:transparent;text-shadow:0 1px 4px #000;border:0}header .desktop button:hover{color:var(--gold)}
@@ -98,7 +98,7 @@ header .desktop button{background:transparent;text-shadow:0 1px 4px #000;border:
 .floorpic button{font-size:clamp(10px,1vw,14px)}
 #stage{opacity:0;background:transparent;pointer-events:none}
 #stage.visible{opacity:1;pointer-events:auto;transition:opacity .36s ease}
-#stage video{object-fit:cover;background:#0b1c2d}
+#stage video{object-fit:cover;background:#1a1917}
 #stage label:empty{display:none}
 #stage.leaving{pointer-events:none;opacity:0;transition:opacity .46s ease}
 #stage:not([hidden]) header{z-index:6}
@@ -133,11 +133,24 @@ main.transitioning .pin.on{box-shadow:0 0 0 5px #e7c18466}
 #surround button{pointer-events:auto;background:#161616db}
 #surround button.sel,#surround button:hover{background:var(--gold)}
 #horizon{touch-action:none;cursor:grab}
+#surround p{display:inline-block;margin:0 0 12px;padding:6px 14px;border-radius:16px;background:#0f0d0bb8;text-shadow:none;transition:opacity .6s}
+#surround p.quiet{opacity:0}#surround p:empty{display:none}
+#surround header{display:flex;align-items:center;gap:10px}#surround .demo{white-space:nowrap}#pano header .ask{margin-left:auto;margin-right:8px}#surround header .brand{margin-right:auto}
+#surround .demo,#pano .ask,#enquire .cta{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:22px;background:var(--gold);color:#211910;font-size:14px;text-decoration:none;border:0}
+.tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;margin:0;white-space:nowrap;font-size:12px;letter-spacing:.04em;color:#fff8ed;background:#15120fc4;border:1px solid #f1cb8666;border-radius:14px;padding:5px 11px;min-height:0;translate:-50% calc(-100% - 14px);transition:opacity .3s}
+.tag:before{content:"";position:absolute;left:50%;top:100%;width:1px;height:14px;background:#f1cb86aa}
+button.tag{pointer-events:auto;cursor:pointer}button.tag:hover{background:var(--gold);color:#211910}
+.spec{margin:14px 0 4px;color:var(--gold);font-size:13px;letter-spacing:.03em}.blurb{margin:0 0 14px;font-size:14px;line-height:1.5;opacity:.86}
+#ask{margin-top:10px;width:100%}
+#enquire{max-width:440px;background:#1d1b18;color:#fff8ed;border:1px solid var(--border);border-radius:14px;padding:26px}
+#enquire::backdrop{background:#0b0a09b3}#enquire h2{margin:8px 0 12px}#enquire p{line-height:1.55;font-size:14px}
+#enquire form{display:inline}#enquire form button{margin-left:8px}
 #horizon img,#horizon>video{position:absolute;display:block;pointer-events:none;max-width:none;transition:transform .28s ease-out,width .25s}
 #horizon canvas{display:block;touch-action:none;outline:none}
 #horizon:active{cursor:grabbing}
 #horizon:active img,#horizon:active>video{transition:none}
-@media(max-aspect-ratio:11/10){#around{bottom:auto;top:72px;left:5vw}#surround button{padding:0 12px;font-size:13px}#surround footer{padding-bottom:16px}#surround p{font-size:12px}}
+@media(max-aspect-ratio:11/10){#surround .demo{font-size:12px;padding:0 12px;min-height:36px}.tag{font-size:11px}.blurb{display:none}#around{bottom:auto;top:72px;left:5vw}#surround button{padding:0 12px;font-size:13px}#surround footer{padding-bottom:16px}#surround p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#horizon img,#horizon>video{transition:none}}
 dialog #quality{display:block;width:100%;margin-top:10px;color:#f1cb86;background:#201e19;border:1px solid var(--border);padding:10px 16px;border-radius:22px}
 #pano{position:fixed;inset:0;z-index:25;background:#181510;color:#fff8ed;isolation:isolate}
@@ -218,7 +231,7 @@ const pins=[[71.16, 62.78], [74.16, 44.66], [76.85, 28.85], [21.65, 58.46], [23.
 
 const walls=['307,254 465,270 442,393 293,373','319,176 475,193 465,270 307,254','333,65 484,81 475,193 319,176','70,229 202,242 188,358 54,345','82,138 189,150 178,240 70,229','95,38 199,50 189,150 82,138','262,56 333,65 322,158 249,150','231,234 306,243 293,373 218,365','53,344 443,392 432,430 410,452 365,454 276,426 220,417 130,429 86,424 57,400','245,178 319,186 306,243 231,234','231,234 306,243 301,281 226,273']
 walls[7]='226,273 301,281 293,373 218,365'
-const edges=[[311,203,436,87,624,121,705,148,864,171],[311,241,436,141,624,171,705,193,864,213],[310,290,436,198,624,224,705,239,871,258],[310,330,436,251,631,273,705,286,876,298],[310,367,436,307,631,322,705,334,876,347],[310,406,436,365,631,375,705,384,876,394],[310,443,436,421,631,427,705,431,876,437],[310,480,436,478,631,479,705,480,876,481],[310,524,436,533,631,529,705,528,876,525]]
+const edges=[[310,195,335,175,395,125,440,89,480,92,560,110,620,122,740,140,800,156,876,166],[310,245,335,227,395,178,440,144,480,147,560,162,620,173,740,192,800,204,876,211],[310,290,335,269,395,228,440,199,480,202,560,214,620,224,740,240,800,249,876,256],[310,330,335,312,395,278,440,254,480,250,560,262,620,267,740,287,800,291,876,298],[310,368,335,354,395,327,440,309,480,306,560,316,620,319,740,334,800,338,876,344],[310,408,335,397,395,379,440,364,480,362,560,370,620,372,740,381,800,385,876,389],[310,446,335,437,395,425,440,419,480,418,560,422,620,424,740,430,800,431,876,434],[310,484,335,480,395,477,440,475,480,475,560,476,620,476,740,478,800,478,876,479],[310,524,335,524,395,527,440,530,480,531,560,529,620,529,740,527,800,525,876,524]]
 
 const layout={"walls": [[0, 10.4, 12.5, 0.16], [12.34, 0, 0.16, 9.29], [12.34, 10.29, 0.16, 0.11], [0, 3.7, 4.22, 0.2], [0, 7, 3.42, 0.2], [0, 10.3, 3.42, 0.1], [3.3, 3.9, 0.12, 1.97], [3.3, 6.73, 0.12, 1.9], [3.3, 9.49, 0.12, 0.91], [4.1, 0, 0.12, 2.65], [4.1, 3.55, 0.12, 0.15], [5.28, 0, 2.46, 0.15], [5.28, 0.15, 0.12, 2.79], [5.28, 3.84, 0.12, 2.24], [7.62, 0.15, 0.12, 5.93], [5.4, 2.72, 1.13, 0.12], [5.4, 4.22, 2.22, 0.12], [5.28, 7.26, 0.12, 3.14], [7.62, 7.26, 0.12, 3.14], [5.4, 5.96, 0.62, 0.12], [6.96, 5.96, 0.66, 0.12], [5.4, 7.26, 0.62, 0.12], [6.96, 7.26, 0.66, 0.12]], "windows": [[0, 0, 0.1, 10.4], [0, 0, 5.28, 0.1], [7.74, 0, 4.6, 0.1]], "fixtures": [["bed", 0.19, 4.66, 2.02, 1.51, 0.74, "#eee1ce", 0.04, 0], ["robe", 0.22, 3.92, 2.29, 0.55, 1.14, "#eee1ce", 0.04, 0], ["bed", 0.19, 7.96, 2.02, 1.51, 0.74, "#eee1ce", 0.04, 0], ["robe", 0.22, 7.22, 2.29, 0.55, 1.14, "#eee1ce", 0.04, 0], ["bed", 0.24, 0.9, 2.15, 1.84, 0.74, "#eee1ce", 0.04, 0], ["robe", 0.3, 3.1, 2.55, 0.56, 1.14, "#eee1ce", 0.04, 0], ["shower", 5.45, 0.19, 0.84, 0.9, 0.04, "#eee1ce", 0.04, 0], ["wc", 6.94, 0.3, 0.62, 0.46, 0.4, "#eee1ce", 0.04, 0], ["counter", 5.45, 1.29, 0.55, 1.32, 0.88, "#eee1ce", 0.04, 0], ["shower", 5.45, 7.57, 0.84, 0.9, 0.04, "#eee1ce", 0.04, 0], ["wc", 6.94, 7.68, 0.62, 0.46, 0.4, "#eee1ce", 0.04, 0], ["vanity", 5.47, 9.379999999999999, 2.09, 0.57, 0.88, "#eee1ce", 0.04, 0], ["robe", 7.04, 2.88, 0.53, 1.28, 1.14, "#eee1ce", 0.04, 0], ["counter", 5.46, 4.36, 2.08, 0.6, 0.88, "#eee1ce", 0.04, 0], ["cooktop", 7.8, 9.73, 3.28, 0.62, 0.88, "#eee1ce", 0.04, 0], ["counter", 7.8, 7.83, 0.6, 1.9, 0.88, "#eee1ce", 0.04, 0], ["island", 9.32, 7.5, 2.07, 0.88, 0.92, "#eee1ce", 0.04, 0], ["chair", 9.27, 4.47, 0.43, 0.43, 0.74, "#eee1ce", 0.04, 0], ["chair", 9.27, 5.98, 0.43, 0.43, 0.74, "#eee1ce", 0.04, 0], ["stool", 9.27, 7.02, 0.43, 0.43, 0.74, "#eee1ce", 0.04, 0], ["chair", 9.99, 4.47, 0.43, 0.43, 0.74, "#eee1ce", 0.04, 0], ["chair", 9.99, 5.98, 0.43, 0.43, 0.74, "#eee1ce", 0.04, 0], ["stool", 9.99, 7.02, 0.43, 0.43, 0.74, "#eee1ce", 0.04, 0], ["chair", 10.709999999999999, 4.47, 0.43, 0.43, 0.74, "#eee1ce", 0.04, 0], ["chair", 10.709999999999999, 5.98, 0.43, 0.43, 0.74, "#eee1ce", 0.04, 0], ["stool", 10.709999999999999, 7.02, 0.43, 0.43, 0.74, "#eee1ce", 0.04, 0], ["table", 9.09, 4.98, 2.25, 0.91, 0.74, "#eee1ce", 0.04, 0], ["sofa", 8.18, 0.63, 0.9, 3.02, 0.74, "#eee1ce", 0.04, 0], ["seat", 9.08, 0.63, 1.47, 0.87, 0.74, "#eee1ce", 0.04, 0], ["coffee", 9.76, 1.88, 1.07, 0.92, 0.38, "#eee1ce", 0.04, 0], ["console", 12, 1.16, 0.3, 2.04, 0.46, "#765039", 0.04, 0], ["table", 1.7, -1.67, 1.67, 0.78, 0.74, "#eee1ce", 0.04, 0], ["chair", 1.8, -2.18, 0.43, 0.43, 0.74, "#eee1ce", 0.04, 0], ["chair", 1.8, -0.83, 0.43, 0.43, 0.74, "#eee1ce", 0.04, 0], ["chair", 2.84, -2.18, 0.43, 0.43, 0.74, "#eee1ce", 0.04, 0], ["chair", 2.84, -0.83, 0.43, 0.43, 0.74, "#eee1ce", 0.04, 0], ["chair", 8.82, -2.03, 0.65, 0.62, 0.74, "#eee1ce", 0.04, 0], ["chair", 8.82, -1.02, 0.65, 0.62, 0.74, "#eee1ce", 0.04, 0], ["chair", 10.66, -2.03, 0.65, 0.62, 0.74, "#eee1ce", 0.04, 0], ["chair", 10.66, -1.02, 0.65, 0.62, 0.74, "#eee1ce", 0.04, 0], ["coffee", 9.68, -1.58, 0.68, 0.63, 0.38, "#eee1ce", 0.04, 0], ["olive", 0.42, -1, 0.4, 0.4, 1, "", 0, 0], ["olive", 11.680000000000001, -1, 0.4, 0.4, 1, "", 0, 0]], "edge": [[0.0, 0.9212149711726991], [0.025, 0.9916746890720256], [0.05, 1.0600158109836035], [0.075, 1.1262719180197338], [0.1, 1.1904765894915368], [0.125, 1.2526634038093805], [0.15, 1.3128659393836288], [0.175, 1.371117775525404], [0.2, 1.4274524933470065], [0.225, 1.481903676661678], [0.25, 1.5345049128823762], [0.275, 1.5852897939192243], [0.3, 1.6342919170753127], [0.325, 1.6815448859405213], [0.35, 1.7270823112830345], [0.375, 1.7709378119382235], [0.4, 1.8131450156945659], [0.425, 1.8537375601762824], [0.45, 1.8927490937223648], [0.475, 1.930213276261668], [0.5, 1.9661637801837542], [0.525, 2.0006342912051642], [0.55, 2.0336585092307904], [0.575, 2.06527014921006], [0.6, 2.095502941987578], [0.625, 2.1243906351479556], [0.65, 2.15196699385448], [0.675, 2.1782658016813468], [0.7, 2.20332086143913], [0.725, 2.2271659959931944], [0.75, 2.2498350490747496], [0.775, 2.271361886084246], [0.8, 2.291780394886821], [0.825, 2.311124486599505], [0.85, 2.3294280963698855], [0.875, 2.3467251841459635], [0.9, 2.3630497354369058], [0.925, 2.3784357620644165], [0.95, 2.3929173029044555], [0.975, 2.406528424619028], [1.0, 2.419303222377777], [1.025, 2.431275820569121], [1.05, 2.442480373500661], [1.075, 2.4529510660886182], [1.1, 2.4627221145360334], [1.125, 2.4718277669994877], [1.15, 2.480302304244101], [1.175, 2.4881800402865557], [1.2, 2.495495323025939], [1.225, 2.502282534862124], [1.25, 2.508576093301517], [1.275, 2.5144104515499053], [1.3, 2.519820099092216], [1.325, 2.524839562258957], [1.35, 2.529503404779137], [1.375, 2.5338462283194674], [1.4, 2.5379026730096377], [1.425, 2.5417074179534813], [1.45, 2.5452951817258382], [1.475, 2.548700722854934], [1.5, 2.551958840290099], [1.525, 2.555098368327407], [1.55, 2.558124160465838], [1.575, 2.5610351064117363], [1.6, 2.563830138013465], [1.625, 2.566508229653361], [1.65, 2.5690683986240805], [1.675, 2.5715097054891904], [1.7, 2.5738312544278927], [1.725, 2.576032193563739], [1.75, 2.578111715277219], [1.775, 2.5800690565021136], [1.8, 2.5819034990054943], [1.825, 2.5836143696512752], [1.85, 2.5852010406472163], [1.875, 2.5866629297752852], [1.9, 2.5879995006053007], [1.925, 2.5892102626917697], [1.95, 2.590294771753855], [1.975, 2.5912526298384004], [2.0, 2.592083485465955], [2.025, 2.592787033759751], [2.05, 2.5933630165575687], [2.075, 2.5938112225064747], [2.1, 2.594131487140372], [2.125, 2.5943236929403515], [2.15, 2.5943877693778146], [2.175, 2.5943236929403515], [2.2, 2.594131487140372], [2.225, 2.5938112225064747], [2.25, 2.5933630165575687], [2.275, 2.592787033759751], [2.3, 2.592083485465955], [2.325, 2.5912526298384004], [2.35, 2.590294771753855], [2.375, 2.5892102626917697], [2.4, 2.5879995006053007], [2.425, 2.5866629297752852], [2.45, 2.5852010406472163], [2.475, 2.5836143696512752], [2.5, 2.5819034990054943], [2.525, 2.5800690565021136], [2.55, 2.578111715277219], [2.575, 2.576032193563739], [2.6, 2.5738312544278927], [2.625, 2.5715097054891904], [2.65, 2.5690683986240805], [2.675, 2.5665082296533615], [2.7, 2.563830138013465], [2.725, 2.5610351064117363], [2.75, 2.5581241604658387], [2.775, 2.555098368327407], [2.8, 2.551958840290099], [2.825, 2.548706728382178], [2.85, 2.5453432259437903], [2.875, 2.541869567189067], [2.9, 2.5382870267532494], [2.925, 2.534596919224959], [2.95, 2.530800598663826], [2.975, 2.526899458103625], [3.0, 2.5228949290411085], [3.025, 2.51878848091073], [3.05, 2.514581620545447], [3.075, 2.5102758916237953], [3.1, 2.5058728741034506], [3.125, 2.501374183641471], [3.15, 2.496781471001445], [3.175, 2.492096421447752], [3.2, 2.487320754127171], [3.225, 2.482456221438047], [3.25, 2.477504608387261], [3.275, 2.4724677319352373], [3.3, 2.4673474403292177], [3.325, 2.462145612425065], [3.35, 2.4568641569978236], [3.375, 2.451505012041315], [3.4, 2.446070144056996], [3.425, 2.4405615473323716], [3.45, 2.4349812432092013], [3.475, 2.429331279341782], [3.5, 2.4236137289455755], [3.525, 2.417830690036458], [3.55, 2.4119842846608637], [3.575, 2.406076658117117], [3.6, 2.4001099781682327], [3.625, 2.394086434246464], [3.65, 2.3880082366499096], [3.675, 2.38187761573146], [3.7, 2.3756968210803824], [3.725, 2.3694681206968524], [3.75, 2.3631938001597246], [3.775, 2.356876161787855], [3.8, 2.3505175237952827], [3.825, 2.344120219440576], [3.85, 2.3376865961706597], [3.875, 2.331219014759435], [3.9, 2.3247198484415095], [3.925, 2.318191482041356], [3.95, 2.3116363110982174], [3.975, 2.305056740987079], [4.0, 2.2984551860360334], [4.025, 2.2918340686403598], [4.05, 2.2851958183736425], [4.075, 2.2785428710962536], [4.1, 2.2718776680615336], [4.125, 2.2652026550199897], [4.15, 2.258520281321842], [4.175, 2.251832999018255], [4.2, 2.2451432619615703], [4.225, 2.238453524904886], [4.25, 2.2317662426012985], [4.275, 2.225083868903151], [4.3, 2.218408855861607], [4.325, 2.211743652826887], [4.35, 2.2050907055494986], [4.375, 2.1984524552827804], [4.4, 2.1918313378871073], [4.425, 2.185229782936062], [4.45, 2.178650212824923], [4.475, 2.1720950418817844], [4.5, 2.165566675481631], [4.525, 2.1590675091637057], [4.55, 2.1525999277524805], [4.575, 2.1461663044825645], [4.6, 2.1397690001278584], [4.625, 2.1334103621352862], [4.65, 2.127092723763416], [4.675, 2.120818403226288], [4.7, 2.1145897028427583], [4.725, 2.1084089081916813], [4.75, 2.1022782872732315], [4.775, 2.096200089676677], [4.8, 2.090176545754908], [4.825, 2.0842098658060237], [4.85, 2.0783022392622774], [4.875, 2.072455833886683], [4.9, 2.0666727949775643], [4.925, 2.0609552445813586], [4.95, 2.055305280713939], [4.975, 2.049724976590769], [5.0, 2.0442163798661444], [5.025, 2.0387815118818255], [5.05, 2.033422366925317], [5.075, 2.0281409114980753], [5.1, 2.022939083593923], [5.125, 2.0178187919879034], [5.15, 2.012781915535879], [5.175, 2.007830302485094], [5.2, 2.0029657697959693], [5.225, 1.9981901024753885], [5.25, 1.993505052921696], [5.275, 1.9889123402816695], [5.3, 1.9844136498196903], [5.325, 1.9800106322993454], [5.35, 1.9757049033776934], [5.375, 1.9714980430124103], [5.4, 1.9673915948820317], [5.425, 1.9633870658195154], [5.45, 1.9594859252593146], [5.475, 1.955689604698182], [5.5, 1.9519994971698915], [5.525, 1.9484169567340728], [5.55, 1.9449432979793506], [5.575, 1.9415797955409624], [5.6, 1.9383276836330423], [5.625, 1.9351881555957338], [5.65, 1.9321623634573024], [5.675, 1.9292514175114046], [5.7, 1.9264563859096762], [5.725, 1.9237782942697796], [5.75, 1.92121812529906], [5.775, 1.9187768184339502], [5.8, 1.916455269495248], [5.825, 1.9142543303594017], [5.85, 1.9121748086459218], [5.875, 1.910217467421027], [5.9, 1.9083830249176463], [5.925, 1.9066721542718652], [5.95, 1.905085483275924], [5.975, 1.9036235941478552], [6.0, 1.90228702331784], [6.025, 1.9010762612313707], [6.05, 1.8999917521692853], [6.075, 1.8990338940847402], [6.1, 1.898203038457185], [6.125, 1.8974994901633897], [6.15, 1.896923507365572], [6.175, 1.8964753014166658], [6.2, 1.8961550367827686], [6.225, 1.895962830982789], [6.25, 1.8958987545453259], [6.275, 1.895962830982789], [6.3, 1.8961550367827686], [6.325, 1.8964753014166658], [6.35, 1.896923507365572], [6.375, 1.8974994901633897], [6.4, 1.898203038457185], [6.425, 1.8990338940847402], [6.45, 1.8999917521692853], [6.475, 1.9010762612313707], [6.5, 1.90228702331784], [6.525, 1.9036235941478552], [6.55, 1.905085483275924], [6.575, 1.9066721542718652], [6.6, 1.9083830249176463], [6.625, 1.910217467421027], [6.65, 1.9121748086459218], [6.675, 1.9142543303594017], [6.7, 1.916455269495248], [6.725, 1.9187768184339502], [6.75, 1.92121812529906], [6.775, 1.9237782942697796], [6.8, 1.9264563859096762], [6.825, 1.9292514175114046], [6.85, 1.9321623634573024], [6.875, 1.9351881555957338], [6.9, 1.9383276836330423], [6.925, 1.9415797955409624], [6.95, 1.9449432979793506], [6.975, 1.9484169567340728], [7.0, 1.9519994971698915], [7.025, 1.955689604698182], [7.05, 1.9594859252593146], [7.075, 1.9633870658195154], [7.1, 1.9673915948820317], [7.125, 1.9714980430124103], [7.15, 1.9757049033776934], [7.175, 1.9800106322993454], [7.2, 1.9844136498196903], [7.225, 1.9889123402816695], [7.25, 1.993505052921696], [7.275, 1.9981901024753885], [7.3, 2.0029657697959693], [7.325, 2.007830302485094], [7.35, 2.012781915535879], [7.375, 2.0178187919879034], [7.4, 2.022939083593923], [7.425, 2.0281409114980753], [7.45, 2.033422366925317], [7.475, 2.0387815118818255], [7.5, 2.0442163798661444], [7.525, 2.049724976590769], [7.55, 2.055305280713939], [7.575, 2.0609552445813586], [7.6, 2.0666727949775643], [7.625, 2.072455833886683], [7.65, 2.0783022392622774], [7.675, 2.0842098658060237], [7.7, 2.090176545754908], [7.725, 2.096200089676677], [7.75, 2.1022782872732315], [7.775, 2.1084089081916813], [7.8, 2.1145897028427583], [7.825, 2.120818403226288], [7.85, 2.127092723763416], [7.875, 2.1334103621352862], [7.9, 2.1397690001278584], [7.925, 2.1461663044825645], [7.95, 2.1525999277524805], [7.975, 2.1590675091637057], [8.0, 2.165566675481631], [8.025, 2.1720950418817844], [8.05, 2.1786502128249237], [8.075, 2.1852297829360614], [8.1, 2.1918313378871073], [8.125, 2.1984524552827804], [8.15, 2.2050907055494986], [8.175, 2.2117436528268875], [8.2, 2.2184088558616066], [8.225, 2.225083868903151], [8.25, 2.2317662426012985], [8.275, 2.238453524904886], [8.3, 2.2451432619615708], [8.325, 2.2518329990182546], [8.35, 2.258520281321842], [8.375, 2.2652026550199897], [8.4, 2.2718776680615336], [8.425, 2.2785428710962536], [8.45, 2.2851958183736416], [8.475, 2.2918340686403598], [8.5, 2.2984551860360334], [8.525, 2.305056740987079], [8.55, 2.3116363110982174], [8.575, 2.318191482041356], [8.6, 2.3247198484415095], [8.625, 2.331219014759435], [8.65, 2.3376865961706597], [8.675, 2.3441202194405766], [8.7, 2.3505175237952827], [8.725, 2.3568761617878544], [8.75, 2.3631938001597246], [8.775, 2.3694681206968524], [8.8, 2.3756968210803824], [8.825, 2.3818776157314594], [8.85, 2.388008236649909], [8.875, 2.394086434246464], [8.9, 2.4001099781682327], [8.925, 2.4060766581171174], [8.95, 2.4119842846608632], [8.975, 2.4178306900364577], [9.0, 2.4236137289455755], [9.025, 2.429331279341782], [9.05, 2.4349812432092013], [9.075, 2.4405615473323716], [9.1, 2.446070144056996], [9.125, 2.451505012041315], [9.15, 2.456864156997824], [9.175, 2.462145612425065], [9.2, 2.4673474403292177], [9.225, 2.4724677319352373], [9.25, 2.477504608387261], [9.275, 2.482456221438047], [9.3, 2.487320754127171], [9.325, 2.492096421447752], [9.35, 2.4967814710014444], [9.375, 2.501374183641471], [9.4, 2.5058728741034506], [9.425, 2.5102758916237953], [9.45, 2.514581620545447], [9.475, 2.51878848091073], [9.5, 2.5228949290411085], [9.525, 2.526899458103625], [9.55, 2.530800598663826], [9.575, 2.534596919224959], [9.6, 2.538287026753249], [9.625, 2.541869567189067], [9.65, 2.5453432259437903], [9.675, 2.548706728382178], [9.7, 2.551958840290099], [9.725, 2.555098368327407], [9.75, 2.5581241604658387], [9.775, 2.5610351064117363], [9.8, 2.563830138013465], [9.825, 2.566508229653361], [9.85, 2.5690683986240805], [9.875, 2.5715097054891904], [9.9, 2.5738312544278927], [9.925, 2.576032193563739], [9.95, 2.578111715277219], [9.975, 2.5800690565021136], [10.0, 2.5819034990054943], [10.025, 2.5836143696512752], [10.05, 2.5852010406472163], [10.075, 2.5866629297752852], [10.1, 2.5879995006053007], [10.125, 2.5892102626917697], [10.15, 2.590294771753855], [10.175, 2.5912526298384004], [10.2, 2.592083485465955], [10.225, 2.592787033759751], [10.25, 2.5933630165575687], [10.275, 2.5938112225064747], [10.3, 2.594131487140372], [10.325, 2.5943236929403515], [10.35, 2.5943877693778146], [10.375, 2.5943236929403515], [10.4, 2.594131487140372], [10.425, 2.5938112225064747], [10.45, 2.5933630165575687], [10.475, 2.592787033759751], [10.5, 2.592083485465955], [10.525, 2.5912526298384004], [10.55, 2.590294771753855], [10.575, 2.5892102626917697], [10.6, 2.5879995006053007], [10.625, 2.5866629297752852], [10.65, 2.5852010406472163], [10.675, 2.5836143696512752], [10.7, 2.5819034990054943], [10.725, 2.5800690565021136], [10.75, 2.578111715277219], [10.775, 2.576032193563739], [10.8, 2.5738312544278927], [10.825, 2.5715097054891904], [10.85, 2.5690683986240805], [10.875, 2.566508229653361], [10.9, 2.563830138013465], [10.925, 2.5610351064117363], [10.95, 2.5581241604658387], [10.975, 2.555098368327407], [11.0, 2.551958840290099], [11.025, 2.548700722854934], [11.05, 2.5452951817258382], [11.075, 2.5417074179534813], [11.1, 2.5379026730096377], [11.125, 2.5338462283194674], [11.15, 2.529503404779137], [11.175, 2.524839562258957], [11.2, 2.519820099092217], [11.225, 2.5144104515499053], [11.25, 2.508576093301517], [11.275, 2.502282534862124], [11.3, 2.495495323025939], [11.325, 2.4881800402865566], [11.35, 2.480302304244101], [11.375, 2.4718277669994877], [11.4, 2.4627221145360325], [11.425, 2.452951066088618], [11.45, 2.442480373500661], [11.475, 2.431275820569121], [11.5, 2.419303222377777], [11.525, 2.4065284246190277], [11.55, 2.3929173029044555], [11.575, 2.3784357620644174], [11.6, 2.3630497354369067], [11.625, 2.3467251841459635], [11.65, 2.3294280963698855], [11.675, 2.311124486599504], [11.7, 2.2917803948868225], [11.725, 2.271361886084246], [11.75, 2.2498350490747496], [11.775, 2.2271659959931944], [11.8, 2.2033208614391295], [11.825, 2.1782658016813476], [11.85, 2.15196699385448], [11.875, 2.1243906351479556], [11.9, 2.0955029419875775], [11.925, 2.065270149210059], [11.95, 2.0336585092307917], [11.975, 2.0006342912051642], [12.0, 1.9661637801837542], [12.025, 1.9302132762616673], [12.05, 1.8927490937223634], [12.075, 1.8537375601762838], [12.1, 1.813145015694566], [12.125, 1.7709378119382235], [12.15, 1.727082311283034], [12.175, 1.68154488594052], [12.2, 1.6342919170753143], [12.225, 1.5852897939192248], [12.25, 1.5345049128823762], [12.275, 1.4819036766616773], [12.3, 1.427452493347005], [12.325, 1.3711177755254058], [12.35, 1.3128659393836295], [12.375, 1.2526634038093805], [12.4, 1.190476589491536], [12.425, 1.1262719180197318], [12.45, 1.0600158109836055], [12.475, 0.9916746890720263], [12.5, 0.9212149711726991]], "terrace": 2.24}
 
@@ -4062,14 +4075,22 @@ const viewer=document.querySelector('#surround')
 let orbit=null,session=0
 // Photoreal drone orbit: one looping film the visitor scrubs by dragging; it drifts slowly on its own until touched
 const orbitMarks={front:0,roof:.5,sea:.75}
+const orbitTags=[
+ {name:'Rooftop pool',keys:[[0,1090,250,1],[1.25,1110,250,1],[2.5,1130,264,1],[3.75,1150,280,1],[5,1080,320,1],[5.6,1060,330,0],[8.2,1060,240,0],[8.75,1060,240,1],[10,1090,250,1]]},
+ {name:'Beachfront',keys:[[0,1560,420,1],[1.25,1640,500,1],[2.5,1720,420,1],[3.2,1760,420,0],[6.8,1600,300,0],[7.5,1600,300,1],[8.75,1600,520,1],[10,1560,420,1]]},
+ {name:'Upper residences · L7–9',level:9,keys:[[0,820,420,1],[1.25,780,420,1],[2.5,740,440,1],[3.75,700,420,1],[5,1040,440,1],[6.25,880,440,1],[7.5,840,360,1],[8.75,700,400,1],[10,820,420,1]]}]
 function orbitFilm(host){
  return new Promise((resolve,reject)=>{
   const v=document.createElement('video')
   v.muted=true;v.defaultMuted=true;v.playsInline=true;v.loop=true;v.preload='auto';v.tabIndex=0
   v.setAttribute('aria-label','Aerial orbit around Aurel. Drag or use the arrow keys to circle the building.')
-  v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .25s ease-out'
+  v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover'
   v.src=movie('orbit')
   host.append(v)
+  const tags=document.createElement('div');tags.className='tags';host.append(tags)
+  tags.innerHTML=orbitTags.map((g,i)=>g.level?'<button class="tag" data-i="'+i+'">'+g.name+' ↗</button>':'<span class="tag" data-i="'+i+'">'+g.name+'</span>').join('')
+  tags.onclick=e=>{const b=e.target.closest('button.tag');if(!b)return;const g=orbitTags[+b.dataset.i];closeAround();level=g.level;unit=g.level>6?7:1;move('floor')}
+  const touches=new Map();let pinch=null
   let zoom=1,drift=!matchMedia('(prefers-reduced-motion: reduce)').matches,drag=null,glide=0,raf=0,last=0,live=true
   const len=()=>v.duration||10,wrap=t=>((t%len())+len())%len()
   const seek=t=>{v.currentTime=wrap(t)}
@@ -4077,21 +4098,41 @@ function orbitFilm(host){
    if(!live)return
    const dt=last?(now-last)/1000:0;last=now
    if(!drag&&Math.abs(glide)>.001){seek(v.currentTime+glide*dt);glide*=Math.pow(.04,dt)}
+   place()
    raf=requestAnimationFrame(tick)
   }
   function hold(){drift=false;v.pause()}
-  v.onpointerdown=e=>{hold();glide=0;drag=[e.clientX,v.currentTime,e.clientX,performance.now()];v.setPointerCapture(e.pointerId)}
+  function place(){
+   const W=host.clientWidth,H=host.clientHeight,s=Math.max(W/1920,H/1080)*zoom,t=wrap(v.currentTime)/len()*10
+   orbitTags.forEach((g,i)=>{
+    const el=tags.children[i],k=g.keys
+    let j=0;while(j<k.length-2&&k[j+1][0]<=t)j++
+    const [t0,x0,y0,o0]=k[j],[t1,x1,y1,o1]=k[j+1],p=Math.min(1,Math.max(0,(t-t0)/(t1-t0))),e=p*p*(3-2*p)
+    const half=el.offsetWidth/2+8,x=Math.min(W-half,Math.max(half,W/2+(x0+(x1-x0)*e-960)*s)),y=H/2+(y0+(y1-y0)*e-540)*s,o=o0+(o1-o0)*p
+    el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)'
+    el.style.opacity=o.toFixed(2);el.style.visibility=o<.05?'hidden':''
+   })
+  }
+  const gap=()=>{const [a,b]=[...touches.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])}
+  v.onpointerdown=e=>{
+   touches.set(e.pointerId,[e.clientX,e.clientY]);v.setPointerCapture(e.pointerId);hold();glide=0
+   if(touches.size===2){drag=null;pinch=[gap(),zoom];return}
+   drag=[e.clientX,v.currentTime,e.clientX,performance.now()]
+  }
+  v.onpointerup=v.onpointercancel=e=>{touches.delete(e.pointerId);if(touches.size<2)pinch=null}
   v.onpointermove=e=>{
+   if(touches.has(e.pointerId))touches.set(e.pointerId,[e.clientX,e.clientY])
+   if(pinch&&touches.size===2){setZoom(pinch[1]*gap()/pinch[0]);return}
    if(!drag)return
    const t=drag[1]-(e.clientX-drag[0])/innerWidth*len()
    const now=performance.now();if(now-drag[3]>16){glide=-(e.clientX-drag[2])/innerWidth*len()/((now-drag[3])/1000);drag[2]=e.clientX;drag[3]=now}
    seek(t)
   }
-  v.onlostpointercapture=()=>{drag=null;glide=Math.max(-3,Math.min(3,glide))}
+  v.onlostpointercapture=e=>{touches.delete(e.pointerId);if(touches.size)return;pinch=null;drag=null;glide=Math.max(-3,Math.min(3,glide))}
   v.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){hold();seek(v.currentTime+(e.key==='ArrowLeft'?-.25:.25));e.preventDefault()}}
   v.onwheel=e=>{e.preventDefault();setZoom(zoom-e.deltaY*.0012)}
-  function setZoom(z){zoom=Math.max(1,Math.min(1.8,z));v.style.transform=zoom>1?'scale('+zoom+')':''}
-  const fail=()=>{live=false;cancelAnimationFrame(raf);v.remove();reject(new Error('orbit film unavailable'))}
+  function setZoom(z){zoom=Math.max(1,Math.min(1.8,z));v.style.transform=zoom>1?'scale('+zoom+')':'';place()}
+  const fail=()=>{live=false;cancelAnimationFrame(raf);v.remove();tags.remove();reject(new Error('orbit film unavailable'))}
   v.onerror=()=>{if(!v.dataset.fallback&&quality!=='lite'){v.dataset.fallback='1';v.src=movie('orbit','lite')}else fail()}
   v.addEventListener('loadeddata',()=>{
    raf=requestAnimationFrame(tick)
@@ -4105,10 +4146,16 @@ function orbitFilm(host){
      const step=now=>{const p=Math.min(1,(now-start)/900),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;seek(from+d*e);if(p<1&&live)requestAnimationFrame(step)}
      requestAnimationFrame(step)
     },
-    dispose(){live=false;cancelAnimationFrame(raf);v.pause();v.removeAttribute('src');v.load();v.remove()}
+    dispose(){live=false;cancelAnimationFrame(raf);v.pause();v.removeAttribute('src');v.load();v.remove();tags.remove()}
    })
   },{once:true})
  })
+}
+function enquire(room){
+ let d=document.querySelector('#enquire')
+ if(!d){d=document.createElement('dialog');d.id='enquire';document.body.append(d)}
+ d.innerHTML='<label>Enquire · Residence '+apartment()+(room?' · '+room:'')+'</label><h2>Your buyers enquire from here</h2><p>On a live project, this sends the buyer\'s details straight to your sales team, with the residence, rooms and finish they explored.</p><p>Aurel is a fictional demo, so there is nothing to buy here. If you are a builder or developer, we can make one of these for your next project.</p><a class="cta" href="../?service=sales#inquire" target="_top">Book a private demo ↗</a><form method="dialog"><button>Keep exploring</button></form>'
+ d.showModal()
 }
 function closeAround(){
  session++;orbit?.dispose();orbit=null;viewer.hidden=true;viewer.innerHTML='';main.inert=false
@@ -4117,24 +4164,26 @@ function closeAround(){
 function around(){
  if(active||!viewer.hidden)return
  viewer.hidden=false;main.inert=true
- viewer.innerHTML='<div id="horizon" data-hover="on"></div><header><b class="brand">AUREL<small>Ocean residences</small></b><button id="leave">Back to building</button></header><footer><p role="status"></p><nav><button data-c="photo">Aerial view</button><button data-c="orbit">Orbit</button><button data-c="hover">Auto</button><button data-c="front">Front</button><button data-c="roof">Rear</button><button data-c="sea">Coast</button><button data-c="minus" aria-label="Zoom out">−</button><button data-c="plus" aria-label="Zoom in">+</button></nav></footer>'
+ viewer.innerHTML='<div id="horizon" data-hover="on"></div><header><b class="brand">AUREL<small>Ocean residences</small></b><a class="demo" href="../?service=sales#inquire" target="_top">Book a <span class="desktop">private </span>demo ↗</a><button id="leave">Back to building</button></header><footer><p role="status"></p><nav><button data-c="orbit">Orbit</button><button data-c="photo">Overhead</button><button data-c="hover">Auto</button><button data-c="front">Front</button><button data-c="roof">Rear</button><button data-c="sea">Coast</button><button data-c="minus" aria-label="Zoom out">−</button><button data-c="plus" aria-label="Zoom in">+</button></nav></footer>'
  const host=viewer.querySelector('#horizon'),status=viewer.querySelector('p'),leave=viewer.querySelector('#leave')
  leave.onclick=closeAround;leave.focus()
+ const touch=matchMedia('(pointer: coarse)').matches
+ function say(t){status.textContent=t;status.classList.remove('quiet');clearTimeout(say.t);say.t=setTimeout(()=>status.classList.add('quiet'),4500)}
  let scale=1.16,x=.5,y=.5,moveStart
- function paint(){const im=host.querySelector('img,video');if(im){const w=Math.max(innerWidth,innerHeight*16/9)*scale;im.style.width=w+'px';im.style.transform='translate('+(innerWidth-w)*x+'px,'+(innerHeight-w*9/16)*y+'px)'}}
+ function paint(){const im=host.querySelector(':scope>img,:scope>video');if(im){const w=Math.max(innerWidth,innerHeight*16/9)*scale;im.style.width=w+'px';im.style.transform='translate('+(innerWidth-w)*x+'px,'+(innerHeight-w*9/16)*y+'px)'}}
  function select(k){viewer.querySelectorAll('[data-c]').forEach(b=>{b.classList.toggle('sel',b.dataset.c===k);b.hidden=!orbit&&['front','roof','hover','sea'].includes(b.dataset.c)})}
  function photo(msg){
   session++;orbit?.dispose();orbit=null
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches||quality==='lite'
   host.innerHTML=still?'<img alt="Concept aerial view of the coast and rooftop" src="'+pic('sky')+'">':'<video aria-label="Concept aerial view of the coast and rooftop, with waves and trees moving" muted playsinline loop autoplay preload="auto" poster="'+pic('sky')+'" src="'+movie('sky-live')+'"></video>'
   const film=host.querySelector('video');if(film){film.muted=true;film.play().catch(()=>{});film.onerror=()=>{if(!film.dataset.fallback){film.dataset.fallback='1';film.src=movie('sky-live','lite')}}}
-  status.textContent=msg||'Move or drag to look around the aerial concept'
+  say(msg||(touch?'Drag':'Move or drag')+' to look around the aerial concept')
   select('photo');paint()
  }
- host.onpointerdown=e=>{if(!orbit&&host.querySelector('img,video')){moveStart=[e.clientX,e.clientY,x,y];host.setPointerCapture(e.pointerId)}}
+ host.onpointerdown=e=>{if(!orbit&&host.querySelector(':scope>img,:scope>video')){moveStart=[e.clientX,e.clientY,x,y];host.setPointerCapture(e.pointerId)}}
  host.onlostpointercapture=()=>moveStart=null
  host.onpointermove=e=>{
-  if(!host.querySelector('img,video'))return
+  if(!host.querySelector(':scope>img,:scope>video'))return
   if(moveStart){x=moveStart[2]+(moveStart[0]-e.clientX)/innerWidth;y=moveStart[3]+(moveStart[1]-e.clientY)/innerHeight}
   else if(e.pointerType==='mouse'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){x=e.clientX/innerWidth;y=e.clientY/innerHeight}
   x=Math.min(1,Math.max(0,x));y=Math.min(1,Math.max(0,y));paint()
@@ -4142,14 +4191,14 @@ function around(){
  async function openOrbit(){
   if(orbit){orbit.preset('hover');select('hover');return}
   const ticket=++session
-  status.textContent='Loading the aerial orbit…'
+  say('Loading the aerial orbit…')
   host.dataset.hover='on'
   const child=document.createElement('div');child.className='surface'
   host.replaceChildren(child);child.dataset.hover='on'
   try{
    const api=await orbitFilm(child)
    if(ticket!==session){api.dispose();return}
-   orbit=api;select('orbit');status.textContent='Aerial orbit · Drag to circle the building, scroll to zoom'
+   orbit=api;select('orbit');say('Drag to circle the building · '+(touch?'Pinch':'Scroll')+' to zoom · Tap a label to visit')
    child.querySelector('video').focus({preventScroll:true})
   }catch(err){if(ticket===session){console.error(err);photo('3D unavailable here · Drag to explore the aerial concept')}}
  }
@@ -4161,7 +4210,7 @@ function around(){
   else{scale=Math.max(1,Math.min(2.6,scale+(k==='plus'?.24:-.24)));paint()}
  }
  const resize=new ResizeObserver(()=>{if(!viewer.hidden)paint();else resize.disconnect()});resize.observe(viewer)
- photo()
+ openOrbit()
 }
 
 if(location.protocol.startsWith("http"))document.documentElement.dataset.hosted="yes"
@@ -4258,7 +4307,7 @@ function bind(show,open){
 const levels=[9,8,7,6,5,4,3,2]
 function tower(){
  const line=a=>a.reduce((r,x,i)=>i%2?r:[...r,x+','+a[i+1]],[])
- main.innerHTML=head('exterior')+'<div class="building"><svg viewBox="0 0 1200 675">'+edges.slice(1).map((e,i)=>poly(line(edges[i]).concat(line(e).reverse()).join(' '),9-i,'Level '+(9-i))).join('')+'</svg></div><button id="around">Look around ↗</button><span class="pin flag"></span><aside><label>Coastal collection</label><h1>Aurel Ocean Residences</h1><p>36 residences with a rooftop pool. Choose a level to explore.</p><div class="levels">'+levels.map(n=>'<button class="row" data-level="'+n+'">Level '+num(n)+'<i>'+(n>6?'2 upper homes':'6 residences')+'</i></button>').join('')+'</div><div class="compact"><select aria-label="Level">'+levels.map(n=>'<option value="'+n+'">Level '+n+'</option>').join('')+'</select>'+btn('floor','Explore level ↗','cta')+'</div></aside>'
+ main.innerHTML=head('exterior')+'<div class="building"><svg viewBox="0 0 1200 675">'+edges.slice(1).map((e,i)=>poly(line(edges[i]).concat(line(e).reverse()).join(' '),9-i,'Level '+(9-i))).join('')+'</svg></div><button id="around">Look around ↗</button><span class="pin flag"></span><aside><label>Coastal collection</label><h1>Aurel Ocean Residences</h1><p>36 residences with a rooftop pool. Choose a level to explore.</p><div class="levels">'+levels.map(n=>'<button class="row" data-level="'+n+'">Level '+num(n)+'<i>'+(n>6?'2 upper homes':'6 residences')+'</i></button>').join('')+'<button class="row" id="ground">Ground<i>Lobby & amenities</i></button></div><div class="compact"><select aria-label="Level">'+levels.map(n=>'<option value="'+n+'">Level '+n+'</option>').join('')+'</select>'+btn('floor','Explore level ↗','cta')+'</div></aside>'
  function show(n){
  level=n;unit=n>6?7:1
  main.querySelectorAll('[data-level],[data-n]').forEach(el=>el.classList.toggle(el.dataset.n?'on':'sel',Number(el.dataset.n||el.dataset.level)===n))
@@ -4271,6 +4320,7 @@ function tower(){
  main.querySelector('select').onchange=e=>show(+e.target.value)
  main.querySelectorAll('[data-level]').forEach(el=>{el.onmouseenter=el.onfocus=()=>show(+el.dataset.level);el.onclick=()=>{show(+el.dataset.level);move('floor')}})
  bind(show,()=>move('floor'));show(level);window.onresize=()=>show(level)
+ main.querySelector('#ground').onclick=()=>around()
 }
 const units=['South-west','West','North-west','North-east','East','South-east','West','East']
 function floor(){
@@ -4278,7 +4328,7 @@ function floor(){
  if(!nums.includes(unit))unit=nums[0]
  const pos=[[27,73],[22,43],[31,19],[69,19],[78,43],[73,73],[25,50],[75,50]]
  const info=n=>n>6?'4 bedrooms · 364 m²':[2,5].includes(n)?'2 bedrooms · 115 m²':'3 bedrooms · 160 m²'
- main.innerHTML=head('floor')+'<div class="mapbox"><div class="floorpic" style="background-image:url('+(pic(upper?'upper':'floor'))+')">'+nums.map(n=>'<button data-unit="'+n+'" style="left:'+pos[n-1][0]+'%;top:'+pos[n-1][1]+'%">Residence '+num(n)+'</button>').join('')+'</div></div><aside><label>Illustrative level guide</label><h1>Level '+level+'</h1><div class="modes desktop">'+levels.slice().reverse().map(n=>'<button data-l="'+n+'" class="'+(n===level?'sel':'')+'">L'+n+'</button>').join('')+'</div><div class="levels">'+nums.map(n=>'<button data-unit="'+n+'" class="row"><div>Residence '+level+'.'+num(n)+'<span>'+info(n)+'</span></div><i>'+units[n-1]+'</i></button>').join('')+'</div><div id="detail"></div><button class="wide cta" id="tour"></button></aside>'
+ main.innerHTML=head('floor')+'<div class="mapbox"><div class="floorpic" style="background-image:url('+(pic(upper?'upper':'floor'))+')">'+nums.map(n=>'<button data-unit="'+n+'" style="left:'+pos[n-1][0]+'%;top:'+pos[n-1][1]+'%">'+level+'.'+num(n)+'</button>').join('')+'</div></div><aside><label>Illustrative level guide</label><h1>Level '+level+'</h1><div class="modes desktop">'+levels.slice().reverse().map(n=>'<button data-l="'+n+'" class="'+(n===level?'sel':'')+'">L'+n+'</button>').join('')+'</div><div class="levels">'+nums.map(n=>'<button data-unit="'+n+'" class="row"><div>Residence '+level+'.'+num(n)+'<span>'+info(n)+'</span></div><i>'+units[n-1]+'</i></button>').join('')+'</div><div id="detail"></div><button class="wide cta" id="tour"></button></aside>'
  function show(n){
  unit=n;main.querySelectorAll('[data-unit]').forEach(el=>el.classList.toggle('sel',+el.dataset.unit===n))
  main.querySelector('#detail').textContent=level+'.'+num(n)+' · '+info(n)+' · '+units[n-1]
@@ -4299,7 +4349,9 @@ function plan(){
  const modes=t===3?'<div class="modes">'+['Finished','Model','Floor plan'].map((s,i)=>'<button data-mode="'+['finished','model','plan'][i]+'">'+s+'</button>').join('')+'</div>':''
  const primary=t===3?[0,3,4,5,7,8]:t===4?[0,3,4,5,6,10,11]:[0,1,2,3,4,7]
  const links=primary.map(i=>btn(ids[i],rooms[i][1]+'<i>↗</i>','row')).join('')
- main.innerHTML=head('residence')+'<div class="mapbox"><div class="model type'+t+'">'+(mode==='plan'&&t===3?drawing():cutaway())+'</div></div><aside><label>'+units[unit-1]+' · '+t+' bedrooms</label><h1>Residence '+apartment()+'</h1><div class="stats"><div>'+area+'<small>m² internal</small></div><div>'+terrace+'<small>m² outdoor</small></div><div>'+(area+terrace)+'<small>m² total</small></div></div>'+modes+'<div class="links">'+links+'</div><div class="row">'+options()+'<button id="enter" aria-label="Open cinematic room view">'+(t===3?'Film':'Still')+'</button><button id="plan360" class="cta" aria-label="Enter 360° view">Enter 360°</button></div></aside>'
+ const baths=rooms.filter(r=>/bath|ensuite/i.test(r[1])).length
+ const blurb=t===4?'Whole-floor home with north and south terraces, three bathrooms and open-plan living behind full-height glazing.':t===2?'Two balconied bedrooms, two bathrooms and open-plan living beside a 15 m² side balcony.':'Open living, dining and kitchen flowing to a 28 m² balcony, with an ensuite and walk-in wardrobe off the main bedroom.'
+ main.innerHTML=head('residence')+'<div class="mapbox"><div class="model type'+t+'">'+(mode==='plan'&&t===3?drawing():cutaway())+'</div></div><aside><label>'+units[unit-1]+' · '+t+' bedrooms</label><h1>Residence '+apartment()+'</h1><div class="stats"><div>'+area+'<small>m² internal</small></div><div>'+terrace+'<small>m² outdoor</small></div><div>'+(area+terrace)+'<small>m² total</small></div></div><p class="spec">'+t+' bed · '+baths+' bath · '+units[unit-1]+' aspect</p><p class="blurb">'+blurb+'</p>'+modes+'<div class="links">'+links+'</div><div class="row">'+options()+'<button id="enter" aria-label="Open cinematic room view">'+(t===3?'Film':'Still')+'</button><button id="plan360" class="cta" aria-label="Enter 360° view">Enter 360°</button></div><button id="ask" class="wide">Enquire about '+apartment()+'</button></aside>'
  function show(i){
  selected=i;main.querySelector('#rooms').value=i
  main.querySelectorAll('[data-n],[data-pin],.links button').forEach(el=>el.classList.toggle(el.dataset.id?'sel':'on',el.dataset.id?el.dataset.id===ids[i]:+(el.dataset.n??el.dataset.pin)===i))
@@ -4309,6 +4361,7 @@ function plan(){
  main.querySelector('#rooms').onchange=e=>show(+e.target.value)
  main.querySelector('#plan360').onclick=()=>openSphere(ids[selected])
  main.querySelector('#enter').onclick=()=>move(ids[selected])
+ main.querySelector('#ask').onclick=()=>enquire()
 }
 function inside(id){
  const [key,name,desc,links]=rooms[selected]
@@ -4476,7 +4529,7 @@ function createTour(){
  root.innerHTML=`<canvas tabindex="0" aria-label="Drag to look around. Arrow keys rotate. Plus and minus zoom. Home resets the view. Escape returns to the finished room."></canvas>
  <div class="shade"></div>
  <header><button class="brand" data-act="building">AUREL<small>Ocean Residences</small></button>
- <button data-act="still">Room still <span aria-hidden="true">×</span></button></header>
+ <button data-act="ask" class="ask">Enquire</button><button data-act="still">Room still <span aria-hidden="true">×</span></button></header>
  <div class="caption"><label></label><h1></h1><span></span><button data-act="finish"></button></div>
  <div class="lens"><button data-act="plus" aria-label="Zoom in">+</button><button data-act="centre" aria-label="Reset direction and zoom" title="Re-centre"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-opacity=".45"/><path fill="currentColor" d="M14 4L18 20L14 17L10 20Z"/></svg></button><button data-act="minus" aria-label="Zoom out">−</button></div>
  <div class="tourMessage" role="status"></div>
@@ -4555,6 +4608,7 @@ function createTour(){
   switch(b.dataset.act){
    case 'building':leave('exterior');break
    case 'still':leave(scene());break
+   case 'ask':enquire(rooms[selected]?.[1]);break
    case 'plan':leave('residence');break
    case 'plus':adjust(0,0,1.22);break
    case 'minus':adjust(0,0,1/1.22);break
@@ -4587,8 +4641,8 @@ function createTour(){
   const [,name,,links]=rooms[selected]
   $('.caption label').textContent='Residence '+apartment()+' · 360°'
   $('.caption h1').textContent=name
-  $('.caption span').textContent=(realistic?'AI finish':'Blender model')+(beds()===3?'':' · Representative room')
-  $('.caption button').textContent=realistic?'View model':'View AI finish'
+  $('.caption span').textContent=(realistic?'Coastal palette':'Blender model')+(beds()===3?'':' · Representative room')
+  $('.caption button').textContent=realistic?'View model':'View finish'
   select.innerHTML=rooms.map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('')
   select.value=id
   $('.guided').innerHTML=links.filter(i=>ids[i]&&ids[i]!==id).map(i=>'<button data-room="'+ids[i]+'">'+rooms[i][1]+'  ↗</button>').join('')
