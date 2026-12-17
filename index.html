@@ -182,9 +182,12 @@ h1 span,.hero h1 span{color:#d6a756;font-style:italic}
 #featured-aurel small{font:600 11px/1.5 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.19em;color:#f1d6a7}
 #featured-aurel .button{background:#f2ce94;color:#1b150f;border:0;gap:24px}
 #featured-aurel .button:hover{background:#fff1d5}
-#featured-aurel .down{position:absolute;bottom:26px;left:var(--pad);color:white;font-size:13px}
+#featured-aurel .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+#featured-aurel .button.down{background:transparent;color:#fff8eb;border:1px solid #f2ce94a6}
+#featured-aurel .button.down:hover{background:#ffffff17}
+#featured-aurel .pitch{margin:22px 0 0;max-width:460px;font-size:15px;color:#f1d6a7}
 @media(max-width:750px){#featured-aurel{align-items:flex-end}#featured-aurel .shell{padding-block:200px 74px}#featured-aurel:before{background:linear-gradient(#080709ad,transparent 27%,#0b090651 42%,#0b0906d1 69%,#090805)}#featured-aurel h2{font-size:clamp(48px,14vw,76px);margin:12px 0}#featured-aurel p{font-size:15px;margin-bottom:15px}#featured-aurel small{font-size:10px}}
-@media(max-height:500px){#featured-aurel .shell{padding-block:90px 52px}#featured-aurel h2{font-size:48px;margin:6px 0}#featured-aurel p{display:none}#featured-aurel .down{bottom:12px}}
+@media(max-height:500px){#featured-aurel .shell{padding-block:90px 52px}#featured-aurel h2{font-size:48px;margin:6px 0}#featured-aurel p{display:none}#featured-aurel .pitch{display:none}}
 </style></head>
 <body class="cs-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -199,8 +202,9 @@ h1 span,.hero h1 span{color:#d6a756;font-style:italic}
 <div class="shell"><small>Interactive property demo · Concept</small>
 <h2 id="aurel-title">Aurel<br><em>Ocean Residences</em></h2>
 <p>Choose a level, explore a furnished apartment and step inside each room in 360°.</p>
-<a class="button" href="/aurel/">Explore Aurel <span aria-hidden="true">↗</span></a>
-<a class="down" href="#sh-track">See how a plan becomes a home ↓</a></div>
+<div class="cta-row"><a class="button" href="/aurel/">Explore Aurel <span aria-hidden="true">↗</span></a>
+<a class="button down" href="#sh-track">See how a plan becomes a home <span aria-hidden="true">↓</span></a></div>
+<p class="pitch">We turn your floor plans into interactive buyer experiences like this, before you build.</p></div>
 </section>
 <div class="sh-track" id="sh-track"><div class="sh-stage" id="sh-stage">
 <img class="hero-image" src="/assets/hero/plan.webp" alt="" width="1344" height="756">
