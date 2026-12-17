@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aurel Ocean Residences | Interactive building explorer | CyberSilk Spaces</title>
+  <meta name="description" content="Explore a beachfront concept building level by level: choose a floor, open a residence and step into each room. A CyberSilk Spaces concept study.">
+  <link rel="canonical" href="https://cybersilk.online/aurel/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aurel Ocean Residences | Interactive building explorer">
+  <meta property="og:description" content="Choose a level, open a residence, step into every room. A CyberSilk Spaces concept study.">
+  <meta property="og:url" content="https://cybersilk.online/aurel/">
+  <meta property="og:image" content="https://cybersilk.online/aurel/img/aurel-hero.webp">
+  <meta name="theme-color" content="#0b0a09">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/aurel/img/aurel-hero.webp" imagesrcset="/aurel/img/aurel-hero-1100.webp 1100w, /aurel/img/aurel-hero.webp 2000w" imagesizes="100vw">
+  <link rel="stylesheet" href="/aurel/aurel.css">
+  <script defer src="/aurel/aurel.js"></script>
+</head>
+<body>
+  <a class="skip" href="#process">Skip to how it is made</a>
+
+  <header class="bar">
+    <a class="mark" href="#/" aria-label="Aurel Ocean Residences, back to the building">AUREL<small>Ocean Residences</small></a>
+    <nav aria-label="Page">
+      <a href="#/">Building</a>
+      <a href="#process">Plan to walkthrough</a>
+      <a href="/developers/">For developers</a>
+    </nav>
+    <a class="button outline" href="/?service=developers#inquire">Private consultation</a>
+  </header>
+
+  <main>
+    <section class="explorer" id="explore" aria-label="Building explorer">
+      <div class="stage" id="stage">
+        <div class="view on" data-view="building" data-fit="cover">
+          <div class="frame">
+            <img src="/aurel/img/aurel-hero.webp" srcset="/aurel/img/aurel-hero-1100.webp 1100w, /aurel/img/aurel-hero.webp 2000w" sizes="100vw" width="2000" height="1125" alt="Aurel Ocean Residences at dusk: a curved white beachfront building with a rooftop pool" fetchpriority="high">
+            <div class="spots" data-spots="building"></div>
+          </div>
+        </div>
+        <div class="view" data-view="floor" data-fit="contain">
+          <div class="frame">
+            <img data-src="aurel-floor-cutaway" width="2000" height="1125" alt="Cutaway model of a typical level with six residences around a central lift lobby">
+            <div class="spots" data-spots="floor"></div>
+          </div>
+        </div>
+        <div class="view" data-view="unit" data-fit="contain">
+          <div class="frame">
+            <img data-src="unit01-cutaway" width="2000" height="1125" alt="Cutaway model of the three bedroom residence">
+            <img class="alt" data-src="clay-unit01" width="2000" height="1125" alt="" aria-hidden="true">
+            <div class="spots" data-spots="unit"></div>
+          </div>
+        </div>
+        <div class="view" data-view="room" data-fit="cover">
+          <div class="frame">
+            <img id="room-img" width="2000" height="1125" alt="">
+            <img class="alt" id="room-clay" width="2000" height="1125" alt="" aria-hidden="true">
+          </div>
+        </div>
+      </div>
+
+      <nav class="crumbs" id="crumbs" aria-label="Where you are"></nav>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+      <div class="roombar" id="roombar" hidden></div>
+      <p class="concept">A CyberSilk Spaces concept study. Not a real development.</p>
+    </section>
+
+    <section class="process" id="process">
+      <div class="shell">
+        <p class="kicker">From one plan to a full sales experience</p>
+        <h2>Plan. Model. <em>Finished home.</em></h2>
+        <p class="lead">Everything above started as a single development board. We redraw the plan to scale, build it in 3D, lock the materials for every room, then render each space so the layout never drifts.</p>
+
+        <div class="steps" role="tablist" aria-label="Production steps">
+          <button role="tab" aria-selected="true" data-step="0"><b>01</b> Scaled plan</button>
+          <button role="tab" aria-selected="false" data-step="1"><b>02</b> 3D model</button>
+          <button role="tab" aria-selected="false" data-step="2"><b>03</b> Materials and light</button>
+        </div>
+        <figure class="stepview">
+          <div class="stack" id="stepstack">
+            <img class="on plan" src="/aurel/img/plan-unit01.webp" width="1600" height="1306" loading="lazy" alt="Scaled floor plan of the three bedroom residence with room dimensions">
+            <img src="/aurel/img/clay-unit01.webp" width="2000" height="1125" loading="lazy" alt="White 3D model of the same residence built from the plan">
+            <img src="/aurel/img/unit01-cutaway.webp" width="2000" height="1125" loading="lazy" alt="The same model with materials, furniture and lighting applied">
+          </div>
+          <figcaption id="stepcap">Drawn in real metres: 132 m² internal, 28 m² balcony, every wall and door placed.</figcaption>
+        </figure>
+
+        <div class="comparehead">
+          <div>
+            <p class="kicker">Every room, locked</p>
+            <h3>Same layout. Same light. <em>Same materials.</em></h3>
+          </div>
+          <div class="chips" id="cmpchips" role="group" aria-label="Choose a room to compare"></div>
+        </div>
+        <div class="compare" id="compare">
+          <img id="cmp-real" src="/aurel/img/room-living.webp" width="2000" height="1125" loading="lazy" alt="Finished render of the room">
+          <div class="clip" id="cmp-clip"><img id="cmp-clay" src="/aurel/img/clay-living.webp" width="2000" height="1125" loading="lazy" alt="White 3D model of the same room from the same camera"></div>
+          <span class="tagl">3D model</span><span class="tagr">Finished render</span>
+          <div class="handle" id="cmp-handle" aria-hidden="true"></div>
+          <input type="range" id="cmp-range" min="0" max="100" value="50" aria-label="Slide between the 3D model and the finished render">
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="shell">
+        <p class="kicker">For developers and builders</p>
+        <h2>Let buyers walk in <em>before you build.</em></h2>
+        <p class="lead">Send your plans and we build this for your project: the building, every level, every residence and every room, on your own project website.</p>
+        <div class="actions">
+          <a class="button" href="/?service=developers#inquire">Request a private consultation</a>
+          <a class="textlink" href="/aurel/aurel-plan-A101.svg">View the working plan</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="shell">
+      <a class="wordmark" href="/">CYBERSILK SPACES<small>Pre-construction partner</small></a>
+      <p>Aurel Ocean Residences is an illustrative concept. Areas, availability and imagery are for demonstration only.</p>
+      <a href="mailto:hello@cybersilk.online">hello@cybersilk.online</a>
+    </div>
+  </footer>
+</body>
+</html>
