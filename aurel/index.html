@@ -4434,17 +4434,19 @@ function preparePhoto(img){
  const ctx=c.getContext('2d')
  ctx.drawImage(img,0,0)
  const pixels=ctx.getImageData(0,0,w,h),a=pixels.data
+ // blend widths were tuned on 2048-wide panoramas; keep the same angular size at 4K and 8K
+ const seam=Math.round(16*w/2048),pole=Math.round(28*h/1024)
  for(let y=0;y<h;y++){
   const row=y*w*4
-  for(let x=0;x<16;x++)for(let j=0;j<3;j++){
-   const i=row+x*4+j,k=row+(w-1-x)*4+j,d=(a[k]-a[i])*.5*(1-x/16)**2
+  for(let x=0;x<seam;x++)for(let j=0;j<3;j++){
+   const i=row+x*4+j,k=row+(w-1-x)*4+j,d=(a[k]-a[i])*.5*(1-x/seam)**2
    a[i]+=d;a[k]-=d
   }
   const edge=Math.min(y,h-y-1)
-  if(edge<28)for(let j=0;j<3;j++){
+  if(edge<pole)for(let j=0;j<3;j++){
    let avg=0
    for(let i=row+j;i<row+w*4;i+=4)avg+=a[i]/w
-   for(let i=row+j;i<row+w*4;i+=4)a[i]+=(avg-a[i])*(1-edge/28)**2
+   for(let i=row+j;i<row+w*4;i+=4)a[i]+=(avg-a[i])*(1-edge/pole)**2
   }
  }
  ctx.putImageData(pixels,0,0)
@@ -4568,7 +4570,7 @@ function createTour(){
    lens??=sphericalProjection(canvas)
    const small=quality==='lite'||lens.max<4096||quality==='hd'&&mobile
    const img=new Image()
-   img.src=source('pano/'+id+(realistic?'-photo':small?'-sm':'')+'.webp')
+   img.src=source('pano/'+id+(realistic?(small?'-photo':quality==='4k'&&lens.max>=8192?'-photo-8k':'-photo-4k'):small?'-sm':'')+'.webp')
    await img.decode()
    if(disposed||ticket!==seq)return
    if(img.width!==img.height*2)throw Error('Expected 2:1 sphere')
