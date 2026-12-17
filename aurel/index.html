@@ -133,12 +133,12 @@ main.transitioning .pin.on{box-shadow:0 0 0 5px #e7c18466}
 #surround button{pointer-events:auto;background:#161616db}
 #surround button.sel,#surround button:hover{background:var(--gold)}
 #horizon{touch-action:none;cursor:grab}
-#horizon img{position:absolute;display:block;pointer-events:none;max-width:none;transition:transform .28s ease-out,width .25s}
+#horizon img,#horizon>video{position:absolute;display:block;pointer-events:none;max-width:none;transition:transform .28s ease-out,width .25s}
 #horizon canvas{display:block;touch-action:none;outline:none}
 #horizon:active{cursor:grabbing}
-#horizon:active img{transition:none}
+#horizon:active img,#horizon:active>video{transition:none}
 @media(max-aspect-ratio:11/10){#around{bottom:auto;top:72px;left:5vw}#surround button{padding:0 12px;font-size:13px}#surround footer{padding-bottom:16px}#surround p{font-size:12px}}
-@media(prefers-reduced-motion:reduce){#horizon img{transition:none}}
+@media(prefers-reduced-motion:reduce){#horizon img,#horizon>video{transition:none}}
 dialog #quality{display:block;width:100%;margin-top:10px;color:#f1cb86;background:#201e19;border:1px solid var(--border);padding:10px 16px;border-radius:22px}
 #pano{position:fixed;inset:0;z-index:25;background:#181510;color:#fff8ed;isolation:isolate}
 #pano canvas,#pano .shade{position:absolute;inset:0;width:100%;height:100%}
@@ -4121,17 +4121,20 @@ function around(){
  const host=viewer.querySelector('#horizon'),status=viewer.querySelector('p'),leave=viewer.querySelector('#leave')
  leave.onclick=closeAround;leave.focus()
  let scale=1.16,x=.5,y=.5,moveStart
- function paint(){const im=host.querySelector('img');if(im){const w=Math.max(innerWidth,innerHeight*16/9)*scale;im.style.width=w+'px';im.style.transform='translate('+(innerWidth-w)*x+'px,'+(innerHeight-w*9/16)*y+'px)'}}
+ function paint(){const im=host.querySelector('img,video');if(im){const w=Math.max(innerWidth,innerHeight*16/9)*scale;im.style.width=w+'px';im.style.transform='translate('+(innerWidth-w)*x+'px,'+(innerHeight-w*9/16)*y+'px)'}}
  function select(k){viewer.querySelectorAll('[data-c]').forEach(b=>{b.classList.toggle('sel',b.dataset.c===k);b.hidden=!orbit&&['front','roof','hover','sea'].includes(b.dataset.c)})}
  function photo(msg){
-  session++;orbit?.dispose();orbit=null;host.innerHTML='<img alt="Concept aerial view of the coast and rooftop" src="'+pic('sky')+'">'
+  session++;orbit?.dispose();orbit=null
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches||quality==='lite'
+  host.innerHTML=still?'<img alt="Concept aerial view of the coast and rooftop" src="'+pic('sky')+'">':'<video aria-label="Concept aerial view of the coast and rooftop, with waves and trees moving" muted playsinline loop autoplay preload="auto" poster="'+pic('sky')+'" src="'+movie('sky-live')+'"></video>'
+  const film=host.querySelector('video');if(film){film.muted=true;film.play().catch(()=>{});film.onerror=()=>{if(!film.dataset.fallback){film.dataset.fallback='1';film.src=movie('sky-live','lite')}}}
   status.textContent=msg||'Move or drag to look around the aerial concept'
   select('photo');paint()
  }
- host.onpointerdown=e=>{if(!orbit&&host.querySelector('img')){moveStart=[e.clientX,e.clientY,x,y];host.setPointerCapture(e.pointerId)}}
+ host.onpointerdown=e=>{if(!orbit&&host.querySelector('img,video')){moveStart=[e.clientX,e.clientY,x,y];host.setPointerCapture(e.pointerId)}}
  host.onlostpointercapture=()=>moveStart=null
  host.onpointermove=e=>{
-  if(!host.querySelector('img'))return
+  if(!host.querySelector('img,video'))return
   if(moveStart){x=moveStart[2]+(moveStart[0]-e.clientX)/innerWidth;y=moveStart[3]+(moveStart[1]-e.clientY)/innerHeight}
   else if(e.pointerType==='mouse'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){x=e.clientX/innerWidth;y=e.clientY/innerHeight}
   x=Math.min(1,Math.max(0,x));y=Math.min(1,Math.max(0,y));paint()
@@ -4387,6 +4390,7 @@ function sphericalProjection(canvas) {
    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img)
    if(gl.getError()!==gl.NO_ERROR)throw Error('Panorama texture failed')
   },
+  patch(src,x,y){gl.texSubImage2D(gl.TEXTURE_2D,0,x,y,gl.RGBA,gl.UNSIGNED_BYTE,src)},
   draw(yaw,pitch,extent,mirror){
    const w=canvas.width,h=canvas.height
    gl.viewport(0,0,w,h);gl.uniform2f(ex,extent*w/h,extent)
@@ -4479,7 +4483,30 @@ function createTour(){
  <footer><div class="guided"></div><nav><button data-act="prev" aria-label="Previous room">‹</button><select aria-label="360° room"></select><button data-act="next" aria-label="Next room">›</button><button class="cta" data-act="plan">Back to plan</button></nav></footer>`
  document.body.append(root)
  const $=q=>root.querySelector(q),canvas=$('canvas'),status=$('.tourMessage'),select=$('select')
- let shown=false, prior=null, slowTimer=0, lens=null,ready=false,disposed=false,seq=0,frame=0,hint=0,drag=new Map(),yaw=0,pitch=-.105,zoom=1,mirror=false
+ let shown=false, prior=null, slowTimer=0, lens=null,ready=false,disposed=false,seq=0,frame=0,hint=0,drag=new Map(),yaw=0,pitch=-.105,zoom=1,mirror=false,live=null
+ // Living rooms: a looping film of the view (waves, trees, clouds) painted into its patch of the panorama.
+ // Box is in 2048-wide panorama pixels; the film already contains the still around the moving parts.
+ const liveViews={balcony:{box:[1010,330,900,506],film:'balcony-live'}}
+ function stopLive(){if(live){live.stop();live=null}}
+ function startLive(id,width){
+  const spec=liveViews[id]
+  if(!spec||!lens.patch||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  const k=width/2048,[x,y,w,h]=spec.box.map(v=>Math.round(v*k))
+  const v=document.createElement('video')
+  v.muted=true;v.defaultMuted=true;v.playsInline=true;v.loop=true;v.preload='auto'
+  v.src=source('pano/'+spec.film+(width>2048?'-4k':'')+'.mp4')
+  const c=document.createElement('canvas');c.width=w;c.height=h
+  const ctx=c.getContext('2d')
+  let stopped=false,cb=0
+  const paint=()=>{
+   if(stopped)return
+   if(v.readyState>=2){ctx.drawImage(v,0,0,w,h);try{lens.patch(c,x,y)}catch(e){}if(!frame)frame=requestAnimationFrame(draw)}
+   cb=v.requestVideoFrameCallback?v.requestVideoFrameCallback(paint):requestAnimationFrame(paint)
+  }
+  v.addEventListener('playing',paint,{once:true})
+  v.play().catch(()=>{})
+  return {stop(){stopped=true;v.cancelVideoFrameCallback?.(cb);cancelAnimationFrame(cb);v.pause();v.removeAttribute('src');v.load()}}
+ }
  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n))
  const clearHint=()=>{if(ready){clearTimeout(hint);status.textContent=''}}
  const extent=()=>Math.tan(Math.min(1.02,.664*Math.sqrt(Math.min(1.95,1.72*canvas.height/canvas.width))))/zoom
@@ -4574,7 +4601,9 @@ function createTour(){
    await img.decode()
    if(disposed||ticket!==seq)return
    if(img.width!==img.height*2)throw Error('Expected 2:1 sphere')
+   stopLive()
    lens.set(realistic?preparePhoto(img):img);canvas.dataset.finish=realistic?"photo":"model";mirror=flipped()
+   if(realistic)live=startLive(id,img.width)
    resize();if(!keep)centre();ready=true
    cancelAnimationFrame(frame);draw()
    canvas.dataset.room=id;canvas.dataset.size=img.width
@@ -4590,7 +4619,7 @@ function createTour(){
  }
  window.addEventListener('resize',resize)
  return {load,dispose(){
-  disposed=true;seq++;clearTimeout(slowTimer);cancelAnimationFrame(frame);clearTimeout(hint);window.removeEventListener('resize',resize)
+  disposed=true;seq++;stopLive();clearTimeout(slowTimer);cancelAnimationFrame(frame);clearTimeout(hint);window.removeEventListener('resize',resize)
   lens?.destroy();drag.clear();root.remove()
  }}
 }
