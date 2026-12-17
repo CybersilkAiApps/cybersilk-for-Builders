@@ -35,7 +35,7 @@ async function run(){
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const overflow=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Horizontal page overflow');
   const snap=async id=>page.screenshot({path:path.join(output,name+'-'+id+'.png'),fullPage:true,animations:'disabled'});
-  await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+  await page.goto(origin+'/builders/',{waitUntil:'domcontentloaded'});
   await page.locator('h1').waitFor();await overflow();
   assert.match(await page.locator('h1').innerText(),/Pre-Construction Visualization & Interactive Finish Sign-Off for Luxury Builders/);
   assert(await page.locator('.hero-image').evaluate(i=>i.complete&&i.naturalWidth>0).catch(()=>false)||await page.locator('.hero-image').evaluate(i=>i.decode().then(()=>true)));
@@ -93,21 +93,32 @@ async function run(){
   assert.equal(await f.locator('#interest').inputValue(),'Full-Residence Scope');
   assert.equal(await f.locator('#inquiry-source').inputValue(),'Signature Single-Build Scope');
   await page.locator('#close-inquiry').click();
-  // Verify the public developer path using only locally served pages and intercepted intake.
-  assert.equal(await page.locator('#developers a').getAttribute('href'),'/developers/');
+  // The developer-led homepage: reached from the builder page, using only locally served pages and intercepted intake.
+  assert.equal(await page.locator('#developers a').getAttribute('href'),'/');
   await checkImage(page.locator('#developers img'));
+  assert.equal(await page.locator('.method-steps li').count(),5);
   await page.locator('.developer-nav').click();
-  await page.waitForURL(origin+'/developers/');
+  await page.waitForURL(origin+'/');
   await overflow();
-  assert.equal(await page.locator('.directory details').count(),6);
-  for(const study of await page.locator('.miniatures button').all()){
-   await study.click();
-   await wait(()=>study.getAttribute('aria-pressed').then(x=>x==='true'));
-   assert.equal(await page.locator('#study-name').textContent(),await study.getAttribute('aria-label'));
-   await checkImage(page.locator('#hero-image'));
+  await snap('home-developers');
+  assert.equal(await page.locator('#hero-film source').getAttribute('src'),'/assets/hero/aurel-orbit-720.mp4');
+  assert.equal(await page.locator('.hero-content a[href="/aurel/"]').count(),1);
+  assert(await page.locator('.hero-content [data-inquiry="Priority Pilot Allocation"]').evaluate(b=>b.getBoundingClientRect().height>=44),'Homepage pilot CTA touch target');
+  if(name.startsWith('mobile'))assert(await page.locator('.links').isVisible(),'Homepage navigation must remain accessible');
+  assert.equal(await page.locator('#method .method-steps li').count(),5);
+  assert.equal(await page.locator('#engagement .scope-card').count(),3);
+  assert.equal(await page.locator('.directory a[href^="/tour/"], .directory a[href^="/explainer/"]').count(),0,'Old sample tour links must not return');
+  for(const [source,interest] of [['Development Launch Scope','Full-Residence Scope'],['Build Partner','Full-Residence Scope'],['Priority Pilot Allocation','Priority Pilot Allocation']]){
+   await page.locator('#engagement [data-inquiry="'+source+'"]').click();
+   assert(await page.locator('#inquiry').evaluate(d=>d.open));
+   assert.equal(await f.locator('#interest').inputValue(),interest);
+   assert.equal(await f.locator('#inquiry-source').inputValue(),source);
+   assert(await page.locator('#inquiry').evaluate(d=>d.scrollWidth<=d.clientWidth+2),'Homepage inquiry drawer overflows');
+   if(name.startsWith('mobile'))assert(await page.locator('#cf').evaluate(f=>getComputedStyle(f).gridTemplateColumns.split(' ').length===1),'Homepage mobile form must be single column');
+   await page.locator('#close-inquiry').click();
   }
-  await page.locator('.miniatures button').first().click();
-  await page.locator('.intro a[href="#services"]').click();
+  assert.equal(await page.locator('.directory details').count(),6);
+  await page.locator('.links a[href="#services"]').click();
   for(const service of await page.locator('.directory details').all()){
    if(!await service.evaluate(d=>d.open))await service.locator('summary').click();
    assert(await service.locator('.description').isVisible());
@@ -136,6 +147,11 @@ async function run(){
   assert.equal(await page.locator('#developer-context').isVisible(),false);
   assert.equal(await f.locator('#inquiry-source').inputValue(),'Private consultation');
   assert.equal(submissions.length,2);
+  await page.goto(origin+'/?service=marketing#inquire',{waitUntil:'domcontentloaded'});
+  await page.locator('#inquiry').waitFor({state:'visible'});
+  assert.equal(await f.locator('#inquiry-source').inputValue(),'Developers / Luxury property marketing');
+  await page.goto(origin+'/developers/#services',{waitUntil:'domcontentloaded'});
+  await page.waitForURL(origin+'/#services');
   await page.goto(origin+'/tour/12-banksia-ave/',{waitUntil:'domcontentloaded'});
   await wait(()=>page.locator('#shot').evaluate(i=>i.complete&&i.naturalWidth>0));
   await overflow();await snap('walkthrough');
