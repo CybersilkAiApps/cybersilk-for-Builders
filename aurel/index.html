@@ -4564,7 +4564,7 @@ function move(target){
  if(active||scene()===target)return
  const id=scene(),fromRoom=ids.includes(id),toRoom=ids.includes(target)
  let list=[]
- if(id==='exterior'&&target==='floor')list=['approach']
+ if(id==='exterior'&&target==='floor')list=[level>6?'approach-upper':'approach-lower']
  else if(beds()===3){
   if(id==='exterior'&&target==='residence')list=['exterior']
   else if(id==='residence'&&target==='exterior')list=['exterior-out']
@@ -4585,20 +4585,29 @@ function move(target){
  }
  main.inert=true;main.classList.add('transitioning')
  stage.hidden=false;stage.querySelector('label').textContent=''
- const videos=list.map(name=>{const v=document.createElement('video');if(flipped()&&!['approach','exterior','exterior-out'].includes(name))v.style.transform='scaleX(-1)';v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.hidden=true;v.src=movie(name);stage.prepend(v);return v})
+ const videos=list.map(name=>{const v=document.createElement('video');if(flipped()&&!['approach','approach-lower','approach-upper','exterior','exterior-out'].includes(name))v.style.transform='scaleX(-1)';v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.hidden=true;v.src=movie(name);stage.prepend(v);return v})
  function play(i){
   if(active!==a||a.done)return
   const v=videos[i]
-  v.hidden=false;v.playbackRate=list.length>1?1.55:1
+  v.hidden=false;v.playbackRate=list.length>1?1.55:list[i].startsWith('approach-')?1.15:1
+  if(list[i].startsWith('approach-')){
+   // The generated film opens about 2% wider than the building view; start it at the page's framing and ease into the film's own move
+   const w=Math.max(innerWidth,innerHeight*16/9)
+   v.style.transformOrigin='50% 50%'
+   const from='translate('+(.0083*w)+'px,'+(.0111*w)+'px) scale(1.02)'
+   v.style.transform=from
+   v.align=()=>{v.align=null;v.style.transform='';v.animate([{transform:from},{transform:'none'}],{duration:900/v.playbackRate,easing:'cubic-bezier(.45,0,.25,1)'})}
+  }
   v.onplaying=()=>{
    if(active!==a||a.done)return
+   v.align?.()
    if(i)videos[i-1].hidden=true
    stage.className='visible'
    stage.querySelector('label').textContent=''
    stage.querySelector('button').focus({preventScroll:true})
   }
   v.ontimeupdate=()=>{
-   if(i===videos.length-1&&v.duration-v.currentTime<.32&&poster.naturalWidth&&v.currentTime>.4)finish(a)
+   if(i===videos.length-1&&v.duration-v.currentTime<(list[i].startsWith('approach')?.06:.32)&&poster.naturalWidth&&v.currentTime>.4)finish(a)
   }
   v.onended=()=>{if(a!==active||a.done)return;clearTimeout(a.timer);if(i+1<videos.length)play(i+1);else finish(a)}
   v.onerror=()=>{
