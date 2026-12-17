@@ -171,7 +171,21 @@ h1 span,.hero h1 span{color:#d6a756;font-style:italic}
   .cs-home .navlinks {padding-top:2px}
 }
 </style>
-</head>
+<style>
+#featured-aurel{position:relative;isolation:isolate;display:flex;align-items:center;min-height:100svh;background:#171511;color:#fff8eb;overflow:hidden}
+#featured-aurel img,#featured-aurel:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:48% 50%;z-index:-2}
+#featured-aurel:before{content:"";z-index:-1;background:linear-gradient(90deg,#090807ec,#100d09a3 32%,transparent 72%),linear-gradient(#04050972,transparent 32%,#06050415 65%,#08060394)}
+#featured-aurel .shell{width:100%;padding-block:130px 100px}
+#featured-aurel h1{max-width:none;font:400 clamp(68px,7.8vw,138px)/.94 'Instrument Serif',Georgia,serif;letter-spacing:-.04em;margin:22px 0}
+#featured-aurel h1 em{color:#f4d199;font-size:.78em}
+#featured-aurel p{max-width:390px;line-height:1.55;color:#fff7e9;font-size:17px;margin:0 0 26px}
+#featured-aurel small{font:600 11px/1.5 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.19em;color:#f1d6a7}
+#featured-aurel .button{background:#f2ce94;color:#1b150f;border:0;gap:24px}
+#featured-aurel .button:hover{background:#fff1d5}
+#featured-aurel .down{position:absolute;bottom:26px;left:var(--pad);color:white;font-size:13px}
+@media(max-width:750px){#featured-aurel{align-items:flex-end}#featured-aurel .shell{padding-block:200px 74px}#featured-aurel:before{background:linear-gradient(#080709ad,transparent 27%,#0b090651 42%,#0b0906d1 69%,#090805)}#featured-aurel h1{font-size:clamp(48px,14vw,76px);margin:12px 0}#featured-aurel p{font-size:15px;margin-bottom:15px}#featured-aurel small{font-size:10px}}
+@media(max-height:500px){#featured-aurel .shell{padding-block:90px 52px}#featured-aurel h1{font-size:48px;margin:6px 0}#featured-aurel p{display:none}#featured-aurel .down{bottom:12px}}
+</style></head>
 <body class="cs-home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="hero sh" id="hero">
@@ -180,8 +194,16 @@ h1 span,.hero h1 span{color:#d6a756;font-style:italic}
 <div class="navlinks"><a href="#services">Services</a><a class="developer-nav" href="/developers/">Developers</a><a href="#concepts"><span class="full-label">Selected&nbsp;</span>Studies</a><a href="#how">Engagement</a></div>
 <button class="button secondary" type="button" data-inquiry="Private consultation">Private consultation</button>
 </nav>
+<section id="featured-aurel" aria-labelledby="aurel-title">
+<img src="/aurel/media/exterior.webp" fetchpriority="high" alt="Aurel Ocean Residences in warm evening light">
+<div class="shell"><small>Interactive property demo · Concept</small>
+<h1 id="aurel-title">Aurel<br><em>Ocean Residences</em></h1>
+<p>Choose a level, explore a furnished apartment and step inside each room in 360°.</p>
+<a class="button" href="/aurel/">Explore Aurel <span aria-hidden="true">↗</span></a>
+<a class="down" href="#sh-track">See how a plan becomes a home ↓</a></div>
+</section>
 <div class="sh-track" id="sh-track"><div class="sh-stage" id="sh-stage">
-<img class="hero-image" src="/assets/hero/plan.webp" alt="" width="1344" height="756" fetchpriority="high">
+<img class="hero-image" src="/assets/hero/plan.webp" alt="" width="1344" height="756">
 <canvas id="sh-cv" role="img" aria-label="Plan to property: floor plan, white model, furnished cutaway, finished residence at dusk"></canvas>
 <canvas id="sh-plan" aria-hidden="true"></canvas>
 <div class="sh-veil" id="sh-veil"></div><div class="sh-scrim"></div>
