@@ -37,25 +37,25 @@ async function run(){
   const snap=async id=>page.screenshot({path:path.join(output,name+'-'+id+'.png'),fullPage:true,animations:'disabled'});
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
   await page.locator('h1').waitFor();await overflow();
-  assert.match(await page.locator('h1').innerText(),/Pre-Construction Visualization & Interactive Finish Sign-Off for Luxury Builders/);
-  assert(await page.locator('.hero-image').evaluate(i=>i.complete&&i.naturalWidth>0).catch(()=>false)||await page.locator('.hero-image').evaluate(i=>i.decode().then(()=>true)));
-  assert.equal(await page.locator('.hero-image').getAttribute('src'),'/assets/hero/plan.webp');
-  assert.equal(await page.locator('main > section').first().getAttribute('id'),'explainer');
-  assert.equal(await page.locator('#services .service-card').count(),8);
-  assert.equal(await page.locator('#services .service-copy h3').count(),8);
-  for(const card of await page.locator('#services .service-card').all()){
-   await card.scrollIntoViewIfNeeded();
-   for(const img of await card.locator('img').all())await checkImage(img);
-   const boxes=await card.evaluate(c=>({image:c.querySelector('.service-visual').getBoundingClientRect().toJSON(),copy:c.querySelector('.service-copy').getBoundingClientRect().toJSON()}));
-   assert(boxes.copy.left>=boxes.image.right-2,'Service brief must appear beside image');
-  }
-  assert.equal(await page.locator('#services .service-grid').evaluate(g=>getComputedStyle(g).gridTemplateColumns.split(' ').length),width>=1050?2:1);
+  assert.match(await page.locator('h1').innerText(),/Let buyers walk through it before you build it/);
+  const hero=page.locator('.demo img');
+  assert.equal(await hero.getAttribute('src'),'/aurel/media/exterior.webp');
+  await checkImage(hero);
+  assert.equal(await page.locator('.demo a[data-level]').count(),8);
+  for(const level of [2,5,9])assert.equal(await page.locator('.demo a[data-level="'+level+'"]').getAttribute('href'),'/aurel/#floor/'+level);
+  assert(await page.locator('.hero-copy .btn').first().evaluate(b=>b.getBoundingClientRect().height>=44),'Primary CTA touch target');
+  assert.equal(await page.locator('#process .steps img').count(),4);
+  for(const img of await page.locator('#process .steps img').all())await checkImage(img);
+  assert.equal(await page.locator('#services .svc').count(),8);
+  assert.equal(await page.locator('#services .services').evaluate(g=>getComputedStyle(g).gridTemplateColumns.split(' ').length),width>1060?2:1);
+  if(width>1060){for(const img of await page.locator('.svc-view img').all())await checkImage(img)}
+  else{for(const img of await page.locator('#services .svc .thumb').all())await checkImage(img)}
   await overflow();
   await page.locator('#services').scrollIntoViewIfNeeded();
   await snap('services');
-  await page.locator('#services [data-inquiry="360° Virtual Tour scope"]').click();
+  await page.locator('#services [data-inquiry="Site transformation scope"]').click();
   assert(await page.locator('#inquiry').evaluate(d=>d.open));
-  assert.equal(await page.locator('#inquiry-source').inputValue(),'360° Virtual Tour scope');
+  assert.equal(await page.locator('#inquiry-source').inputValue(),'Site transformation scope');
   await page.locator('#close-inquiry').click();
   assert.equal(await page.locator('#concepts .concept-card img').count(),3);
   for(const img of await page.locator('#concepts .concept-card img').all())await checkImage(img);
@@ -65,8 +65,8 @@ async function run(){
   await overflow();
   await page.evaluate(()=>scrollTo(0,0));
   await snap('home');
-  assert(await page.locator('.hero-content [data-inquiry]').evaluate(b=>b.getBoundingClientRect().height>=44),'Primary CTA touch target');
   if(name.startsWith('mobile'))assert(await page.locator('.navlinks').isVisible(),'Mobile navigation must remain accessible');
+  assert.equal(await page.locator('body').innerText().then(t=>/\$\s?2,?000/.test(t)),false,'Pilot price must not be shown');
   await page.locator('.milestone.pilot [data-inquiry="Priority Pilot Allocation"]').click();
   assert(await page.locator('#inquiry').evaluate(d=>d.open));
   assert(await page.locator('#inquiry').evaluate(d=>d.scrollWidth<=d.clientWidth+2),'Inquiry drawer overflows');
@@ -95,7 +95,6 @@ async function run(){
   await page.locator('#close-inquiry').click();
   // Verify the public developer path using only locally served pages and intercepted intake.
   assert.equal(await page.locator('#developers a').getAttribute('href'),'/developers/');
-  await checkImage(page.locator('#developers img'));
   await page.locator('.developer-nav').click();
   await page.waitForURL(origin+'/developers/');
   await overflow();
