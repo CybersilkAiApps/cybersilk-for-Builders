@@ -1,4 +1,4 @@
-/* CyberSilk Spaces homepage: finishes preview, hero film and private inquiry drawer. */
+/* CyberSilk Spaces homepage: finishes preview and private inquiry drawer. */
 (() => {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -48,15 +48,6 @@
   });
 })();
 
-// Hero film: a quiet loop of the Aurel demo. Paused for reduced motion and when off screen.
-(() => {
-  const film = document.getElementById('hero-film');
-  if (!film) return;
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const sync = () => { if (still.matches) { film.pause(); film.removeAttribute('autoplay'); } else film.play().catch(() => {}); };
-  still.addEventListener('change', sync); sync();
-  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (still.matches) return; e.isIntersecting ? film.play().catch(() => {}) : film.pause(); }).observe(film);
-})();
 
 (function(){
 var dialog=document.getElementById('inquiry'),form=document.getElementById('cf'),button=document.getElementById('cfb'),note=document.getElementById('cfn'),confirmation=document.getElementById('confirmation'),lastTrigger=null,sending=false;

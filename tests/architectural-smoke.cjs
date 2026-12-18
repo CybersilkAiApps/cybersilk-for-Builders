@@ -101,7 +101,8 @@ async function run(){
   await page.waitForURL(origin+'/');
   await overflow();
   await snap('home-developers');
-  assert.equal(await page.locator('#hero-film source').getAttribute('src'),'/assets/hero/aurel-orbit-720.mp4');
+  assert.equal(await page.locator('.masthead picture source').getAttribute('srcset'),'/aurel/media/4k/sky.webp');
+  await checkImage(page.locator('#hero-image'));
   assert.equal(await page.locator('.hero-content a[href="/aurel/"]').count(),1);
   assert(await page.locator('.hero-content [data-inquiry="Priority Pilot Allocation"]').evaluate(b=>b.getBoundingClientRect().height>=44),'Homepage pilot CTA touch target');
   if(name.startsWith('mobile'))assert(await page.locator('.links').isVisible(),'Homepage navigation must remain accessible');

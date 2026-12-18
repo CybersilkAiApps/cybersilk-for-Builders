@@ -10,22 +10,24 @@
   <meta property="og:title" content="Private viewings, before construction | CyberSilk Spaces">
   <meta property="og:description" content="From your drawings to signed selections: walkthroughs, finish selectors and private buyer experiences for luxury residences.">
   <meta property="og:url" content="https://cybersilk.online/">
-  <meta property="og:image" content="https://cybersilk.online/aurel/media/exterior.webp">
-  <meta property="og:image:alt" content="Aurel Ocean Residences, a beachfront residential building at golden hour">
+  <meta property="og:image" content="https://cybersilk.online/aurel/media/sky.webp">
+  <meta property="og:image:alt" content="Aerial view of Aurel Ocean Residences on the beachfront at golden hour">
   <meta name="theme-color" content="#0b0a09">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@500;600&amp;display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="/assets/hero/aurel-orbit-poster.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="/aurel/media/4k/sky.webp" media="(min-width: 901px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/aurel/media/sky.webp" media="(max-width: 900px)" fetchpriority="high">
   <link rel="stylesheet" href="/assets/home.css">
 </head>
 <body>
   <a class="skip" href="#services">Skip to services</a>
   <header class="masthead">
     <div class="backdrop" aria-hidden="true">
-      <video id="hero-film" autoplay muted loop playsinline preload="auto" poster="/assets/hero/aurel-orbit-poster.webp" disablepictureinpicture>
-        <source src="/assets/hero/aurel-orbit-720.mp4" type="video/mp4">
-      </video>
+      <picture>
+        <source media="(min-width: 901px)" srcset="/aurel/media/4k/sky.webp" width="3840" height="2160">
+        <img id="hero-image" src="/aurel/media/sky.webp" width="1672" height="941" alt="" fetchpriority="high" decoding="async">
+      </picture>
     </div>
     <nav class="nav shell" aria-label="Primary navigation">
       <a class="wordmark" href="/" aria-label="CyberSilk Spaces home">CYBERSILK SPACES<small>Pre-construction partner</small></a>

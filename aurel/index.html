@@ -210,7 +210,20 @@ dialog #quality{display:block;width:100%;margin-top:10px;color:#f1cb86;backgroun
 .map #enter{padding:0 10px}
 .map .row select{min-width:0;flex:1}
 html:not([data-hosted]) #homeLink{display:none} #homeLink{color:var(--gold)}
+
+/* Exit demo: one control above every view. Wide screens: in the header row (header controls make room). Portrait: just under the header, right. */
+.exit-demo{position:fixed;top:17px;right:var(--pad);z-index:30;display:inline-flex;align-items:center;gap:.4em;min-height:38px;padding:0 16px;border-radius:22px;border:1px solid var(--border);background:#17140fc4;color:#fffaf0;font:14px Arial,sans-serif;text-decoration:none;white-space:nowrap;backdrop-filter:blur(6px)}
+.exit-demo:hover{color:var(--gold);border-color:var(--gold)}
+.exit-demo:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.exit-demo span[aria-hidden]{font-size:16px;line-height:1}
+@media(min-aspect-ratio:111/100){header{padding-right:calc(var(--pad) + 126px)}}
+@media(max-height:670px) and (orientation:landscape){.exit-demo{top:7px;min-height:34px;font-size:13px}}
+@media(max-aspect-ratio:11/10){.exit-demo{top:66px;min-height:34px;padding:0 13px;font-size:13px}}
+#surround .demo{gap:.28em}
+.exit-demo .w{font-size:inherit}
+@media(max-width:400px) and (max-aspect-ratio:11/10){.exit-demo .w{display:none}}
 </style>
+<a class="exit-demo" href="/" target="_top" aria-label="Exit demo and return to CyberSilk Spaces">Exit<span class="w">demo</span><span aria-hidden="true">×</span></a><script>(()=>{const a=document.querySelector('.exit-demo');try{const r=new URL(document.referrer);if(r.origin===location.origin&&!r.pathname.startsWith('/aurel'))a.href=r.pathname}catch(e){}})()</script>
 <main></main><section id="surround" hidden></section><section hidden id="stage"><header><label aria-live="polite"></label><button>Skip</button></header></section><div role="status" id="error"></div>
 <dialog><label>CyberSilk · Developer preview</label><h2>From plan to place</h2><p>Explore three residence types across eight levels. In the three-bedroom homes, select Compare and drag the divider to inspect the model and finished concept.</p><p>Architectural details, surroundings and views are illustrative. Layouts repeat by type. Interior images illustrate shared design finishes. The three-bedroom tour includes camera films. This fictional development has no live inventory.</p><p><label for="quality">Playback quality</label> <select id="quality"><option value="auto">Automatic</option><option value="4k">4K · Upscaled</option><option value="hd">HD</option><option value="lite">Data saver</option></select></p><a href="../" id="homeLink">CyberSilk Spaces ↗</a><form method="dialog"><button class="cta">Return to Aurel</button></form></dialog>
 <script>const assets={}

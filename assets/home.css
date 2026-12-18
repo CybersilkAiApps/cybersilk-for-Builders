@@ -228,7 +228,9 @@ legend { color: var(--muted); margin-bottom: .6rem }
 }
 
 /* ---- Homepage additions ---- */
-.masthead .backdrop video { position: absolute; inset: 0 }
+.masthead .backdrop picture { display: contents }
+.masthead .backdrop img { object-position: 58% center }
+@media (max-width: 37.5rem) { .masthead .backdrop img { object-position: 52% center } }
 .studies .caption a { color: var(--ink); text-decoration: underline; text-decoration-color: #e3b76d99; text-underline-offset: .35rem }
 .studies .caption a:hover { color: var(--gold) }
 .studies .caption small { display: block; color: #ddd5c8; font-size: .85rem; margin-top: .2rem }
