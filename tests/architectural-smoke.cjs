@@ -38,6 +38,9 @@ async function run(){
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
   await page.locator('h1').waitFor();await overflow();
   assert.match(await page.locator('h1').innerText(),/Let buyers walk through it before you build it/);
+  const aerial=page.locator('.hero img');
+  await checkImage(aerial);
+  assert.match(await aerial.evaluate(i=>i.currentSrc),width>=900?/\/aurel\/media\/4k\/sky\.webp$/:/\/aurel\/media\/sky(-sm)?\.webp$/);
   const hero=page.locator('.demo img');
   assert.equal(await hero.getAttribute('src'),'/aurel/media/exterior.webp');
   await checkImage(hero);

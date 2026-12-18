@@ -7,12 +7,13 @@
 <meta name="description" content="CyberSilk Spaces turns floor plans into interactive buildings, photoreal renders, walkthroughs and finish selectors for luxury builders, architects and developers in Melbourne.">
 <meta property="og:title" content="CyberSilk Spaces | Let buyers walk through it before you build it">
 <meta property="og:description" content="Interactive buildings, renders, walkthroughs and finish selectors, built from your plans.">
-<meta property="og:image" content="https://cybersilk.online/aurel/media/exterior.webp">
+<meta property="og:image" content="https://cybersilk.online/aurel/media/sky.webp">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#15120e">
 <link rel="canonical" href="https://cybersilk.online/">
 <link rel="preload" href="/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/aurel/media/exterior.webp" imagesrcset="/aurel/media/exterior-sm.webp 960w, /aurel/media/exterior.webp 2048w" imagesizes="(max-width: 860px) 100vw, 60vw">
+<link rel="preload" as="image" href="/aurel/media/4k/sky.webp" media="(min-width: 900px)">
+<link rel="preload" as="image" href="/aurel/media/sky.webp" imagesrcset="/aurel/media/sky-sm.webp 960w, /aurel/media/sky.webp 1672w" imagesizes="100vw" media="(max-width: 899px)">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -57,11 +58,24 @@ p{text-wrap:pretty}
 .navlinks a:hover{color:var(--ivory)}
 .nav .btn{min-height:40px;padding:0 16px;font-size:.88rem}
 
-/* hero: the demo is the hero */
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(calc(100svh - var(--head)),900px);border-bottom:1px solid var(--rule)}
-.hero-copy{display:flex;flex-direction:column;justify-content:center;gap:26px;padding:56px var(--pad) 56px max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
-.hero-copy .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
-.hero-copy .fine{font-size:.88rem;color:var(--stone)}
+/* hero: the 4K aerial, full bleed, headline over it */
+.site-head{transition:background-color .25s,border-color .25s}
+@media (min-width:861px){.site-head.clear{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}}
+.hero{position:relative;display:flex;align-items:flex-end;min-height:max(560px,min(100svh,1080px));margin-top:calc(-1 * var(--head));overflow:hidden;background:#2a2118}
+.hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%}
+.hero img{object-fit:cover;object-position:52% 46%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(21,18,14,.94) 0%,rgba(21,18,14,.7) 24%,rgba(21,18,14,.22) 48%,rgba(21,18,14,0) 62%),linear-gradient(to right,rgba(21,18,14,.5) 0%,rgba(21,18,14,.18) 42%,rgba(21,18,14,0) 62%),linear-gradient(to bottom,rgba(21,18,14,.62),rgba(21,18,14,0) 20%)}
+.hero-copy{position:relative;z-index:2;width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad) clamp(44px,8vh,96px);display:flex;flex-direction:column;gap:22px}
+.hero h1{font-size:clamp(3rem,6.6vw,6.6rem);max-width:13.5em;text-shadow:0 2px 30px rgba(10,8,6,.35)}
+.hero .lead{color:#e6ddcf;max-width:34em}
+.hero-copy .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.hero .btn.line{background:rgba(21,18,14,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero-copy .fine{font-size:.85rem;color:#c9bfb0}
+
+/* levels: hover the building, click a level to go inside */
+.levels{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(82svh,780px);border-bottom:1px solid var(--rule)}
+.levels-copy{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:64px var(--pad) 64px max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
+.levels-copy .btn{align-self:flex-start}
 .demo{position:relative;overflow:hidden;background:#211b15;min-height:420px}
 .demo img,.demo svg{position:absolute;inset:0;width:100%;height:100%}
 .demo img{object-fit:cover}
@@ -196,9 +210,13 @@ p{text-wrap:pretty}
  .navlinks{position:absolute;top:var(--head);left:0;right:0;margin:0;padding:10px var(--pad);gap:22px;overflow-x:auto;background:rgba(21,18,14,.96);border-bottom:1px solid var(--rule);font-size:.92rem}
  .site-head{margin-bottom:0}
  .nav .btn{margin-left:auto}
- .hero{grid-template-columns:1fr;min-height:0;padding-top:46px}
+ .hero{min-height:max(600px,92svh)}
+ .hero img{object-position:50% 40%}
+ .hero::before{background:linear-gradient(to top,rgba(21,18,14,.95) 0%,rgba(21,18,14,.78) 34%,rgba(21,18,14,.2) 60%,rgba(21,18,14,0) 72%),linear-gradient(to bottom,rgba(21,18,14,.7),rgba(21,18,14,0) 24%)}
+ .hero-copy{gap:18px}
+ .levels{grid-template-columns:1fr;min-height:0}
  .demo{order:-1;height:min(58svh,112vw);min-height:320px}
- .hero-copy{padding:36px var(--pad) 48px;gap:20px}
+ .levels-copy{padding:32px var(--pad) 52px;gap:18px}
  .readout{left:20px;bottom:18px}
  .intro{grid-template-columns:1fr}
  .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
@@ -233,6 +251,7 @@ p{text-wrap:pretty}
 
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
+ <picture><source media="(min-width: 900px)" srcset="/aurel/media/4k/sky.webp" width="3840" height="2160"><img src="/aurel/media/sky.webp" srcset="/aurel/media/sky-sm.webp 960w, /aurel/media/sky.webp 1672w" sizes="100vw" width="1672" height="941" alt="Aerial view of Aurel Ocean Residences on the beachfront at golden hour, with its rooftop pool, the beach and the ocean" fetchpriority="high"></picture>
  <div class="hero-copy">
   <h1 id="hero-title">Let buyers walk through it before you build it.</h1>
   <p class="lead">We turn your floor plans into an interactive building like Aurel. Buyers pick a level, open a residence and step into every room, before you break ground.</p>
@@ -242,8 +261,16 @@ p{text-wrap:pretty}
   </div>
   <p class="fine">Aurel is a concept building made for this demo.</p>
  </div>
+</section>
+
+<section class="levels" id="levels" aria-labelledby="levels-title">
+ <div class="levels-copy">
+  <h2 id="levels-title">Choose a level to go inside</h2>
+  <p class="lead">Every level of Aurel opens into its residences, and every residence into its rooms. Your buyers explore your building the same way.</p>
+  <a class="btn line" href="/aurel/">Open the full demo</a>
+ </div>
  <figure class="demo" id="demo">
-  <img src="/aurel/media/exterior.webp" srcset="/aurel/media/exterior-sm.webp 960w, /aurel/media/exterior.webp 2048w, /aurel/media/4k/exterior.webp 3840w" sizes="(max-width: 860px) 100vw, 60vw" width="2048" height="1152" alt="Aurel Ocean Residences, a nine-level beachfront building at dusk" fetchpriority="high">
+  <img src="/aurel/media/exterior.webp" srcset="/aurel/media/exterior-sm.webp 960w, /aurel/media/exterior.webp 2048w, /aurel/media/4k/exterior.webp 3840w" sizes="(max-width: 860px) 100vw, 60vw" width="2048" height="1152" alt="Aurel Ocean Residences, a nine-level beachfront building at dusk" loading="lazy">
   <svg viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Levels of Aurel. Choose one to go inside.">
 <a href="/aurel/#floor/9" data-level="9" data-homes="Two upper homes" aria-label="Level 9, two upper homes. Go inside"><polygon points="310,195 335,175 395,125 440,89 480,92 560,110 620,122 740,140 800,156 876,166 876,211 800,204 740,192 620,173 560,162 480,147 440,144 395,178 335,227 310,245"/></a>
 <a href="/aurel/#floor/8" data-level="8" data-homes="Two upper homes" aria-label="Level 8, two upper homes. Go inside"><polygon points="310,245 335,227 395,178 440,144 480,147 560,162 620,173 740,192 800,204 876,211 876,256 800,249 740,240 620,224 560,214 480,202 440,199 395,228 335,269 310,290"/></a>
@@ -519,8 +546,11 @@ function route(){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  var order=bands.slice().reverse(),i=0,touched=false;
  demo.addEventListener('pointerenter',function(){touched=true},{once:true});
- setTimeout(function step(){if(touched)return;if(i<order.length){show(order[i++]);setTimeout(step,150)}else setTimeout(function(){if(!touched)show(null)},500)},900);
+ function step(){if(touched)return;if(i<order.length){show(order[i++]);setTimeout(step,150)}else setTimeout(function(){if(!touched)show(null)},500)}
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();setTimeout(step,300)}},{threshold:.6});io.observe(demo)}
 })();
+// Header: see-through at the top of the page, over the aerial view.
+(function(){var h=document.querySelector('.site-head'),hero=document.querySelector('.hero');function f(){h.classList.toggle('clear',scrollY<40)}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
 // Services: the picture beside the list follows the service under the pointer or focus.
 (function(){
  var rows=document.querySelectorAll('.svc'),pics=document.querySelectorAll('.svc-view img'),cap=document.getElementById('svc-caption');
